@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.1.1 — 2026-12-05
+- Showcase video v2 (`media/Azizi-AI-Search-Showcase-v2.mp4`, 2:19): same flow as v1, filmed on the
+  latest home page (now with a Burj Azizi stop), at a medium pace with smoother capture, a warmer
+  voice-over that also covers the home tour, and new piano-and-strings music that builds at the AI
+  search and resolves at the end.
+
 ## v1.1.0 — 2026-12-05
 - Home page updated to the latest Figma: new Burj Azizi section after the Venice slider (tower image,
   logo, copy and the five fading bars), two brand marks on the Venice slider, new Invest copy with four
