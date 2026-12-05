@@ -1,0 +1,300 @@
+(() => {
+  const root = document.documentElement;
+
+  /* Scale the 1920px artboard to the viewport */
+  const fit = () => {
+    const z = Math.min(window.innerWidth, 2560) / 1920;
+    root.style.setProperty('--zoom', z);
+    // hero fills the first screen so the search bar is always visible (design height 1080, never below 620)
+    root.style.setProperty('--hero-h', `${Math.round(Math.max(620, Math.min(1080, window.innerHeight / z)))}px`);
+  };
+  fit();
+  window.addEventListener('resize', fit);
+
+  /* Nav: switch to the frosted light variant once past the hero, back over dark sections */
+  const nav = document.getElementById('nav');
+  const darkSections = [...document.querySelectorAll('[data-theme="dark"]')];
+  const updateNav = () => {
+    const probe = nav.getBoundingClientRect().bottom / 2;
+    const overDark = darkSections.some(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= probe && r.bottom > probe;
+    });
+    nav.classList.toggle('is-light', !overDark);
+  };
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* Unified search: one field takes keywords or questions; the panel offers the fitting action */
+  const form = document.getElementById('search');
+  const input = document.getElementById('searchInput');
+  const field = input.closest('.search__field');
+  const panel = document.getElementById('searchPanel');
+  const submit = document.getElementById('searchSubmit');
+  const submitLabel = document.getElementById('submitLabel');
+  const typeEl = document.getElementById('typeText');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const AI_PROMPTS = [
+    'Which community suits a family with school-age children?',
+    'Show ready to move apartments in Dubai',
+    'Find me a 2 bedroom near the metro under. AED 1.5M',
+    'A waterfront villa handed over in 2028',
+  ];
+  const POPULAR = ['Azizi Venice', 'Dubai South', 'Ready to move', 'Apartments'];
+  const PROJECTS = [{ name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 758K', target: '.slides' }];
+  const EXAMPLES = ['Azizi Venice', AI_PROMPTS[0], 'Dubai South', AI_PROMPTS[2], 'Apartments', AI_PROMPTS[3]];
+
+  /* placeholder typewriter, mixing keywords and questions */
+  let p = 0, i = 0, deleting = false;
+  const tick = () => {
+    const text = EXAMPLES[p];
+    if (reduce) { typeEl.textContent = 'a project, area or question'; return; }
+    if (!deleting) {
+      typeEl.textContent = text.slice(0, ++i);
+      if (i === text.length) { deleting = true; return setTimeout(tick, 1800); }
+      return setTimeout(tick, 42);
+    }
+    typeEl.textContent = text.slice(0, --i);
+    if (i === 0) { deleting = false; p = (p + 1) % EXAMPLES.length; return setTimeout(tick, 350); }
+    setTimeout(tick, 16);
+  };
+  tick();
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const looksLikeQuestion = q => {
+    const words = q.trim().split(/\s+/).filter(Boolean);
+    return /\?\s*$/.test(q) || words.length >= 4 ||
+      /^(which|what|where|when|how|why|who|find|show|is|are|can|should|best|i\s|looking|compare|recommend)/i.test(q.trim());
+  };
+
+  let items = [], sel = 0;
+  /* AI | Search pill: shows which action Enter will take, and lets the person switch it */
+  const pill = document.getElementById('modePill');
+  let forced = null;
+  const setPill = kind => pill.querySelectorAll('.modepill__opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.kind === kind)));
+  pill.querySelectorAll('.modepill__opt').forEach(b => b.addEventListener('click', () => {
+    forced = b.dataset.kind; setPill(forced);
+    input.focus(); render();
+  }));
+  const modeFor = q => forced || (looksLikeQuestion(q) ? 'ai' : 'search');
+  const option = (kind, parts, meta, run) => {
+    const b = el('button', 'opt'); b.type = 'button'; b.setAttribute('role', 'option');
+    b.append(el('span', `opt__icon opt__icon--${kind}`));
+    const t = el('span', 'opt__text');
+    parts.forEach(([txt, strong]) => t.append(strong ? el('b', null, txt) : document.createTextNode(txt)));
+    b.append(t);
+    if (meta) b.append(el('span', 'opt__meta', meta));
+    b.append(el('span', 'opt__key', 'Enter'));
+    b._kind = kind; b._run = run;
+    return b;
+  };
+  const group = (label, children) => {
+    const g = el('div', 'panel__group');
+    if (label) g.append(el('p', 'panel__label', label));
+    children.forEach(c => g.append(c));
+    return g;
+  };
+
+  const render = () => {
+    const q = input.value.trim();
+    panel.replaceChildren();
+    items = [];
+    if (!q) {
+      const asks = AI_PROMPTS.map(t => option('ai', [[t]], null, () => fill(t)));
+      const chips = el('div', 'chips');
+      POPULAR.forEach(t => {
+        const c = el('button', 'chip', t); c.type = 'button'; c.setAttribute('role', 'option');
+        c._kind = 'search'; c._run = () => fill(t);
+        chips.append(c);
+      });
+      panel.append(group('Ask in your own words', asks), group('Popular searches', [chips]));
+      items = [...asks, ...chips.children];
+    } else {
+      // while typing, only matching projects are suggested; Enter runs the search in the pill's mode
+      const matches = PROJECTS.filter(pj => pj.name.toLowerCase().includes(q.toLowerCase()) ||
+        q.toLowerCase().includes(pj.area))
+        .map(pj => option('place', [[pj.name, true]], pj.meta, () => openProject(pj)));
+      if (matches.length) panel.append(group('Projects', matches));
+      items = matches;
+    }
+    items.forEach((n, k) => n.addEventListener('click', () => { sel = k; choose(); }));
+    if (q) { if (sel >= items.length) sel = -1; } else { sel = Math.max(0, Math.min(sel, items.length - 1)); }
+    if (q && !items.length) closePanel(); else if (document.activeElement === input) openPanel();
+    paint();
+  };
+
+  const paint = () => {
+    items.forEach((n, k) => n.setAttribute('aria-selected', String(k === sel)));
+    const q = input.value.trim();
+    const cur = sel >= 0 ? items[sel] : null;
+    const mode = q ? modeFor(q) : (forced || 'ai');
+    const kind = q && cur ? cur._kind : mode;
+    submit.classList.toggle('is-ai', kind === 'ai');
+    setPill(mode);
+    submitLabel.textContent = kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';
+  };
+
+  const showNote = (main, small) => {
+    panel.replaceChildren(group(null, [Object.assign(el('p', 'panel__note', main), {}), ]));
+    panel.querySelector('.panel__note').append(el('small', null, small));
+    items = []; openPanel();
+  };
+  /* Both actions open the results page. The question travels in window.name (works inside sandboxed frames)
+     and sessionStorage (if allowed). */
+  const goResults = (q, mode) => {
+    try { window.name = JSON.stringify({ aziziAsk: q, mode }); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem('azizi.ask', q); } catch (e) { /* storage blocked: window.name still carries it */ }
+    closePanel();
+    window.location.href = 'ai.html';
+  };
+  const runAI = q => goResults(q, 'ai');
+  const runSearch = q => goResults(q, 'search');
+  const openProject = pj => { closePanel(); document.querySelector(pj.target).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  /* a suggestion fills the box so it can be edited; Enter or the button then runs it */
+  const fill = t => {
+    input.value = t;
+    field.classList.add('has-value');
+    input.focus();
+    input.setSelectionRange(t.length, t.length);
+    sel = -1; render();
+  };
+  const choose = () => {
+    const q = input.value.trim(), cur = sel >= 0 ? items[sel] : null;
+    if (cur) return cur._run();
+    if (q) (modeFor(q) === 'ai' ? runAI : runSearch)(q);
+  };
+
+  let openRaf = 0;
+  const openPanel = () => { panel.hidden = false; cancelAnimationFrame(openRaf); openRaf = requestAnimationFrame(() => panel.classList.add('is-open')); input.setAttribute('aria-expanded', 'true'); };
+  const closePanel = () => { cancelAnimationFrame(openRaf); panel.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 250); };
+
+  input.addEventListener('focus', () => { form.classList.add('is-focused'); sel = input.value.trim() ? -1 : 0; render(); });
+  input.addEventListener('input', () => { field.classList.toggle('has-value', input.value.length > 0); sel = input.value.trim() ? -1 : 0; render(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!items.length) return;
+      e.preventDefault();
+      sel = sel < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      paint(); items[sel].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Escape') { closePanel(); input.blur(); }
+  });
+  form.addEventListener('submit', e => { e.preventDefault(); if (!input.value.trim() && !panel.classList.contains('is-open')) { input.focus(); return; } choose(); });
+  document.addEventListener('pointerdown', e => { if (!form.contains(e.target)) { closePanel(); form.classList.remove('is-focused'); } });
+  paint();
+
+  /* Horizontal scrollers: mouse drag + progress indicator */
+  document.querySelectorAll('.scroller').forEach(el => {
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
+      el.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const z = parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
+      const dx = (e.clientX - startX) / z;
+      if (Math.abs(dx) > 3) moved = true;
+      el.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      el.classList.remove('is-dragging');
+      if (el.id === 'slides') snapSlides(el);
+    });
+    el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    const bar = el.dataset.progress && document.getElementById(el.dataset.progress);
+    const thumb = bar && bar.querySelector('.progress__thumb');
+    if (thumb) {
+      const update = () => {
+        const max = el.scrollWidth - el.clientWidth;
+        const ratio = max > 0 ? el.scrollLeft / max : 0;
+        thumb.style.transform = `translateX(${ratio * (bar.offsetWidth - thumb.offsetWidth)}px)`;
+      };
+      el.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  });
+
+  /* Full-bleed slider: snap after drag + autoplay */
+  const slides = document.getElementById('slides');
+  function snapSlides(el) {
+    const idx = Math.round(el.scrollLeft / 1920);
+    el.scrollTo({ left: idx * 1920, behavior: 'smooth' });
+  }
+  if (!reduce) {
+    let paused = false;
+    slides.addEventListener('pointerenter', () => paused = true);
+    slides.addEventListener('pointerleave', () => paused = false);
+    setInterval(() => {
+      if (paused) return;
+      const count = slides.children.length;
+      const idx = (Math.round(slides.scrollLeft / 1920) + 1) % count;
+      slides.scrollTo({ left: idx * 1920, behavior: 'smooth' });
+    }, 6000);
+  }
+})();
+
+/* Subtle motion: scroll reveals, hero intro, slide drift */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mark = (sel, cls, step = 0, base = 0) =>
+    document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add(cls);
+      el.style.setProperty('--d', `${base + i * step}ms`);
+    });
+
+  // Hero intro on load
+  const hero = document.querySelector('.hero');
+  hero.classList.add('is-intro');
+  mark('.hero__title', 'reveal', 0, 300);
+  mark('.hero__scroll, .hero__scroll-line', 'reveal-fade', 0, 900);
+  mark('.search', 'reveal', 0, 650);
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    hero.querySelectorAll('.reveal, .reveal-fade').forEach(el => el.classList.add('in'))));
+
+  // Text blocks rise in, staggered within each section
+  document.querySelectorAll('.page > section:not(.hero)').forEach(sec => {
+    sec.querySelectorAll(
+      '.about__heading, .about__body, .poss__line, .poss__body, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__cta, ' +
+      '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body'
+    ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${i * 120}ms`); });
+  });
+  mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', 150);
+  mark('.about__media, .location__tower', 'reveal');
+  mark('.about__media, .location__tower', 'reveal-media');
+  document.querySelectorAll('.cards, .categories__list').forEach(row =>
+    row.querySelectorAll('.card, .cat').forEach((el, i) => {
+      el.classList.add('reveal', 'reveal-media');
+      el.style.setProperty('--d', `${i * 140}ms`);
+    }));
+  mark('.slides__divider, .progress, .about__line, .about__line-accent', 'grow', 120, 200);
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal:not(.in), .reveal-fade:not(.in), .grow').forEach(el => io.observe(el));
+
+  // Slow drift on the active slide
+  const track = document.getElementById('slides');
+  const setActive = () => {
+    const idx = Math.round(track.scrollLeft / 1920);
+    [...track.children].forEach((s, i) => s.classList.toggle('is-active', i === idx));
+  };
+  track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(setActive, 120); }, { passive: true });
+  setActive();
+})();
+
+/* Nav "Search" brings you to the hero search and opens it */
+(() => {
+  const link = document.querySelector('.nav__action[href="#search"]');
+  const input = document.getElementById('searchInput');
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => input.focus({ preventScroll: true }), 450);
+  });
+})();

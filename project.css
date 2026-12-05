@@ -1,0 +1,32 @@
+/* Project detail page — same grid, type and colours as the results page */
+.pj { min-height: 100vh; }
+.pj > section, .pj > .pj__wrap { position: relative; width: 1920px; }
+.pj__hero { height: 760px; overflow: hidden; color: #fff; background: #14100d; }
+.pj__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pj__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.65) 100%); }
+.pj__back { position: absolute; left: 181px; top: 96px; z-index: 1; color: #fff; font-size: 12px; letter-spacing: 1.92px; text-transform: uppercase; }
+.pj__back:hover { opacity: .75; }
+.pj__heroText { position: absolute; left: 181px; bottom: 72px; max-width: 1000px; display: flex; flex-direction: column; gap: 16px; }
+.pj__name { font-size: 76px; line-height: 78px; font-weight: 300; }
+.pj__facts { font-size: 16px; opacity: .9; }
+.pj__price { position: absolute; right: 181px; bottom: 72px; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.pj__priceVal { font-size: 44px; line-height: 46px; font-weight: 300; }
+.pj__badge { position: static; }
+.pj__wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 96px; padding: 96px 181px 120px; align-items: start; }
+.pj__sec { scroll-margin-top: 90px; }
+.pj__sec + .pj__sec { margin-top: 96px; padding-top: 96px; border-top: 1px solid #e6ddd4; }
+.pj__h { margin-top: 16px; font-size: 44px; line-height: 48px; font-weight: 300; }
+.pj__body { margin-top: 32px; display: flex; flex-direction: column; gap: 22px; }
+.pj__intro { max-width: 760px; font-size: 18px; line-height: 28px; color: #3a2f26; }
+.pj__aside { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 24px; }
+.pj__card { padding: 32px; background: #fff; border: 1px solid #ece3da; border-radius: 6px; display: flex; flex-direction: column; gap: 14px; }
+.pj__card .hp__lab { margin: 0; }
+.pj__cardName { font-size: 28px; line-height: 32px; font-weight: 300; }
+.pj__cardPrice { font-size: 16px; color: #2a211b; }
+.pj__cardPrice b { font-weight: 500; }
+.pj__cta { width: 100%; justify-content: center; margin: 0; }
+.pj__cta.hp__btn--solid { margin-top: 8px; }
+.pj__jump { display: flex; flex-direction: column; border-top: 1px solid #e6ddd4; }
+.pj__jump a { padding: 14px 4px; border-bottom: 1px solid #e6ddd4; font-size: 12px; letter-spacing: 1.92px; text-transform: uppercase; color: var(--brown); }
+.pj__jump a:hover { padding-left: 10px; transition: padding .25s ease; }
+.pj__foot { padding: 40px 181px 64px; background: #14100d; }

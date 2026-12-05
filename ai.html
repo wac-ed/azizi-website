@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Azizi AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ai.css">
+</head>
+<body class="ai-page">
+  <header class="nav is-light" id="nav">
+    <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
+    <div class="nav__row">
+      <nav class="nav__left" aria-label="Primary">
+        <button class="nav__link has-caret" type="button">Property<span class="chev"></span></button>
+        <button class="nav__link has-caret" type="button">Communities<span class="chev"></span></button>
+        <button class="nav__link nav__link--medium has-caret" type="button">Retail<span class="chev"></span></button>
+        <a class="nav__link" href="index.html#about">About AZIZI</a>
+      </nav>
+      <a class="nav__logo" href="index.html" aria-label="Azizi home">
+        <img class="on-light" src="assets/logo-dark.svg" width="92" height="20" alt="Azizi">
+      </a>
+      <div class="nav__right">
+        <div class="nav__prefs">
+          <button class="nav__pref" type="button">EN<span class="chev"></span></button>
+          <button class="nav__pref" type="button">INR<span class="chev"></span></button>
+        </div>
+        <span class="nav__divider" aria-hidden="true"><img class="on-light" src="assets/divider-dark.svg" alt=""></span>
+        <div class="nav__actions">
+          <a class="nav__action" href="#ask"><span class="nav__icon"><img class="on-light" src="assets/icon-search-dark.svg" alt=""></span>Search</a>
+          <a class="nav__action" href="#advisor"><span class="nav__icon"><img class="on-light" src="assets/icon-call-dark.svg" alt=""></span>Call Us</a>
+          <a class="nav__action" href="#advisor"><span class="nav__icon"><img class="on-light" src="assets/icon-whatsapp-dark.svg" alt=""></span>Whatsapp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page ai" id="top">
+    <section class="ai__intro">
+      <a class="ai__back" href="index.html">← Back to home</a>
+      <p class="eyebrow eyebrow--brown ai__eyebrow"><img src="assets/ai-icon.svg" alt="" class="ai__spark"> Ask Azizi AI</p>
+    </section>
+
+    <!-- conversation turns are rendered here -->
+    <div class="thread" id="thread" aria-live="polite"></div>
+
+    <section class="advisor" id="advisor">
+      <div class="advisor__copy">
+        <p class="eyebrow eyebrow--sand">Prefer a person?</p>
+        <h2 class="h-display grad-text grad-white">Talk it through with an advisor.</h2>
+        <p class="body body--muted">Share this search with an Azizi advisor and they’ll follow up with availability, payment plans and viewing times.</p>
+      </div>
+      <div class="advisor__actions">
+        <button type="button" class="adv-btn adv-btn--solid" data-advisor="call">Speak to an advisor</button>
+        <button type="button" class="adv-btn" data-advisor="whatsapp">WhatsApp us</button>
+        <button type="button" class="adv-btn" data-advisor="viewing">Book a viewing</button>
+        <p class="advisor__status" id="advisorStatus" role="status"></p>
+      </div>
+      <p class="advisor__legal">Azizi AI can make mistakes. Prices, availability and travel times are indicative — confirm details with an advisor before making a decision.</p>
+    </section>
+    <div class="ai__spacer"></div>
+  </main>
+
+  <!-- compare tray + sticky follow-up box -->
+  <div class="dock" id="dock">
+    <div class="compare" id="compare" hidden>
+      <span class="compare__label">Compare</span>
+      <span class="compare__items" id="compareItems"></span>
+      <button type="button" class="compare__clear" id="compareClear">Clear</button>
+      <button type="button" class="compare__go" id="compareGo">Compare</button>
+    </div>
+    <form class="ask" id="ask">
+      <div class="dock__chips" id="dockChips" hidden></div>
+      <span class="ask__icon" aria-hidden="true"><img src="assets/ai-icon.svg" alt=""></span>
+      <input type="text" id="askInput" autocomplete="off" placeholder="Refine these results, e.g. “only ready to move”" aria-label="Refine these results">
+      <button type="button" class="ask__new" id="askNew" aria-label="New search"><span class="ask__plus" aria-hidden="true">+</span><span class="ask__newText">New search</span></button>
+      <button type="submit" class="ask__go" id="askGo">Refine</button>
+    </form>
+  </div>
+
+  <div class="hp-dim" id="detailDim" hidden></div>
+  <aside class="hp" id="detail" role="dialog" aria-modal="true" aria-label="Home details" hidden></aside>
+  <p class="hp-toast" id="detailToast" role="status" hidden></p>
+
+  <dialog class="cmp" id="cmpDialog" aria-labelledby="cmpTitle">
+    <div class="cmp__head">
+      <h2 id="cmpTitle" class="cmp__title grad-text grad-brown">Side by side</h2>
+      <button type="button" class="cmp__close" id="cmpClose" aria-label="Close">Close</button>
+    </div>
+    <div class="cmp__body" id="cmpBody"></div>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="ai.js"></script>
+</body>
+</html>

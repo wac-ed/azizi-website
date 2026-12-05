@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azizi — Homes with a Sense of Future</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation: transparent over hero, frosted "scrolled" variant after hero -->
+  <header class="nav" id="nav">
+    <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
+    <div class="nav__row">
+      <nav class="nav__left" aria-label="Primary">
+        <button class="nav__link has-caret" type="button">Property<span class="chev"></span></button>
+        <button class="nav__link has-caret" type="button">Communities<span class="chev"></span></button>
+        <button class="nav__link nav__link--medium has-caret" type="button">Retail<span class="chev"></span></button>
+        <a class="nav__link" href="#about">About AZIZI</a>
+      </nav>
+      <a class="nav__logo" href="#top" aria-label="Azizi home">
+        <img class="on-light" src="assets/logo-dark.svg" width="92" height="20" alt="Azizi">
+        <img class="on-dark" src="assets/logo-light.svg" width="92" height="20" alt="Azizi">
+      </a>
+      <div class="nav__right">
+        <div class="nav__prefs">
+          <button class="nav__pref" type="button">EN<span class="chev"></span></button>
+          <button class="nav__pref" type="button">INR<span class="chev"></span></button>
+        </div>
+        <span class="nav__divider" aria-hidden="true">
+          <img class="on-dark" src="assets/divider-light.svg" alt="">
+          <img class="on-light" src="assets/divider-dark.svg" alt="">
+        </span>
+        <div class="nav__actions">
+          <a class="nav__action" href="#search">
+            <span class="nav__icon"><img class="on-dark" src="assets/icon-search-light.svg" alt=""><img class="on-light" src="assets/icon-search-dark.svg" alt=""></span>Search
+          </a>
+          <a class="nav__action" href="tel:">
+            <span class="nav__icon"><img class="on-dark" src="assets/icon-call-light.svg" alt=""><img class="on-light" src="assets/icon-call-dark.svg" alt=""></span>Call Us
+          </a>
+          <a class="nav__action" href="#">
+            <span class="nav__icon"><img class="on-dark" src="assets/icon-whatsapp-light.svg" alt=""><img class="on-light" src="assets/icon-whatsapp-dark.svg" alt=""></span>Whatsapp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <!-- 1. Hero -->
+    <section class="hero" data-theme="dark">
+      <img class="hero__bg" src="assets/hero.webp" alt="Dubai skyline at sunset">
+      <h1 class="hero__title grad-text grad-hero">Homes with a Sense of<br>Future</h1>
+      <p class="hero__scroll">Scroll</p>
+      <span class="hero__scroll-line" aria-hidden="true"><span></span></span>
+
+      <form class="search" id="search" role="search">
+        <div class="modepill" id="modePill" role="radiogroup" aria-label="Search mode">
+          <button type="button" class="modepill__opt" role="radio" aria-checked="true" data-kind="ai" aria-label="Ask AI">
+            <img class="i-on" src="assets/mode-ai-on.svg" alt=""><img class="i-off" src="assets/mode-ai-off.svg" alt="">
+          </button>
+          <button type="button" class="modepill__opt" role="radio" aria-checked="false" data-kind="search" aria-label="Search">
+            <img class="i-on" src="assets/mode-search-on.svg" alt=""><img class="i-off" src="assets/mode-search-off.svg" alt="">
+          </button>
+        </div>
+        <label class="search__field">
+          <input type="text" id="searchInput" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel" aria-autocomplete="list" aria-label="Search projects or ask a question">
+          <span class="search__ghost" aria-hidden="true"><span class="search__hint">Search or ask&nbsp;&nbsp;·&nbsp;&nbsp;</span><span id="typeText"></span><span class="search__caret"><img src="assets/caret.svg" alt=""></span></span>
+        </label>
+        <button type="submit" class="btn-search" id="searchSubmit"><span class="btn-search__icon" aria-hidden="true"></span><span id="submitLabel">Search</span></button>
+        <div class="panel" id="searchPanel" role="listbox" aria-label="Suggestions" hidden></div>
+      </form>
+
+      <img class="hero__orb" src="assets/ai-orb.svg" alt="" aria-hidden="true">
+    </section>
+
+    <!-- 2. About -->
+    <section class="about" id="about">
+      <img class="about__glow" src="assets/glow.svg" alt="" aria-hidden="true">
+      <figure class="about__media">
+        <img src="assets/about.webp" alt="Azizi residential tower">
+        <span class="about__shade"></span>
+        <span class="rule about__line-accent"><img src="assets/stat-line-accent.svg" alt=""></span>
+        <span class="rule about__line"><img src="assets/stat-line.svg" alt=""></span>
+        <p class="about__stat grad-text grad-stat"><span class="n">45,000</span><span class="p">+</span></p>
+        <p class="about__stat-label eyebrow">Homes handed over</p>
+      </figure>
+      <div class="about__copy">
+      <div class="about__heading">
+        <p class="eyebrow eyebrow--brown">About AZIZI</p>
+        <h2 class="h-display grad-text grad-brown">Some places are built. Others are felt.</h2>
+      </div>
+      <div class="about__body">
+        <p class="body">Omai redefines destination living with an evolving ensemble of private villas, architecturally designed in harmony with their fabled locations. Impeccably appointed residences set the scene for rarefied experiences, realised through five-star service tailored only to you.</p>
+        <a class="link-cta link-cta--brown" href="#">Explore AZIZI<span class="rule"><img src="assets/underline-explore.svg" alt=""></span></a>
+      </div>
+      </div>
+    </section>
+
+    <!-- 3. Possibilities + highlight cards -->
+    <section class="possibilities">
+      <img class="poss__curve poss__curve--top" src="assets/curve-top.svg" alt="" aria-hidden="true">
+      <h2 class="poss__line poss__line--1 grad-text grad-thin-1">A world of possibilities,</h2>
+      <h2 class="poss__line poss__line--2 grad-text grad-thin-2">&nbsp;woven into everyday moments.</h2>
+      <img class="poss__curve poss__curve--bottom" src="assets/curve-bottom.svg" alt="" aria-hidden="true">
+      <div class="poss__body">
+        <p class="body">From distinctive architecture to thoughtfully imagined spaces, each Azizi address brings together the details, experiences and connections that make life truly extraordinary.</p>
+        <a class="link-cta link-cta--brown" href="#">Find your Place<span class="rule"><img src="assets/underline-find.svg" alt=""></span></a>
+      </div>
+
+      <div class="cards scroller" data-progress="cardsProgress">
+        <article class="card">
+          <div class="card__media"><img src="assets/card-1.webp" alt=""><img class="card__logo" src="assets/card-logo-1.svg" alt=""></div>
+          <p class="card__label">Homes handed over</p>
+        </article>
+        <article class="card">
+          <div class="card__media card__media--shade"><img src="assets/card-2.webp" alt=""><img class="card__logo" src="assets/card-logo-2.svg" alt=""></div>
+          <p class="card__label">Homes handed over</p>
+        </article>
+        <article class="card">
+          <div class="card__media card__media--crop"><img src="assets/card-4.webp" alt=""><img class="card__logo" src="assets/card-logo-3.svg" alt=""></div>
+          <p class="card__label">Homes handed over</p>
+        </article>
+        <article class="card">
+          <div class="card__media"><img src="assets/card-5.webp" alt=""><img class="card__logo" src="assets/card-logo-3.svg" alt=""></div>
+          <p class="card__label">Homes handed over</p>
+        </article>
+      </div>
+      <div class="progress cards__progress" id="cardsProgress">
+        <span class="rule progress__track"><img src="assets/progress-track.svg" alt=""></span>
+        <span class="rule progress__thumb"><img src="assets/progress-thumb.svg" alt=""></span>
+      </div>
+    </section>
+
+    <!-- 4. Full-bleed project slider -->
+    <section class="slides" data-theme="dark">
+      <div class="slides__track scroller" id="slides">
+        <div class="slide"><img src="assets/slide-1.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
+        <div class="slide"><img src="assets/slide-2.webp" alt=""><span class="slide__shade s2"></span></div>
+        <div class="slide"><img src="assets/slide-3.webp" alt=""><span class="slide__shade s3"></span></div>
+        <div class="slide"><img src="assets/slide-4.webp" alt=""><span class="slide__shade s4"></span></div>
+      </div>
+      <span class="rule slides__divider slides__divider--wide"><img src="assets/slide-divider-wide.svg" alt=""></span>
+      <span class="rule slides__divider slides__divider--narrow"><img src="assets/slide-divider-narrow.svg" alt=""></span>
+      <p class="eyebrow slides__loc">Dubai South</p>
+      <h3 class="slides__name">Azizi Venice</h3>
+      <p class="eyebrow slides__from">Apartments from</p>
+      <p class="slides__price">AED 758K</p>
+      <a class="link-cta link-cta--white slides__cta" href="#">View AZIZI VENICE<span class="rule"><img src="assets/underline-venice.svg" alt=""></span></a>
+    </section>
+
+    <!-- 5. Location -->
+    <section class="location" data-theme="dark">
+      <img class="location__bg" src="assets/location-blur.webp" alt="">
+      <div class="location__panel">
+        <ul class="location__list" aria-label="Azizi communities">
+          <li class="is-first">Um Fanain</li>
+          <li>Dubai South</li>
+          <li>Meydan-Riviera</li>
+          <li>Dubai Land (Milan)</li>
+          <li>Palm Jumeirah</li>
+          <li>Dubai Island</li>
+          <li>Al Furjan</li>
+          <li>Jebel Ali</li>
+          <li>Al Jaddaf &amp; DHCC</li>
+          <li>Jumeirah Village Circle</li>
+          <li>Studio City</li>
+          <li>Dubai Sports City</li>
+        </ul>
+      </div>
+      <div class="location__copy">
+      <div class="location__heading">
+        <p class="eyebrow eyebrow--sand">Location</p>
+        <h2 class="h-display grad-text grad-white">Some places are built. Others are felt.</h2>
+      </div>
+      <div class="location__body">
+        <p class="body body--muted">Omai redefines destination living with an evolving ensemble of private villas, architecturally designed in harmony with their fabled locations. Impeccably appointed residences set the scene for rarefied experiences, realised through five-star service tailored only to you.</p>
+        <a class="link-cta link-cta--sand" href="#">View 3D MAP<span class="rule"><img src="assets/underline-map.svg" alt=""></span></a>
+      </div>
+      </div>
+      <img class="location__tower" src="assets/location-tower.webp" alt="Azizi tower">
+    </section>
+
+    <!-- 6. Categories -->
+    <section class="categories">
+      <div class="categories__intro">
+        <div class="categories__heading">
+          <p class="eyebrow eyebrow--brown">About AZIZI</p>
+          <h2 class="h-display grad-text grad-brown-2">Every kind of home, in one place.</h2>
+        </div>
+        <div class="categories__body">
+          <p class="body">65 projects across 12 communities, from studios to mansions, shops to offices.</p>
+          <a class="link-cta link-cta--brown" href="#">Explore AZIZI<span class="rule"><img src="assets/underline-explore.svg" alt=""></span></a>
+        </div>
+      </div>
+      <div class="categories__list scroller" data-progress="catProgress">
+        <article class="cat">
+          <div class="cat__media"><img src="assets/category-1.webp" alt=""></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Apartments</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
+        </article>
+        <article class="cat">
+          <div class="cat__media cat__media--fill"><img src="assets/category-2.webp" alt=""></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Penthouses</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
+        </article>
+        <article class="cat">
+          <div class="cat__media"><img src="assets/category-3.webp" alt=""></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Villas and townhouses</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
+        </article>
+      </div>
+      <div class="progress cat__progress" id="catProgress">
+        <span class="rule progress__track"><img src="assets/category-progress.svg" alt=""></span>
+      </div>
+    </section>
+
+    <!-- 7. Invest -->
+    <section class="invest" data-theme="dark">
+      <img class="invest__bg" src="assets/invest-bg.webp" alt="">
+      <div class="invest__copy">
+      <div class="invest__heading">
+        <p class="eyebrow eyebrow--brown">About AZIZI</p>
+        <h2 class="h-display grad-text grad-white-warm">Invest in Dubai from AED 571K</h2>
+      </div>
+      <div class="invest__body">
+        <p class="body">65 projects across 12 communities, from studios to mansions, shops to offices.</p>
+        <a class="link-cta link-cta--brown" href="#">Explore AZIZI<span class="rule"><img src="assets/underline-explore.svg" alt=""></span></a>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
