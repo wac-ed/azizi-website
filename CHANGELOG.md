@@ -2,6 +2,23 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.5.0 — 2026-12-06
+- Wishlist (new `wishlist.js`, `wishlist.css`, heart icons), added on top of the existing site:
+  - Save a home with the heart on each result card (top-right of the photo; Compare moves to the
+    bottom-left), in the home detail panel header, on the project page ("Save to wishlist"), and on
+    the Azizi Venice slide. The bedroom type being viewed is saved with it. "Saved / Removed · Undo"
+    toast.
+  - "Wishlist" with a count in the desktop nav; a heart with a badge in the phone header, and a
+    Wishlist item in the phone menu.
+  - Wishlist panel (side panel on desktop, bottom sheet on phones): each home with its saved price,
+    View details, Remove; tick 2–3 to Compare side by side; Register interest in all (one form,
+    each home tickable); Share list (copies an `index.html?wl=…` link that opens the same list).
+  - Kept on this device (localStorage, carried in window.name where storage is blocked). Prototype:
+    nothing is sent.
+- Existing code only gained two data tags the wishlist reads (`data-unit` on result cards, `data-id`
+  / `data-unit` on the detail panel and project card) and the phone menu reads an item's
+  `data-label`. All existing flows re-tested unchanged.
+
 ## v1.4.0 — 2026-12-05
 - Real phone layout. Phones (and any screen under 1000px wide) no longer get the shrunken 1920px
   desktop page, which iPhone Safari zoomed and let drift sideways. The site now renders at the

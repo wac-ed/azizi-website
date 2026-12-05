@@ -44,7 +44,7 @@
   const acts = el('div', 'mnav__actions');
   nav.querySelectorAll('.nav__action').forEach(src => {
     const ic = src.querySelector('img.on-light');
-    acts.append(item(src, 'mnav__action', src.textContent.trim(), ic && ic.getAttribute('src')));
+    acts.append(item(src, 'mnav__action', src.dataset.label || src.textContent.trim(), ic && ic.getAttribute('src')));
   });
   const prefs = el('div', 'mnav__prefs');
   prefs.style.setProperty('--i', i++);

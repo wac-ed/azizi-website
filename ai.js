@@ -184,6 +184,7 @@
 
   const card = (p, f, i, best) => {
     const a = el('article', 'home rise'); a.dataset.id = p.id; a.style.setProperty('--d', `${i * 90}ms`);
+    a.dataset.unit = String(f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0); // read by the wishlist
     const m = el('div', 'home__media');
     const img = el('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy';
     m.append(img);
@@ -774,6 +775,7 @@
     const units = unitsFor(p);
     const u = units[Math.min(detail.unit, units.length - 1)];
     dp.replaceChildren();
+    dp.dataset.id = p.id; dp.dataset.unit = String(units.indexOf(u)); // read by the wishlist
 
     // header
     const head = el('div', 'hp__media');

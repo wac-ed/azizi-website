@@ -59,6 +59,7 @@
 
     aside.replaceChildren();
     const card = el('div', 'pj__card');
+    card.dataset.id = p.id; card.dataset.unit = String(st.unit); // read by the wishlist
     card.append(el('p', 'hp__lab', p.area), el('p', 'pj__cardName', p.name));
     const u = unitsFor(p)[st.unit];
     const pr = el('p', 'pj__cardPrice'); pr.append(`${u.label} from `, el('b', null, aed(u.price)));
