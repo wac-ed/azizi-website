@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.3.1 — 2026-12-05
+- Phone menu animations reworked: the hamburger lines meet in the middle and then turn into an X (and
+  back the same way); the menu fades in while sliding down slightly, its items rise in one after another,
+  and it closes faster without a stagger.
+- Every script and stylesheet link now carries a version (`?v=1.3.1`), so phones load the new files
+  straight after a release instead of reusing old cached ones.
+
 ## v1.3.0 — 2026-12-05
 - Phones (and narrow windows under 1000px): the desktop nav is replaced by a real-size header with the
   Azizi logo and a hamburger button. It opens a full-screen menu with Property, Communities, Retail,

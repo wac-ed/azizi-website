@@ -366,25 +366,34 @@ html.mobile .mnav.is-light::before, html.mnav-open .mnav::before { opacity: 0; }
   position: relative; width: calc(var(--u) * 44px); height: calc(var(--u) * 44px);
   background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
+/* Burger <-> X in two steps: the lines meet in the middle, then turn. Reverses the same way. */
+.mnav { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); }
 .mnav__burger span {
   position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 22px); height: calc(var(--u) * 1.5px);
-  margin-left: calc(var(--u) * -11px); background: currentColor; border-radius: 1px;
-  transition: transform .45s var(--ease-soft), opacity .25s ease;
+  margin-left: calc(var(--u) * -11px); background: currentColor; border-radius: 1px; transform-origin: 50% 50%;
+  rotate: 0deg; translate: 0 0;
+  transition: rotate .28s var(--ease-io), translate .28s var(--ease-io) .26s, width .28s var(--ease-io) .26s, opacity .2s ease .2s;
 }
-.mnav__burger span:nth-child(1) { transform: translateY(calc(var(--u) * -7px)); }
-.mnav__burger span:nth-child(3) { transform: translateY(calc(var(--u) * 7px)); width: calc(var(--u) * 14px); }
-html.mnav-open .mnav__burger span:nth-child(1) { transform: rotate(45deg); }
-html.mnav-open .mnav__burger span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
-html.mnav-open .mnav__burger span:nth-child(3) { transform: rotate(-45deg); width: calc(var(--u) * 22px); }
+.mnav__burger span:nth-child(1) { translate: 0 calc(var(--u) * -7px); }
+.mnav__burger span:nth-child(3) { translate: 0 calc(var(--u) * 7px); width: calc(var(--u) * 14px); }
+html.mnav-open .mnav__burger span { transition: translate .28s var(--ease-io), width .28s var(--ease-io), opacity .15s ease, rotate .4s var(--ease-out) .24s; }
+html.mnav-open .mnav__burger span:nth-child(1) { translate: 0 0; rotate: 45deg; }
+html.mnav-open .mnav__burger span:nth-child(2) { opacity: 0; }
+html.mnav-open .mnav__burger span:nth-child(3) { translate: 0 0; rotate: -45deg; width: calc(var(--u) * 22px); }
 
+/* Sheet: fades in while sliding down a touch; closes quicker, without a stagger. */
 html.mobile .mnav__sheet {
   --u: var(--ok, 1);
-  display: block; position: fixed; inset: 0; z-index: 59; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: block; position: fixed; inset: 0; z-index: 59; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   background: #faf7f5; color: var(--text-default);
-  opacity: 0; visibility: hidden; clip-path: inset(0 0 100% 0);
-  transition: opacity .4s ease, clip-path .55s var(--ease-soft), visibility 0s linear .55s;
+  opacity: 0; visibility: hidden; transform: translateY(calc(var(--u) * -12px));
+  transition: opacity .38s cubic-bezier(.4, 0, .2, 1) .08s, transform .46s cubic-bezier(.4, 0, .2, 1) .08s, visibility 0s linear .55s;
+  will-change: opacity, transform;
 }
-html.mnav-open .mnav__sheet { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0); transition: opacity .3s ease, clip-path .6s var(--ease-soft), visibility 0s; }
+html.mnav-open .mnav__sheet {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
 html.mnav-open, html.mnav-open body { overflow: hidden; }
 .mnav__inner {
   min-height: 100%; display: flex; flex-direction: column;
@@ -392,12 +401,12 @@ html.mnav-open, html.mnav-open body { overflow: hidden; }
 }
 .mnav__list { display: flex; flex-direction: column; }
 .mnav__link, .mnav__action, .mnav__prefs {
-  opacity: 0; transform: translateY(calc(var(--u) * 14px));
-  transition: opacity .3s ease, transform .3s ease;
+  opacity: 0; transform: translateY(calc(var(--u) * 18px));
+  transition: opacity .22s ease, transform .3s ease;
 }
 html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__prefs {
   opacity: 1; transform: none;
-  transition: opacity .5s ease calc(.12s + var(--i) * .05s), transform .6s var(--ease-soft) calc(.12s + var(--i) * .05s);
+  transition: opacity .6s cubic-bezier(.22, 1, .36, 1) calc(.14s + var(--i) * .045s), transform .8s cubic-bezier(.22, 1, .36, 1) calc(.14s + var(--i) * .045s);
 }
 .mnav__link {
   display: flex; align-items: center; justify-content: space-between; width: 100%;
@@ -426,5 +435,5 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 /* pages that open with a light header: keep their top content clear of the phone bar */
 html.mobile body.ai-page { padding-top: calc(var(--ok, 1) * 40px); }
 @media (prefers-reduced-motion: reduce) {
-  .mnav__sheet, .mnav__link, .mnav__action, .mnav__prefs, .mnav__burger span { transition: none !important; }
+  .mnav__sheet, .mnav__link, .mnav__action, .mnav__prefs, .mnav__burger span, html.mnav-open .mnav__burger span { transition: none !important; }
 }
