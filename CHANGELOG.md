@@ -1,6 +1,6 @@
 # Changelog
 
-Every push to `main` is tagged with a version (`vMAJOR.MINOR.PATCH`).
+Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
 ## v1.0.2 — 2026-12-05
 - Fix overlapping text on phones. Opened directly on a phone or tablet, the page now tells the browser
