@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.2.0 — 2026-12-05
+- Pitch video (`media/Azizi-Website-Proposal-by-wac.mp4`, 2:23): same screens and flow as the showcase,
+  re-voiced as wac presenting the new website to Azizi (each feature tied to what it does for buyers and
+  the sales team), slightly more confident piano-and-strings music, and a wac logo end card.
+
 ## v1.1.1 — 2026-12-05
 - Showcase video v2 (`media/Azizi-AI-Search-Showcase-v2.mp4`, 2:19): same flow as v1, filmed on the
   latest home page (now with a Burj Azizi stop), at a medium pace with smoother capture, a warmer
