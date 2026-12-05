@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .possibilities { height: 2013px; background: linear-gradient(180deg, #f9f5f2 0%, #fff 50%, #f9f5f2 100%); }
 .poss__curve { position: absolute; width: calc(580px * 1.0052); height: 186px; }
 .poss__curve--top { left: calc(1095px - 580px * .0026); top: 145px; }
-.poss__curve--bottom { left: calc(181px - 580px * .0026); top: 614px; transform: scaleX(-1); }
+.poss__curve--bottom { left: calc(181px - 580px * .0026); top: 617px; height: 183px; transform: scaleX(-1); }
 .poss__line { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; font-size: 104px; font-weight: 100; line-height: normal; }
 .poss__line--1 { left: 1231px; top: 352px; }
 .poss__line--2 { left: 902px; top: 465px; }
@@ -197,14 +197,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .location__tower { position: absolute; left: 795px; top: 291px; width: 330px; height: 497px; object-fit: cover; object-position: bottom; }
 
 /* ---------- 6. Categories ---------- */
-.categories { height: 1139px; background: #fff; }
-.categories__intro { position: absolute; left: 181px; top: 232px; width: 410px; }
+.categories { height: 1183px; background: #fff; }
+.categories__intro { position: absolute; left: 181px; top: 276px; width: 410px; }
 .categories__heading { display: flex; flex-direction: column; gap: 20px; }
 .categories__heading .h-display { width: 331px; }
 .categories__body { margin-top: 48px; width: 407px; display: flex; flex-direction: column; gap: 57px; align-items: flex-start; }
 .categories__body .body { width: 287px; }
 .categories__body .link-cta { width: 112px; }
-.categories__list { position: absolute; left: 653px; top: 232px; right: 0; display: flex; gap: 16px; padding-right: 181px; }
+.categories__list { position: absolute; left: 653px; top: 276px; right: 0; display: flex; gap: 16px; padding-right: 181px; }
 .cat { flex: 0 0 456px; display: flex; flex-direction: column; gap: 29px; }
 .cat__media { height: 573px; overflow: hidden; }
 .cat__media--fill { background: #d9d9d9; }
@@ -213,17 +213,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cat:hover .cat__media img { transform: scale(1.03); }
 .cat__text { width: 246px; display: flex; flex-direction: column; gap: 16px; }
 .cat__title { font-size: 20px; line-height: 20px; font-weight: 400; }
-.cat__progress { left: 655px; top: 979px; width: 1084px; }
+.cat__progress { left: 655px; top: 1023px; width: 1084px; }
 
 /* ---------- 7. Invest ---------- */
 .invest { height: 1080px; overflow: hidden; background: #050407; }
 .invest__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.invest__copy { position: absolute; left: 1282px; top: 351px; width: 410px; display: flex; flex-direction: column; gap: 48px; }
+.invest__copy { position: absolute; left: 1282px; top: 301px; width: 410px; display: flex; flex-direction: column; gap: 40px; }
 .invest__heading { width: 410px; display: flex; flex-direction: column; gap: 20px; }
-.invest__heading .h-display { width: 331px; }
-.invest__body { width: 407px; display: flex; flex-direction: column; gap: 57px; align-items: flex-start; }
-.invest__body .body { width: 287px; color: #9f9f9f; }
-.invest__body .link-cta { width: 112px; }
+.invest__heading .h-display { width: 363px; }
+.invest__body { width: 407px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.invest__body .body { width: 357px; color: #9f9f9f; }
+.invest__body .link-cta { width: 151px; }
+.invest__list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.invest__list li { width: 357px; font-size: 14px; line-height: 20px; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, #fff, rgba(153,153,153,0)); }
 
 @media (prefers-reduced-motion: reduce) {
   .about__glow, .hero__scroll-line span, .search__caret { animation: none; }
@@ -308,3 +310,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 html.tmode, html.tmode body { overflow-x: hidden; }
 .tmode .page { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 0; }
 .tmode .nav { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 0; }
+
+/* ---------- Venice slider marks ---------- */
+.slides__mark { position: absolute; top: 734px; width: 49px; height: 25px; pointer-events: none; }
+
+/* ---------- 4b. Burj Azizi ---------- */
+.burj { height: 1093px; background: #fff; overflow: hidden; }
+.burj__bar { position: absolute; top: 0; width: 43px; height: 1093px; background: #f3f3f3; }
+.burj__media { position: absolute; left: 338px; top: 156px; width: 620px; height: 801.044px; overflow: hidden; }
+.burj__media > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.burj__logo { position: absolute; left: 182px; top: 79px; width: 281px; height: 73px; }
+.burj__line { position: absolute; left: 116.59px; top: 739.32px; width: 467px; mix-blend-mode: overlay; }
+.burj__line-accent { position: absolute; left: 36px; top: 739px; width: 66.754px; }
+.burj__copy { position: absolute; left: 1125px; top: 405px; width: 410px; display: flex; flex-direction: column; gap: 37px; }
+.burj__heading { display: flex; flex-direction: column; gap: 20px; }
+.burj__body { width: 410px; display: flex; flex-direction: column; gap: 57px; align-items: flex-start; }
+.burj__body .link-cta { width: 112px; }
+.grad-burj { background-image: linear-gradient(155.92deg, #5d432e 4.99%, rgba(158,122,94,.42) 38.19%, #5c422d 80.06%); }
+
+/* ---------- 8–9. Lifestyle photo, scene, light block (Figma spacing kept) ---------- */
+.lifestyle { height: 3420px; background: #fff; }
+.lifestyle__img { position: absolute; left: 181px; top: 1542px; width: 1558px; height: 872px; object-fit: cover; }
+.scene { height: 1440px; background: #fff; overflow: hidden; }
+.scene__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.softblock { height: 1139px; background: #faf7f5; }

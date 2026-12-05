@@ -260,18 +260,18 @@
   document.querySelectorAll('.page > section:not(.hero)').forEach(sec => {
     sec.querySelectorAll(
       '.about__heading, .about__body, .poss__line, .poss__body, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__cta, ' +
-      '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body'
+      '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__heading, .burj__body'
     ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${i * 120}ms`); });
   });
   mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', 150);
-  mark('.about__media, .location__tower', 'reveal');
-  mark('.about__media, .location__tower', 'reveal-media');
+  mark('.about__media, .location__tower, .burj__media, .lifestyle__img', 'reveal');
+  mark('.about__media, .location__tower, .burj__media', 'reveal-media');
   document.querySelectorAll('.cards, .categories__list').forEach(row =>
     row.querySelectorAll('.card, .cat').forEach((el, i) => {
       el.classList.add('reveal', 'reveal-media');
       el.style.setProperty('--d', `${i * 140}ms`);
     }));
-  mark('.slides__divider, .progress, .about__line, .about__line-accent', 'grow', 120, 200);
+  mark('.slides__divider, .progress, .about__line, .about__line-accent, .burj__line, .burj__line-accent', 'grow', 120, 200);
 
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

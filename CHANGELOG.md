@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.1.0 — 2026-12-05
+- Home page updated to the latest Figma: new Burj Azizi section after the Venice slider (tower image,
+  logo, copy and the five fading bars), two brand marks on the Venice slider, new Invest copy with four
+  benefit lines and a Register Interest link, updated lower curve graphic, and the new lower page
+  (lifestyle photo, gradient scene and light block, with Figma's spacing). Location, Categories and
+  Invest moved down accordingly.
+
 ## v1.0.3 — 2026-12-05
 - Add `media/Azizi-AI-Search-Showcase.mp4`: a 3:01 showcase of the website and AI search
   (1080p, 30 fps, voice-over and ambient music). The website itself is unchanged.
