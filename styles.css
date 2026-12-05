@@ -334,3 +334,97 @@ html.tmode, html.tmode body { overflow-x: hidden; }
 .scene { height: 1440px; background: #fff; overflow: hidden; }
 .scene__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .softblock { height: 1139px; background: #faf7f5; }
+
+/* ---------- Phone header + hamburger menu (html.mobile, set by scale.js) ----------
+   Sizes are real-screen pixels: calc(var(--ok) * N). */
+.mnav, .mnav__sheet { display: none; }
+html.mobile .nav { display: none; }
+html.mobile .mnav {
+  --u: var(--ok, 1);
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  height: calc(var(--u) * 56px); padding: 0 calc(var(--u) * 8px) 0 calc(var(--u) * 20px);
+  color: #fff; transition: background-color .35s ease, box-shadow .35s ease, color .35s ease;
+}
+html.mobile .mnav::before { /* soft shade so the white logo reads over photos */
+  content: ""; position: absolute; inset: 0 0 calc(var(--u) * -24px); z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.32), rgba(0,0,0,0)); transition: opacity .35s ease;
+}
+html.mobile .mnav.is-light, html.mnav-open .mnav {
+  color: var(--text-default); background: rgba(250,247,245,.94);
+  -webkit-backdrop-filter: saturate(1.2) blur(calc(var(--u) * 14px)); backdrop-filter: saturate(1.2) blur(calc(var(--u) * 14px));
+}
+html.mobile .mnav.is-light.is-scrolled { box-shadow: 0 1px 0 rgba(30,30,30,.08); }
+html.mnav-open .mnav { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.mobile .mnav.is-light::before, html.mnav-open .mnav::before { opacity: 0; }
+.mnav__logo { position: relative; display: block; width: calc(var(--u) * 92px); height: calc(var(--u) * 20px); }
+.mnav__logo img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s ease; }
+.mnav .on-light { opacity: 0; }
+.mnav.is-light .on-light, html.mnav-open .mnav .on-light { opacity: 1; }
+.mnav.is-light .on-dark, html.mnav-open .mnav .on-dark { opacity: 0; }
+.mnav__burger {
+  position: relative; width: calc(var(--u) * 44px); height: calc(var(--u) * 44px);
+  background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mnav__burger span {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 22px); height: calc(var(--u) * 1.5px);
+  margin-left: calc(var(--u) * -11px); background: currentColor; border-radius: 1px;
+  transition: transform .45s var(--ease-soft), opacity .25s ease;
+}
+.mnav__burger span:nth-child(1) { transform: translateY(calc(var(--u) * -7px)); }
+.mnav__burger span:nth-child(3) { transform: translateY(calc(var(--u) * 7px)); width: calc(var(--u) * 14px); }
+html.mnav-open .mnav__burger span:nth-child(1) { transform: rotate(45deg); }
+html.mnav-open .mnav__burger span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+html.mnav-open .mnav__burger span:nth-child(3) { transform: rotate(-45deg); width: calc(var(--u) * 22px); }
+
+html.mobile .mnav__sheet {
+  --u: var(--ok, 1);
+  display: block; position: fixed; inset: 0; z-index: 59; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #faf7f5; color: var(--text-default);
+  opacity: 0; visibility: hidden; clip-path: inset(0 0 100% 0);
+  transition: opacity .4s ease, clip-path .55s var(--ease-soft), visibility 0s linear .55s;
+}
+html.mnav-open .mnav__sheet { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0); transition: opacity .3s ease, clip-path .6s var(--ease-soft), visibility 0s; }
+html.mnav-open, html.mnav-open body { overflow: hidden; }
+.mnav__inner {
+  min-height: 100%; display: flex; flex-direction: column;
+  padding: calc(var(--u) * 96px) calc(var(--u) * 28px) calc(var(--u) * 40px);
+}
+.mnav__list { display: flex; flex-direction: column; }
+.mnav__link, .mnav__action, .mnav__prefs {
+  opacity: 0; transform: translateY(calc(var(--u) * 14px));
+  transition: opacity .3s ease, transform .3s ease;
+}
+html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__prefs {
+  opacity: 1; transform: none;
+  transition: opacity .5s ease calc(.12s + var(--i) * .05s), transform .6s var(--ease-soft) calc(.12s + var(--i) * .05s);
+}
+.mnav__link {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: calc(var(--u) * 16px) 0; border: 0; border-bottom: 1px solid #e6ddd4; background: none;
+  font: 300 calc(var(--u) * 30px)/1.15 var(--font); letter-spacing: -.01em; color: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.mnav__chev {
+  width: calc(var(--u) * 9px); height: calc(var(--u) * 9px); margin-right: calc(var(--u) * 4px);
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); opacity: .55;
+}
+.mnav__actions { display: flex; flex-direction: column; gap: calc(var(--u) * 4px); margin-top: calc(var(--u) * 36px); }
+.mnav__action {
+  display: flex; align-items: center; gap: calc(var(--u) * 14px); padding: calc(var(--u) * 12px) 0;
+  font: 400 calc(var(--u) * 13px)/1 var(--font); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--brown); text-decoration: none; background: none; border: 0; cursor: pointer;
+}
+.mnav__action img { width: calc(var(--u) * 18px); height: calc(var(--u) * 18px); }
+.mnav__prefs { display: flex; gap: calc(var(--u) * 10px); margin-top: auto; padding-top: calc(var(--u) * 40px); }
+.mnav__pref {
+  display: inline-flex; align-items: center; gap: calc(var(--u) * 10px);
+  padding: calc(var(--u) * 10px) calc(var(--u) * 16px); border: 1px solid #ddd3c9; border-radius: 999px; background: none;
+  font: 400 calc(var(--u) * 12px)/1 var(--font); letter-spacing: .12em; color: var(--text-default); cursor: pointer;
+}
+.mnav__pref .mnav__chev { width: calc(var(--u) * 6px); height: calc(var(--u) * 6px); margin: 0 0 calc(var(--u) * 3px); transform: rotate(45deg); }
+.mnav__link:focus-visible, .mnav__action:focus-visible, .mnav__pref:focus-visible, .mnav__burger:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+/* pages that open with a light header: keep their top content clear of the phone bar */
+html.mobile body.ai-page { padding-top: calc(var(--ok, 1) * 40px); }
+@media (prefers-reduced-motion: reduce) {
+  .mnav__sheet, .mnav__link, .mnav__action, .mnav__prefs, .mnav__burger span { transition: none !important; }
+}

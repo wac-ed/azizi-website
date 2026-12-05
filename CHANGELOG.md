@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.3.0 — 2026-12-05
+- Phones (and narrow windows under 1000px): the desktop nav is replaced by a real-size header with the
+  Azizi logo and a hamburger button. It opens a full-screen menu with Property, Communities, Retail,
+  About AZIZI, Search, Call Us, WhatsApp and the EN / INR switches. Each item does exactly what the
+  matching desktop control does. The header follows the page (white over the hero, light once
+  scrolled); the menu closes with the X, Escape, or on rotating to a wide screen. New file `mnav.js`;
+  `scale.js` now marks phone layouts. Desktop is unchanged.
+
 ## v1.2.0 — 2026-12-05
 - Pitch video (`media/Azizi-Website-Proposal-by-wac.mp4`, 2:23): same screens and flow as the showcase,
   re-voiced as wac presenting the new website to Azizi (each feature tied to what it does for buyers and

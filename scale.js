@@ -8,12 +8,19 @@
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="viewport"]');
   const top = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
-  if (top && meta && Math.min(screen.width, screen.height) < 1000) meta.setAttribute('content', 'width=1920');
+  const forced = !!(top && meta && Math.min(screen.width, screen.height) < 1000);
+  if (forced) meta.setAttribute('content', 'width=1920');
 
   let page = null, ro = null;
   const apply = () => {
     const s = Math.min(window.innerWidth, 2560) / 1920;
     root.style.setProperty('--zoom', s);
+    // Phone layout: the real width of the screen in device pixels, and how many layout
+    // pixels make one real pixel (--ok) so the phone header and menu keep real-world sizes.
+    const land = window.innerWidth > window.innerHeight;
+    const realW = forced ? (land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) : window.innerWidth;
+    root.classList.toggle('mobile', realW < 1000);
+    root.style.setProperty('--ok', forced ? window.innerWidth / realW : 1);
     const t = s < 0.6;
     root.classList.toggle('tmode', t);
     page = page || document.querySelector('.page');
