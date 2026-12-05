@@ -1,27 +1,34 @@
-/* Scales the 1920px artboard to the screen.
-   - Opened directly on a phone or tablet: tell the browser the page is 1920px wide, so it shrinks
-     the whole page itself (text stays crisp and pinch-zoom works).
-   - Desktop: CSS zoom.
-   - Small screens where the viewport can't be set (e.g. inside a frame): CSS transform, because
-     zooming far below ~60% makes WebKit enlarge tiny text past its box. */
+/* Fits the site to the screen.
+   - Phones and narrow windows (under 1000px): a real phone layout at the screen's own width
+     (html.ph, styles in mobile.css). Nothing is scaled, so nothing can zoom or drift.
+   - Desktop: the 1920px artboard scaled with CSS zoom.
+   - Tablets in landscape: the browser is told the page is 1920px wide, so it fits it itself.
+   - Wide frames below 60% scale: CSS transform, because zooming far below ~60% makes WebKit
+     enlarge tiny text past its box. */
 (() => {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="viewport"]');
   const top = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
-  const forced = !!(top && meta && Math.min(screen.width, screen.height) < 1000);
-  if (forced) meta.setAttribute('content', 'width=1920');
+  const touch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in window;
+  const NATIVE = 'width=device-width, initial-scale=1, viewport-fit=cover';
 
-  let page = null, ro = null;
+  let page = null, ro = null, lastMeta = '';
+  const setMeta = c => { if (meta && c !== lastMeta) { meta.setAttribute('content', c); lastMeta = c; } };
+
   const apply = () => {
-    const s = Math.min(window.innerWidth, 2560) / 1920;
-    root.style.setProperty('--zoom', s);
-    // Phone layout: the real width of the screen in device pixels, and how many layout
-    // pixels make one real pixel (--ok) so the phone header and menu keep real-world sizes.
+    // the screen's real width in the current orientation
     const land = window.innerWidth > window.innerHeight;
-    const realW = forced ? (land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) : window.innerWidth;
-    root.classList.toggle('mobile', realW < 1000);
-    root.style.setProperty('--ok', forced ? window.innerWidth / realW : 1);
-    const t = s < 0.6;
+    const tablet = top && touch && Math.min(screen.width, screen.height) < 1000;
+    const realW = tablet ? (land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) : window.innerWidth;
+    const phone = realW < 1000;
+    if (tablet) setMeta(phone ? NATIVE : 'width=1920');
+
+    const s = phone ? 1 : Math.min(window.innerWidth, 2560) / 1920;
+    root.classList.toggle('ph', phone);
+    root.classList.toggle('mobile', phone);
+    root.style.setProperty('--ok', 1);
+    root.style.setProperty('--zoom', s);
+    const t = !phone && s < 0.6;
     root.classList.toggle('tmode', t);
     page = page || document.querySelector('.page');
     if (page) page.style.marginBottom = t ? `${-page.offsetHeight * (1 - s)}px` : '';
@@ -30,6 +37,7 @@
   window.AZFit = { apply, s: 1 };
   apply();
   window.addEventListener('resize', apply);
+  window.addEventListener('orientationchange', () => setTimeout(apply, 120));
   document.addEventListener('DOMContentLoaded', () => {
     apply();
     page = document.querySelector('.page');

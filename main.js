@@ -222,8 +222,9 @@
   /* Full-bleed slider: snap after drag + autoplay */
   const slides = document.getElementById('slides');
   function snapSlides(el) {
-    const idx = Math.round(el.scrollLeft / 1920);
-    el.scrollTo({ left: idx * 1920, behavior: 'smooth' });
+    const w = el.clientWidth || 1920;
+    const idx = Math.round(el.scrollLeft / w);
+    el.scrollTo({ left: idx * w, behavior: 'smooth' });
   }
   if (!reduce) {
     let paused = false;
@@ -232,8 +233,9 @@
     setInterval(() => {
       if (paused) return;
       const count = slides.children.length;
-      const idx = (Math.round(slides.scrollLeft / 1920) + 1) % count;
-      slides.scrollTo({ left: idx * 1920, behavior: 'smooth' });
+      const w = slides.clientWidth || 1920;
+      const idx = (Math.round(slides.scrollLeft / w) + 1) % count;
+      slides.scrollTo({ left: idx * w, behavior: 'smooth' });
     }, 6000);
   }
 })();
@@ -281,7 +283,7 @@
   // Slow drift on the active slide
   const track = document.getElementById('slides');
   const setActive = () => {
-    const idx = Math.round(track.scrollLeft / 1920);
+    const idx = Math.round(track.scrollLeft / (track.clientWidth || 1920));
     [...track.children].forEach((s, i) => s.classList.toggle('is-active', i === idx));
   };
   track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(setActive, 120); }, { passive: true });

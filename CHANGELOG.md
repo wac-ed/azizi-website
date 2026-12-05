@@ -2,6 +2,21 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.4.0 — 2026-12-05
+- Real phone layout. Phones (and any screen under 1000px wide) no longer get the shrunken 1920px
+  desktop page, which iPhone Safari zoomed and let drift sideways. The site now renders at the
+  phone's own width with its own layout (new `mobile.css`, active under `html.ph`):
+  - Home: full-screen hero with the search bar at the bottom of the screen; About, Burj Azizi,
+    Location, Categories and Invest stack as single columns; highlight and home-type cards swipe
+    sideways with snapping; the Venice slider is full width.
+  - Results: one column, question and "Understood as" on top, listings below, the refine bar fixed
+    to the bottom above the home indicator; compare tray, compare table, home details and Register
+    interest open full-screen.
+  - Project page: price, Register interest and section links first, then the details.
+- `scale.js`: decides phone vs. desktop by the screen's real width; tablets in landscape keep the
+  scaled desktop page. Slider snapping in `main.js` now uses the slide's real width.
+- Asset links versioned `?v=1.4.0`. Desktop is unchanged.
+
 ## v1.3.1 — 2026-12-05
 - Phone menu animations reworked: the hamburger lines meet in the middle and then turn into an X (and
   back the same way); the menu fades in while sliding down slightly, its items rise in one after another,
