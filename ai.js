@@ -1,9 +1,7 @@
 {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fit = () => root.style.setProperty('--zoom', Math.min(window.innerWidth, 2560) / 1920);
-  fit();
-  window.addEventListener('resize', fit);
+  // page scaling lives in scale.js
 
   const { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor } = window.AZ;
   const AREAS = [...new Set(PROJECTS.map(p => p.area))];

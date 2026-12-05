@@ -1,8 +1,6 @@
 {
   const root = document.documentElement;
-  const fit = () => root.style.setProperty('--zoom', Math.min(window.innerWidth, 2560) / 1920);
-  fit();
-  window.addEventListener('resize', fit);
+  // page scaling lives in scale.js
 
   const { byId, BOOK_URL, el, aed, bedsText, unitsFor, sections: S, registerInterest } = window.AZ;
 

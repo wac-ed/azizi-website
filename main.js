@@ -3,8 +3,8 @@
 
   /* Scale the 1920px artboard to the viewport */
   const fit = () => {
-    const z = Math.min(window.innerWidth, 2560) / 1920;
-    root.style.setProperty('--zoom', z);
+    window.AZFit.apply();
+    const z = window.AZFit.s;
     // hero fills the first screen so the search bar is always visible (design height 1080, never below 620)
     root.style.setProperty('--hero-h', `${Math.round(Math.max(620, Math.min(1080, window.innerHeight / z)))}px`);
   };

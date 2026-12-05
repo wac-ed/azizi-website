@@ -455,3 +455,10 @@ html { scroll-behavior: smooth; }
 .ask.is-open .ask__go { height: 42px; padding: 0 24px; }
 .ask.is-open .ask__new { height: 42px; }
 @media (prefers-reduced-motion: reduce) { .ask, .ask *, .ask .dock__chips { transition: none !important; } }
+
+/* ---------- Transform scaling for small screens (see scale.js) ---------- */
+.tmode .dock { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 100%; }
+.tmode .hp { zoom: 1; bottom: auto; height: calc(100vh / var(--zoom)); transform-origin: 100% 0; transform: translateX(100%) scale(var(--zoom)); }
+.tmode .hp.is-open { transform: translateX(0) scale(var(--zoom)); }
+.tmode .hp-toast { zoom: 1; transform: translateX(-50%) scale(var(--zoom)); transform-origin: 50% 0; }
+.tmode .cmp, .tmode .ri { zoom: 1; transform: scale(var(--zoom)); transform-origin: 50% 50%; }

@@ -303,3 +303,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .modepill__opt:not([aria-checked="true"]):hover { background: rgba(255,255,255,.08); }
 .modepill__opt:focus-visible { outline: 1px solid #d0cdca; outline-offset: 2px; }
 .search__field { width: 893px; }
+
+/* ---------- Transform scaling for small screens (see scale.js) ---------- */
+html.tmode, html.tmode body { overflow-x: hidden; }
+.tmode .page { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 0; }
+.tmode .nav { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 0; }
