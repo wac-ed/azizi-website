@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.0.3 — 2026-12-05
+- Add `media/Azizi-AI-Search-Showcase.mp4`: a 3:01 showcase of the website and AI search
+  (1080p, 30 fps, voice-over and ambient music). The website itself is unchanged.
+
 ## v1.0.2 — 2026-12-05
 - Fix overlapping text on phones. Opened directly on a phone or tablet, the page now tells the browser
   it is 1920px wide, so the browser scales it (pinch-zoom works). Inside frames (e.g. the Claude
