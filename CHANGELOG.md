@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.5.2 — 2026-12-06
+- Investment wording made simpler (Investment tab in the home panel and project page; same names in
+  the results-page investor guide's estimate):
+  Rent per year → Annual Rental Income · Cash to buy → Total Purchase Cost (Price + 4% registration
+  fee) · Rent covers price in → Estimated Rental Payback (Years of rent to earn back the price) ·
+  Expected gross yield → Expected Rental Return, with a one-line explanation · Residency → Visa &
+  Residency Benefits · Ways this home fits → Your Investment Potential · Off-plan for growth →
+  Potential for Capital Growth, with a plainer explanation. Unit type and Rent from day one unchanged.
+- The three figure cards keep their numbers on one line even when a label wraps.
+
 ## v1.5.1 — 2026-12-06
 - Pitch video v2 (`media/Azizi-Website-Proposal-by-wac-v2.mp4`): the closing line now says "wac" as
   one word ("Designed and built, by wac.") instead of the letters W. A. C. Nothing else changed.

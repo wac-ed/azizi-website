@@ -462,9 +462,9 @@
     left.append(el('p', 'extra__label', 'Estimate rental income'));
     left.append(homePicker(turn, id => { st.id = id; renderInvest(turn); }, st.id));
     const sl = el('label', 'est__slider');
-    sl.append(el('span', 'extra__label', `Gross yield: ${st.yieldPct.toFixed(1)}% a year`));
+    sl.append(el('span', 'extra__label', `Expected Rental Return: ${st.yieldPct.toFixed(1)}% a year`));
     const r = el('input'); r.type = 'range'; r.min = '5'; r.max = '9'; r.step = '0.5'; r.value = String(st.yieldPct);
-    r.setAttribute('aria-label', 'Gross rental yield percent');
+    r.setAttribute('aria-label', 'Expected rental return, percent a year');
     r.addEventListener('input', () => { st.yieldPct = +r.value; renderInvest(turn); box.querySelector('.est__slider input').focus(); });
     sl.append(r, el('small', null, '5%  ·  recent apartment average ≈ 7%  ·  9%'));
     left.append(sl);
@@ -473,16 +473,16 @@
     const out = el('div', 'est__out');
     const big = (label, val, small) => { const d = el('div', 'est__fig'); d.append(el('span', 'extra__label', label), el('b', null, val)); if (small) d.append(el('small', null, small)); return d; };
     out.append(
-      big('Rent per year', full(annual), `About ${full(annual / 12)} a month`),
-      big('Cash to buy', full(p.from * (1 + DLD)), `${full(p.from)} + 4% DLD fee`),
-      big('Years of rent to cover price', (100 / st.yieldPct).toFixed(1), 'Before service charges and vacancies'),
+      big('Annual Rental Income', full(annual), `About ${full(annual / 12)} a month`),
+      big('Total Purchase Cost', full(p.from * (1 + DLD)), `${full(p.from)} + 4% registration fee`),
+      big('Estimated Rental Payback', `${(100 / st.yieldPct).toFixed(1)} yrs`, 'Years of rent to earn back the price'),
     );
     if (p.handover !== 'Ready') out.append(el('p', 'est__warn', `${p.name} hands over in ${p.handover} — rent starts after that.`));
     est.append(left, out);
     box.append(est);
 
     const src = el('p', 'extra__fine');
-    src.append('Estimates only, not financial advice. Gross yield is before service charges, maintenance and empty months. Visa rules from 2026 guidance — confirm with an advisor. Sources: ');
+    src.append('Estimates only, not financial advice. Rental figures are before service charges, maintenance and empty months. Visa rules from 2026 guidance — confirm with an advisor. Sources: ');
     [['Property Finder — Golden Visa', 'https://help.propertyfinder.ae/hc/en-us/articles/37816365548946-How-to-get-a-UAE-Golden-Visa-through-Dubai-property'],
      ['Bayut — buying costs', 'https://www.bayut.com/mybayut/cost-buying-property-dubai/'],
      ['Engel & Völkers — rental yields', 'https://www.engelvoelkers.com/ae/en/resources/rental-yield-dubai']].forEach(([t, u], i) => {

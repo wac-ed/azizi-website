@@ -117,33 +117,33 @@ window.AZ = (() => {
     const annual = u.price * st.yieldPct / 100;
     const figs = el('div', 'hp__figs');
     const fig = (l, v, s) => { const d = el('div', 'hp__fig'); d.append(lab(l), el('b', null, v), el('small', null, s)); return d; };
-    figs.append(fig('Rent per year', full(annual), `About ${full(annual / 12)} a month`),
-      fig('Cash to buy', aed(u.price * (1 + DLD)), 'Price + 4% DLD fee'),
-      fig('Rent covers price in', `${(100 / st.yieldPct).toFixed(1)} yrs`, 'Before service charges'));
+    figs.append(fig('Annual Rental Income', full(annual), `About ${full(annual / 12)} a month`),
+      fig('Total Purchase Cost', aed(u.price * (1 + DLD)), 'Price + 4% registration fee'),
+      fig('Estimated Rental Payback', `${(100 / st.yieldPct).toFixed(1)} yrs`, 'Years of rent to earn back the price'));
     out.push(figs);
     const sl = el('label', 'hp__slider');
-    sl.append(lab(`Expected gross yield · ${st.yieldPct.toFixed(1)}% a year`));
+    sl.append(lab(`Expected Rental Return · ${st.yieldPct.toFixed(1)}% a year`), el('small', 'hp__explain', 'The rent you’d earn in a year, as a share of the price. Drag to try other rates.'));
     const r = el('input'); r.type = 'range'; r.min = '5'; r.max = '9'; r.step = '0.5'; r.value = String(st.yieldPct);
     r.addEventListener('input', () => { st.yieldPct = +r.value; redraw(); const n = document.querySelector(focusSel || '.hp__slider input'); if (n) n.focus(); });
     sl.append(r, el('small', null, '5%  ·  recent Dubai apartment average ≈ 7%  ·  9%'));
     out.push(sl);
     const ready = p.handover === 'Ready', golden = u.price >= 2e6;
-    const visa = el('div'); visa.append(lab('Residency'));
+    const visa = el('div'); visa.append(lab('Visa & Residency Benefits'));
     const vp = el('div', 'hp__visa');
     vp.append(el('span', 'hp__pill', `✓ 2-year investor visa${ready ? '' : ' after handover'}`),
       el('span', `hp__pill${golden ? '' : ' off'}`, golden ? '✓ 10-year Golden Visa (AED 2M+)' : 'Golden Visa needs AED 2M+'));
     visa.append(vp); out.push(visa);
-    const ways = el('div'); ways.append(lab('Ways this home fits'));
+    const ways = el('div'); ways.append(lab('Your Investment Potential'));
     const g = el('div', 'hp__ways');
     const way = (yes, t, s) => { const d = el('div', `hp__way ${yes ? 'yes' : 'no'}`); d.append(el('i', null, yes ? '✓' : '–'), el('b', null, t), el('span', null, s)); return d; };
     g.append(
-      way(!ready, 'Off-plan for growth', ready ? 'Already built — no staged payments during construction.' : `Pay in stages until ${p.handover}; value can rise before handover.`),
+      way(!ready, 'Potential for Capital Growth', ready ? 'Already built, so you buy at today’s finished-home price.' : `Bought before it’s finished, the home can rise in value by handover in ${p.handover} — while you pay in stages.`),
       way(ready, 'Rent from day one', ready ? 'Already handed over, so it can be let straight away.' : `Not yet — rent starts after handover in ${p.handover}.`),
       way(p.waterfront || p.metro <= 6, 'Holiday-home rental', p.waterfront || p.metro <= 6 ? `${p.waterfront ? 'Waterfront' : 'Central'}, ${p.metro} min to metro — good short-stay appeal.` : 'Further from the water and metro — better suited to yearly lets.'),
       way(golden, 'Golden Visa', golden ? 'This unit is AED 2M or more, so it can qualify.' : 'Below AED 2M; combining properties can count.'),
     );
     ways.append(g); out.push(ways);
-    out.push(el('p', 'hp__fine', 'Estimates only, not financial advice. Gross yield is before service charges, maintenance and empty months.'));
+    out.push(el('p', 'hp__fine', 'Estimates only, not financial advice. Rental figures are before service charges, maintenance and empty months.'));
     return out;
   }
 

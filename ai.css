@@ -329,12 +329,14 @@ body.has-detail { overflow: hidden; }
 .hp__figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .hp__fig { padding: 22px; background: #14100d; color: #fff; border-radius: 6px; }
 .hp__fig .hp__lab { color: #a29f9b; }
+.hp__figs:not(:is(html.ph *)) .hp__fig .hp__lab { min-height: 2.6em; }
 .hp__fig b { display: block; font-size: 30px; line-height: 34px; font-weight: 300; font-variant-numeric: tabular-nums; }
 .hp__fig small { display: block; margin-top: 6px; font-size: 12px; color: #a29f9b; }
 .hp__slider { display: flex; flex-direction: column; }
 .hp__slider .hp__lab { margin-bottom: 6px; }
 .hp__slider input { width: 100%; accent-color: #2a211b; }
 .hp__slider small { margin-top: 6px; font-size: 12px; color: #8e8176; }
+.hp__slider small.hp__explain { margin: 0 0 10px; font-size: 13px; line-height: 19px; color: #6f6259; }
 .hp__visa { display: flex; flex-wrap: wrap; gap: 10px; }
 .hp__pill { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 3px; background: #efe7df; font-size: 13px; color: #4a3b2f; }
 .hp__pill.off { background: transparent; border: 1px dashed #d6c8ba; color: #8e8176; }
