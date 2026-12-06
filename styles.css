@@ -553,3 +553,24 @@ html:has(.sf-adv.is-open) .hero__title, html:has(.sf-adv.is-open) .hero__scroll,
 .sf-chip { height: 32px; padding: 0 16px; font-size: 13px; border-color: #3f3a35; color: #dcd8d3; }
 .sf-chip[aria-pressed="true"] { background: #ebe2d6; border-color: #ebe2d6; color: #1e1e1e; }
 .sf-adv__foot { padding: 22px 36px 22px 48px; }
+
+/* v1.11.0 — home intro: blurred hero, Azizi lines draw in, word wipes in, logo flies to the header */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; }
+.intro__veil { position: absolute; inset: 0; background: rgba(18,14,11,.42); -webkit-backdrop-filter: blur(26px) saturate(1.05); backdrop-filter: blur(26px) saturate(1.05); }
+.intro__logo { position: relative; width: 460px; height: 100px; transform-origin: 0 0; }
+.intro__bars i { position: absolute; left: 0; width: 18.83%; height: 11.74%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.intro__bars i:nth-child(1) { top: 0; } .intro__bars i:nth-child(2) { top: 22.06%; } .intro__bars i:nth-child(3) { top: 44.12%; }
+.intro__bars i:nth-child(4) { top: 66.19%; } .intro__bars i:nth-child(5) { top: 88.25%; }
+.intro__word { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 100% 0 20%); }
+html:not(.intro-wait) .intro { display: none; }
+html.intro-wait .nav, html.intro-wait .mnav, html.intro-wait .hero__title, html.intro-wait .hero__scroll,
+html.intro-wait .search, html.intro-wait .aza-fab, html.intro-wait .aza-bar { opacity: 0; }
+html.intro-wait.intro-in .nav, html.intro-wait.intro-in .mnav, html.intro-wait.intro-in .hero__title, html.intro-wait.intro-in .hero__scroll,
+html.intro-wait.intro-in .search, html.intro-wait.intro-in .aza-fab, html.intro-wait.intro-in .aza-bar { opacity: 1; }
+html.intro-wait .nav__logo, html.intro-wait .mnav__logo { visibility: hidden; }
+html.intro-in .nav, html.intro-in .mnav { animation: introDown .7s cubic-bezier(.22,1,.36,1) .05s backwards; }
+html.intro-in .hero__title { animation: introUp .8s cubic-bezier(.22,1,.36,1) .15s backwards; }
+html.intro-in .search { animation: introUp .8s cubic-bezier(.22,1,.36,1) .3s backwards; }
+html.intro-in .hero__scroll, html.intro-in .aza-fab, html.intro-in .aza-bar { animation: introUp .8s cubic-bezier(.22,1,.36,1) .45s backwards; }
+@keyframes introUp { from { opacity: 0; translate: 0 22px; } }
+@keyframes introDown { from { opacity: 0; } }

@@ -3,18 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="scale.js?v=1.10.2"></script>
-  <script src="shared.js?v=1.10.2" defer></script>
-  <script src="wishlist.js?v=1.10.2" defer></script>
-  <script src="assistant.js?v=1.10.2" defer></script>
-  <script src="mnav.js?v=1.10.2" defer></script>
+  <script>/* intro: hide the header, title and search until the logo intro has run (failsafe after 4s) */
+    (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
+      setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 4000); })();</script>
+  <script src="scale.js?v=1.11.0"></script>
+  <script src="shared.js?v=1.11.0" defer></script>
+  <script src="wishlist.js?v=1.11.0" defer></script>
+  <script src="assistant.js?v=1.11.0" defer></script>
+  <script src="mnav.js?v=1.11.0" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
-  <link rel="stylesheet" href="styles.css?v=1.10.2">
-  <link rel="stylesheet" href="wishlist.css?v=1.10.2">
-  <link rel="stylesheet" href="assistant.css?v=1.10.2">
-  <link rel="stylesheet" href="mobile.css?v=1.10.2">
+  <link rel="stylesheet" href="styles.css?v=1.11.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.11.0">
+  <link rel="stylesheet" href="assistant.css?v=1.11.0">
+  <link rel="stylesheet" href="mobile.css?v=1.11.0">
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__veil"></div>
+    <div class="intro__logo"><span class="intro__bars"><i></i><i></i><i></i><i></i><i></i></span><img class="intro__word" src="assets/logo-light.svg" alt=""></div>
+  </div>
   <!-- Navigation: transparent over hero, frosted "scrolled" variant after hero -->
   <header class="nav" id="nav">
     <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
@@ -308,6 +315,7 @@
     <section class="softblock" aria-hidden="true"></section>
   </main>
 
-  <script src="main.js?v=1.10.2"></script>
+  <script src="intro.js?v=1.11.0"></script>
+  <script src="main.js?v=1.11.0"></script>
 </body>
 </html>

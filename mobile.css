@@ -372,3 +372,6 @@ html.ph .sr__grid { margin-top: 20px; }
 html.ph .sr__map svg { height: 360px; object-fit: cover; }
 html.ph .sf-adv.sr-adv { left: 0; right: 0; top: auto; bottom: 0; width: auto; translate: 0 40px; zoom: 1 !important; max-height: 88svh; }
 html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }
+
+/* v1.11.0 — home intro on phones: a smaller logo */
+html.ph .intro__logo { width: 230px; height: 50px; }

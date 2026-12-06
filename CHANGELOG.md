@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.0 — 2026-12-06
+- Home page intro (about 2.6s): the hero shows blurred, the five Azizi lines draw in one after
+  another, the AZIZI word wipes in, then the logo flies up into the header as the blur lifts, and
+  the header, title, search bar and Ask Azizi button settle into place. A click, key, scroll or
+  swipe skips it; reduced motion skips it; a 4s failsafe always reveals the page. Desktop and phone.
+
 ## v1.10.2 — 2026-12-06
 - AI toggle: the knob keeps its warm gradient with no animation. Only the outer 1px ring moves: one
   smooth turn (about 1.6s) when the page loads, then again every 20 seconds. Search mode stays
