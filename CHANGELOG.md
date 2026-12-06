@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.5.1 — 2026-12-06
+- Pitch video v2 (`media/Azizi-Website-Proposal-by-wac-v2.mp4`): the closing line now says "wac" as
+  one word ("Designed and built, by wac.") instead of the letters W. A. C. Nothing else changed.
+
 ## v1.5.0 — 2026-12-06
 - Wishlist (new `wishlist.js`, `wishlist.css`, heart icons), added on top of the existing site:
   - Save a home with the heart on each result card (top-right of the photo; Compare moves to the
