@@ -121,7 +121,7 @@
       close.replaceWith(wrap); wrap.append(h, close);
     }
     // project page price card
-    const card = document.querySelector('.pj__card[data-id]');
+    const card = document.querySelector('.pj__card[data-id], .pj__actions[data-id]');
     if (card && !card.querySelector('.wlh')) {
       const b = heart(card.dataset.id, () => +card.dataset.unit || 0, 'wlh--wide hp__btn pj__cta');
       b.insertAdjacentHTML('beforeend', '<span class="wlh__text"></span>'); paintHeart(b);

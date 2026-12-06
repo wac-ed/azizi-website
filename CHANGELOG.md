@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.6.0 — 2026-12-06
+- Project page restructured like a developer's property page (reference: Emaar's Creek Haven page),
+  in Azizi's look: breadcrumb → photo gallery (one large, two stacked; swipe on phones) → title with
+  Starting from price, Register interest, Save to wishlist, Book a consultation and quick links →
+  key facts strip (unit types, starting price, handover, sizes, metro) → lifestyle photo and intro,
+  amenities list and an illustrative map → unit types table (size, starting price, "See payment
+  plan") → Payment plan / Investment tabs (existing content) → the community (description + tiles)
+  → three similar homes → a summary bar fixed to the bottom once the title scrolls away.
+- Replaces the old full-width hero and sticky side card. Sizes, amenities and the map are sample
+  data. Wishlist now also attaches to the new actions row.
+
 ## v1.5.2 — 2026-12-06
 - Investment wording made simpler (Investment tab in the home panel and project page; same names in
   the results-page investor guide's estimate):
