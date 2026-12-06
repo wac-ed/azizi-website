@@ -435,3 +435,9 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 @media (prefers-reduced-motion: reduce) {
   .mnav__sheet, .mnav__link, .mnav__action, .mnav__prefs, .mnav__burger span, html.mnav-open .mnav__burger span { transition: none !important; }
 }
+
+/* ---------- Hero, matched to Figma (Development › Home Page): 3-line headline, pill search bar ---------- */
+.hero__title { white-space: nowrap; width: max-content; min-width: 401px; }   /* 760,575 · 401×222 · 76/74 — bottom: 283px keeps it there at 1080 */
+.search { padding: 12px; border-radius: 68px; }                             /* 366,952 · 1188×74 */
+.btn-search { border-radius: 52px; min-width: 0; padding: 0 32px; background: #d0cdca; }
+.btn-search__icon { display: none; }

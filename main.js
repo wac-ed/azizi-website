@@ -43,7 +43,7 @@
   ];
   const POPULAR = ['Azizi Venice', 'Dubai South', 'Ready to move', 'Apartments'];
   const PROJECTS = [{ name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 758K', target: '.slides' }];
-  const EXAMPLES = ['Azizi Venice', AI_PROMPTS[0], 'Dubai South', AI_PROMPTS[2], 'Apartments', AI_PROMPTS[3]];
+  const EXAMPLES = AI_PROMPTS;   // the four example questions from the Figma hero
 
   /* placeholder typewriter, mixing keywords and questions */
   let p = 0, i = 0, deleting = false;
@@ -132,7 +132,7 @@
     const kind = q && cur ? cur._kind : mode;
     submit.classList.toggle('is-ai', kind === 'ai');
     setPill(mode);
-    submitLabel.textContent = kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';
+    submitLabel.textContent = !q ? 'Search' : kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';   // at rest it reads “Search”, as in Figma
   };
 
   const showNote = (main, small) => {

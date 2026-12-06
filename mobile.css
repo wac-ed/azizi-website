@@ -305,3 +305,8 @@ html.ph .pj__barMeta { font-size: 12px; }
 html.ph .pj__barLink, html.ph .pj__barBook { display: none; }
 html.ph .pj__barActs .hp__btn { height: 44px; padding: 0 16px; font-size: 11px; }
 html.ph .pj-page .pj__foot { padding-bottom: 110px; }
+
+/* hero search on phones: the same pill shape as the Figma hero */
+html.ph .search { border-radius: 999px; padding: 8px; }
+html.ph .btn-search { border-radius: 999px; padding: 0 18px; }
+html.ph .hero__title { white-space: nowrap; width: max-content; min-width: 0; }

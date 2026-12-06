@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.0 — 2026-12-06
+- Hero rebuilt to the latest Figma (Development › Home Page): headline in three lines
+  ("Homes with / a Sense of / Future", box 760,575 · 76/74 light, gradient unchanged); search bar as
+  a pill (1188×74 at 952, 12px padding, 68px radius) with the AI / Search switch, the field typing
+  out the four Figma example questions, and a rounded "Search" button (no icon; while typing it still
+  reads Ask AI / View / Search). Same pill shape on phones. Nothing else changed.
+
 ## v1.8.3 — 2026-12-06
 - Ask Azizi panel suggestions: "How do payment plans work?" added (now three, with Golden Visa and
   Talk to an advisor). Off a project page it explains the usual plans (60/40 off-plan, ready homes,
