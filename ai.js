@@ -501,12 +501,26 @@
     dockChips.querySelectorAll('.dock__chip').forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
   }
   function updateDockChips(turn) {
-    dockChips.replaceChildren(el('span', 'dock__label', 'Try'));
-    followUps(turn.filters).forEach(t => {
+    const row = label => { const r = el('div', 'dock__row'); r.append(el('span', 'dock__label', label)); return r; };
+    const chip = (r, t) => {
       const b = el('button', 'dock__chip', t); b.type = 'button';
-      b.addEventListener('click', () => pickChip(b, t));
-      dockChips.append(b);
-    });
+      b.addEventListener('click', () => { pickChip(b, t); askGo.textContent = window.AZAsk && window.AZAsk.kind(t) !== 'search' ? 'Ask' : 'Refine'; });
+      r.append(b);
+    };
+    const tryRow = row('Try');
+    followUps(turn.filters).forEach(t => chip(tryRow, t));
+    dockChips.replaceChildren(tryRow);
+    // questions about the home this conversation is on (or the best match)
+    const id = (typeof lastTopic !== 'undefined' && lastTopic && lastTopic.project) || (turn.list && turn.list[0] && turn.list[0].id);
+    const p = id && byId[id];
+    if (p) {
+      const askRow = row('Ask');
+      const qs = [`Can I get a Golden Visa with ${p.name}?`, `Explain the payment plan for ${p.name}`, `How many units are left at ${p.name}?`,
+        `What rent could I earn at ${p.name}?`, 'Talk to an advisor'];
+      if (window.AZWish && window.AZWish.list().length >= 2) qs.splice(4, 0, 'Help me choose between my saved homes');
+      qs.forEach(t => chip(askRow, t));
+      dockChips.append(askRow);
+    }
     dockChips.hidden = false;
   }
 
@@ -691,6 +705,7 @@
     const ctx = contextFor(q);
     const r = window.AZAsk.reply(q, ctx);
     if (r.project) lastTopic = { project: r.project, unit: r.project === ctx.project ? ctx.unit || 0 : 0 };
+    if (turns.at(-1) && turns.at(-1).list && !replaceNext) updateDockChips(turns.at(-1));
     slot.replaceChildren(r.node);
     slot.classList.add('rise');
     window.AZAsk.remember({ role: 'user', text: q });

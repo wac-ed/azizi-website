@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.7.1 — 2026-12-06
+- Results page bottom bar: an "Ask" row of question suggestions under the "Try" refinements, about
+  the home being discussed (or the best match): Golden Visa, payment plan, units left, rental income,
+  talk to an advisor (and "help me choose" once two homes are saved). Picking one fills the box and
+  the button switches to "Ask". On phones each row scrolls sideways.
+
 ## v1.7.0 — 2026-12-06
 - Ask Azizi: the AI search and the chat assistant are now one assistant with one conversation
   (new `assistant.js`, `assistant.css`), so they never compete:
