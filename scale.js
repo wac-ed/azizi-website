@@ -62,3 +62,10 @@
     }
   } catch (e) { /* ignore */ }
 })();
+
+/* Smooth landing on the inner pages (search, Ask Azizi results, project): see "page landing" in styles.css */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = document.documentElement; r.classList.add('pg-landing');
+  setTimeout(() => r.classList.remove('pg-landing'), 2200);
+})();

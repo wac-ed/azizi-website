@@ -588,3 +588,19 @@ html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .az
 .about__prog span { position: relative; flex: 1; height: 2px; background: rgba(255,255,255,.28); overflow: hidden; border-radius: 1px; }
 .about__prog i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
 .about__prog i { will-change: transform, opacity; backface-visibility: hidden; }
+
+/* v1.12.0 — page landing: inner pages ease in instead of appearing all at once
+   (the home page has its own logo intro) */
+@keyframes pgIn { from { opacity: 0; translate: 0 18px; } }
+@keyframes pgFade { from { opacity: 0; } }
+html.pg-landing body.ai-page { animation: pgFade .5s ease backwards; }
+html.pg-landing body.ai-page .nav, html.pg-landing body.ai-page .mnav { animation: pgFade .8s ease .05s backwards; }
+html.pg-landing .sr__crumbs, html.pg-landing .ai__intro > *, html.pg-landing #pjPage > :nth-child(1) { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .12s backwards; }
+html.pg-landing .sr__eyebrow, html.pg-landing #pjPage > :nth-child(2) { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .2s backwards; }
+html.pg-landing .sr__title, html.pg-landing .thread > :first-child, html.pg-landing #pjPage > :nth-child(3) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .28s backwards; }
+html.pg-landing .sr__sub, html.pg-landing #pjPage > :nth-child(4) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .36s backwards; }
+html.pg-landing .sr__cols, html.pg-landing #pjPage > :nth-child(n+5) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .44s backwards; }
+html.pg-landing .sr__bar { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .52s backwards; }
+html.pg-landing .sr__grid .home.rise { animation-duration: .9s; animation-timing-function: cubic-bezier(.22,1,.36,1); animation-delay: calc(var(--d, 0ms) + 600ms); }
+html.pg-landing .sr__map { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .6s backwards; }
+html.pg-landing body.ai-page .aza-fab, html.pg-landing body.ai-page .aza-bar, html.pg-landing body.ai-page .dock { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .7s backwards; }

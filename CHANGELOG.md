@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.12.0 — 2026-12-06
+- Smooth landing on every inner page (property search, Ask Azizi results, project). Instead of
+  appearing all at once, the page fades in, the header settles, then the content rises into place
+  in order: breadcrumb, eyebrow, title, summary, collections, filter bar, then the cards one after
+  another (on project pages: breadcrumb, gallery, title, then the sections; on Ask Azizi: the
+  intro and the first answer). The Ask Azizi button and compare tray come in last. About 1.5s in
+  all, only on landing (filter changes stay instant); skipped for reduced motion. The home page
+  keeps its logo intro.
+
 ## v1.11.15 — 2026-12-06
 - About loader: fixed the flash when the lit segment changes (the finished segment briefly showed
   full white before clearing). It now fades out smoothly over 0.6s with an ease-in-out curve, and
