@@ -87,7 +87,7 @@
     form.classList.toggle('is-filters', v === 'search');
     filtersEl.inert = v !== 'search';
     field.inert = v === 'search';
-    closeMenu();
+    closeMenu(); if (typeof closeAdv === 'function') closeAdv();
     if (v === 'search') { closePanel(); input.blur(); }
     else setTimeout(() => quietFocus(), 180);
     paint();
@@ -202,7 +202,7 @@
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (view === 'search') return runSearch(filterQuery());
+    if (view === 'search') { closeAdv(); return runSearch(filterQuery()); }
     if (!input.value.trim() && !panel.classList.contains('is-open')) { quietFocus(); return; }
     choose();
   });
@@ -246,20 +246,8 @@
       const o = el('button', 'sf-opt', label); o.type = 'button'; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(on));
       o.addEventListener('click', pick); return o;
     };
-    if (key === 'more') {
-      menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'More filters');
-      menu.append(el('p', 'sf-menu__lab', 'Handover'));
-      const row = el('div', 'sf-menu__row');
-      MORE.handover.forEach(([l, v]) => row.append(opt(l, fv.handover === v, () => { fv.handover = v; openMenu.refresh(); })));
-      menu.append(row, el('p', 'sf-menu__lab', 'Must have'));
-      const row2 = el('div', 'sf-menu__row');
-      [['Waterfront', 'waterfront'], ['Near the metro', 'metro']].forEach(([l, k]) => row2.append(opt(l, fv[k], () => { fv[k] = !fv[k]; openMenu.refresh(); })));
-      menu.append(row2);
-      const reset = el('button', 'sf-menu__reset', 'Clear all filters'); reset.type = 'button';
-      reset.addEventListener('click', () => { Object.keys(fv).forEach(k => { fv[k] = k === 'waterfront' || k === 'metro' ? false : null; }); paintFilters(); closeMenu(); });
-      menu.append(reset);
-      openMenu.refresh = () => { paintFilters(); const k = menuFor; menuFor = null; openMenu(k, btn); };
-    } else {
+    if (key === 'more') { menuFor = null; btn.setAttribute('aria-expanded', 'false'); return openAdv(btn); }
+    {
       menu.setAttribute('role', 'listbox'); menu.setAttribute('aria-label', FILTERS[key].label);
       FILTERS[key].opts.forEach(([l, v]) => menu.append(opt(l, fv[key] === v, () => { fv[key] = v; paintFilters(); closeMenu(); btn.focus({ preventScroll: true }); })));
     }
@@ -269,6 +257,96 @@
     const first = menu.querySelector('[aria-selected="true"]') || menu.querySelector('button');
     if (first) first.focus({ preventScroll: true });
   }
+
+  /* ---------- Advanced filters: every filter in one view (filter icon) ---------- */
+  const adv = document.getElementById('sfAdv');
+  const ADV = [
+    ['area', 'Community', 'wide'],
+    ['type', 'Property type', 'l'], ['beds', 'Bedrooms', 'r'],
+    ['handover', 'Handover', 'l'], ['price', 'Price range', 'r'],
+    ['must', 'Must have', 'l'],
+  ];
+  const optsFor = k => k === 'handover' ? MORE.handover : k === 'must' ? [['Waterfront', 'waterfront'], ['Near the metro', 'metro']] : FILTERS[k].opts;
+  const isOn = (k, v) => k === 'must' ? fv[v] : fv[k] === v;
+  function matchCount() {
+    const P = (window.AZ && window.AZ.PROJECTS) || [];
+    const lim = fv.price ? parseFloat(fv.price) * 1e6 : Infinity;
+    let units = 0, projects = 0;
+    P.forEach(p => {
+      if (fv.area && p.area !== fv.area) return;
+      if (fv.type && p.type.toLowerCase() !== fv.type) return;
+      if (fv.waterfront && !p.waterfront) return;
+      if (fv.metro && p.metro > 10) return;
+      if (fv.handover === 'ready' && p.handover !== 'Ready') return;
+      if (fv.handover && fv.handover !== 'ready' && p.handover !== 'Ready' && +(p.handover.match(/\d{4}/) || [9999])[0] > +fv.handover) return;
+      const u = window.AZ.unitsFor(p).filter(x => (fv.beds == null || (fv.beds === 4 ? x.beds >= 4 : x.beds === fv.beds)) && x.price < lim);
+      if (u.length) { units += u.length; projects++; }
+    });
+    return { units, projects };
+  }
+  function renderAdv() {
+    adv.replaceChildren();
+    const head = el('div', 'sf-adv__head');
+    const title = el('p', 'sf-adv__title', 'Advanced filters');
+    const x = el('button', 'sf-adv__close'); x.type = 'button'; x.setAttribute('aria-label', 'Close filters');
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    x.addEventListener('click', () => closeAdv(true));
+    head.append(title, x);
+    const body = el('div', 'sf-adv__body');
+    const cols = { wide: el('div', 'sf-adv__wide'), l: el('div', 'sf-adv__col'), r: el('div', 'sf-adv__col') };
+    ADV.forEach(([k, lab, where]) => {
+      const g = el('div', 'sf-adv__group'); g.dataset.k = k; g.setAttribute('role', 'group'); g.setAttribute('aria-label', lab);
+      g.append(el('p', 'sf-adv__lab', lab));
+      const row = el('div', 'sf-adv__chips');
+      optsFor(k).forEach(([l, v]) => {
+        const c = el('button', 'sf-chip', k === 'must' || v != null ? l : 'Any'); c.type = 'button';
+        c.setAttribute('aria-pressed', String(isOn(k, v)));
+        c.addEventListener('click', () => {
+          if (k === 'must') fv[v] = !fv[v]; else fv[k] = v;
+          paintFilters(); paintAdv();
+        });
+        c._k = k; c._v = v; row.append(c);
+      });
+      g.append(row); cols[where].append(g);
+    });
+    const grid = el('div', 'sf-adv__grid'); grid.append(cols.l, cols.r);
+    body.append(cols.wide, grid);
+    const foot = el('div', 'sf-adv__foot');
+    const count = el('p', 'sf-adv__count'); count.setAttribute('aria-live', 'polite');
+    const reset = el('button', 'sf-adv__reset', 'Reset'); reset.type = 'button';
+    reset.addEventListener('click', () => { Object.keys(fv).forEach(k => { fv[k] = k === 'waterfront' || k === 'metro' ? false : null; }); paintFilters(); paintAdv(); });
+    const go = el('button', 'sf-adv__go', 'Show homes'); go.type = 'button';
+    go.addEventListener('click', () => { closeAdv(); runSearch(filterQuery()); });
+    const acts = el('div', 'sf-adv__acts'); acts.append(reset, go);
+    foot.append(count, acts);
+    adv.append(head, body, foot);
+    paintAdv();
+  }
+  function paintAdv() {
+    if (adv.hidden) return;
+    adv.querySelectorAll('.sf-chip').forEach(c => c.setAttribute('aria-pressed', String(isOn(c._k, c._v))));
+    const { units, projects } = matchCount(), cnt = adv.querySelector('.sf-adv__count');
+    cnt.textContent = units ? `${units} home type${units > 1 ? 's' : ''} across ${projects} project${projects > 1 ? 's' : ''} match your criteria.` : 'No homes match yet. Try removing a filter.';
+    adv.querySelector('.sf-adv__go').disabled = !units;
+  }
+  let advBtn = null;
+  function openAdv(btn) {
+    if (!adv.hidden && adv.classList.contains('is-open')) return closeAdv(true);
+    advBtn = btn; closeMenu();
+    if (document.documentElement.classList.contains('ph') && adv.parentNode !== document.body) document.body.append(adv);
+    adv.hidden = false; renderAdv();
+    btn.setAttribute('aria-expanded', 'true'); form.classList.add('adv-open');
+    requestAnimationFrame(() => adv.classList.add('is-open'));
+    const f = adv.querySelector('.sf-chip[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
+  }
+  function closeAdv(refocus) {
+    if (adv.hidden) return;
+    adv.classList.remove('is-open'); form.classList.remove('adv-open');
+    if (advBtn) { advBtn.setAttribute('aria-expanded', 'false'); if (refocus) advBtn.focus({ preventScroll: true }); }
+    setTimeout(() => { if (!adv.classList.contains('is-open')) adv.hidden = true; }, 300);
+  }
+  adv.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdv(true); });
+  document.addEventListener('pointerdown', e => { if (!adv.hidden && !adv.contains(e.target) && !e.target.closest('.sf--more')) closeAdv(); });
   function paintFilters() {
     Object.keys(FILTERS).forEach(k => {
       const label = (FILTERS[k].opts.find(([, v]) => v === fv[k]) || ['Any'])[0];
@@ -277,6 +355,7 @@
       val.closest('.sf').classList.toggle('is-set', fv[k] != null);
     });
     form.querySelector('.sf__dot').hidden = !(fv.handover || fv.waterfront || fv.metro);
+    if (typeof paintAdv === 'function' && !adv.hidden) paintAdv();
   }
   form.querySelectorAll('.sf[data-key] button').forEach(b => b.addEventListener('click', () => openMenu(b.closest('.sf').dataset.key, b)));
   menu.addEventListener('keydown', e => {

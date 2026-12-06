@@ -323,3 +323,21 @@ html.ph .sf__btn { font-size: 13px; height: 20px; }
 html.ph .sf__div { margin: 0 -18px; width: 34px; }
 html.ph .sf-menu { left: 0 !important; right: 0; min-width: 0; max-height: 50svh; border-radius: 14px; }
 html.ph .sf-opt { height: 44px; font-size: 15px; }
+
+/* v1.9.3 — Advanced filters as a bottom sheet on phones */
+html.ph .sf-adv { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 88svh; border-radius: 22px 22px 0 0; border-bottom: 0; z-index: 1000; box-shadow: 0 -20px 60px rgba(0,0,0,.5); translate: 0 40px; scale: 1; }
+html.ph .sf-adv.is-open { translate: 0 0; }
+html.ph .sf-adv__head { padding: 18px 16px 4px 20px; }
+html.ph .sf-adv__close { width: 40px; height: 40px; }
+html.ph .sf-adv__body { padding: 4px 20px 20px; }
+html.ph .sf-adv__grid { grid-template-columns: 1fr; }
+html.ph .sf-adv__group { margin-top: 18px; }
+html.ph .sf-chip { height: 36px; padding: 0 14px; font-size: 13px; }
+html.ph .sf-adv__foot { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
+html.ph .sf-adv__acts { justify-content: space-between; }
+html.ph .sf-adv__go { display: inline-block; flex: 1; }
+html.ph .sf-adv__grid { display: flex; flex-direction: column; }
+html.ph .sf-adv__col { display: contents; }
+html.ph .sf-adv__group[data-k="type"] { order: 1; } html.ph .sf-adv__group[data-k="beds"] { order: 2; }
+html.ph .sf-adv__group[data-k="price"] { order: 3; } html.ph .sf-adv__group[data-k="handover"] { order: 4; }
+html.ph .sf-adv__group[data-k="must"] { order: 5; }

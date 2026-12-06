@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.3 — 2026-12-06
+- The filter icon in the search bar now opens one "Advanced filters" view with every filter
+  together: Community, Property type, Bedrooms, Price range, Handover and Must have (waterfront,
+  near the metro), as chips. Picks stay in step with the four dropdowns in the bar, a live line
+  shows how many homes match, Reset clears everything, and the panel closes with ✕, Esc or a click
+  outside. Search in the bar runs it. On phones it opens as a bottom sheet with a "Show homes"
+  button. The four single dropdowns are unchanged; nothing else changed.
+
 ## v1.9.2 — 2026-12-06
 - Hero search suggestions now open only when the person engages the box (click, tap, Tab or
   typing). Switching the toggle back to AI, the nav "Search" link and an empty Search press still
