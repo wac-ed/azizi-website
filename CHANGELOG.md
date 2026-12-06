@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.10.1 — 2026-12-06
+- AI toggle: the gradient no longer turns all the time. It makes one smooth turn when the page
+  opens and each time you switch back to AI mode, then stays still. Nothing else changed.
+
 ## v1.10.0 — 2026-12-06
 - New property search page (search.html) for Search mode: the home search bar's Search button and
   "Show homes" in Advanced filters now open it with the chosen filters in the address. Breadcrumb,
