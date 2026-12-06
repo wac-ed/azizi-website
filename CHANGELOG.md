@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.5 — 2026-12-06
+- Full walkthrough video (`media/Azizi-Website-by-wac-Full-Walkthrough.mp4`, 3:41): the brand
+  opening; search the classic way (filters, collections, compare, wishlist); Azizi AI as the first
+  sales agent (asking in their own words, how it read the question, map, payment plans, investor
+  guide, a home's plan and investment, refine, rental and visa questions) and the handoff to an
+  advisor with a booked visit — a strong lead before anyone picks up the phone; the Azizi Venice
+  project page with register interest; and the mobile experience. No site changes.
+
 ## v1.13.4 — 2026-12-06
 - Updates video (`media/Azizi-Website-Updates-by-wac.mp4`, 2:11): what's new since the pitch film —
   logo intro, rotating About figures, image strip arrows, Venice banner that settles on full slides,
