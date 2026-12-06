@@ -512,7 +512,7 @@
   });
 })();
 
-/* About: the key figure under the photo changes every 6s (only while the section is on screen) */
+/* About: the key figure under the photo changes every 5s, sliding in from the left (only while the section is on screen) */
 (() => {
   const stat = document.querySelector('.about__stat'), label = document.querySelector('.about__stat-label');
   if (!stat || !label) return;
@@ -529,19 +529,19 @@
   function show(k) {
     busy = true;
     const els = [stat, label];
-    const out = els.map((e, j) => e.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 0, transform: 'translate3d(0,-12px,0)' }],
+    const out = els.map((e, j) => e.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 0, transform: 'translate3d(18px,0,0)' }],
       { duration: 420, delay: j * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'both' }));
     Promise.all(out.map(a => a.finished)).then(() => {
       const [num, plus, text] = STATS[k];
       n.textContent = num; pl.textContent = plus; label.textContent = text;
-      const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+      const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translate3d(-28px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
         { duration: 700, delay: j * 90, easing: E, fill: 'both' }));
       out.forEach(a => a.cancel());
       inn[1].finished.then(() => { inn.forEach(a => a.cancel()); busy = false; });
     }).catch(() => { busy = false; });
   }
   const tick = () => { if (busy || document.hidden) return; i = (i + 1) % STATS.length; show(i); };
-  const start = () => { if (!timer) timer = setInterval(tick, 6000); };
+  const start = () => { if (!timer) timer = setInterval(tick, 5000); };
   const stop = () => { clearInterval(timer); timer = 0; };
   new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.2 }).observe(stat.closest('section') || stat);
 })();
