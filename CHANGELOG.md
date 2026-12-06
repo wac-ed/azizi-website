@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.4 — 2026-12-06
+- Updates video (`media/Azizi-Website-Updates-by-wac.mp4`, 2:11): what's new since the pitch film —
+  logo intro, rotating About figures, image strip arrows, Venice banner that settles on full slides,
+  Book a visit, the AI / Search bar, advanced filters, the search page collections, compare and
+  wishlist, Ask Azizi with payment plans, the investor guide and Talk to an advisor. Closing line
+  "Designed and built, by wac." No site changes.
+
 ## v1.13.3 — 2026-12-06
 - Venice banner (desktop): it always comes to rest on one full slide. While you scroll the slide
   follows you; when you stop (about 0.15 s) it settles — 60% or more of the way to the next slide
