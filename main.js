@@ -529,13 +529,13 @@
   function show(k) {
     busy = true;
     const els = [stat, label];
-    const out = els.map((e, j) => e.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, translate: '0 0', filter: 'blur(0)' }, { opacity: 0, translate: '0 -14px', filter: 'blur(4px)' }],
-      { duration: 420, delay: j * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }));
-    out[1].finished.then(() => {
+    const out = els.map((e, j) => e.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 0, transform: 'translate3d(0,-12px,0)' }],
+      { duration: 420, delay: j * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'both' }));
+    Promise.all(out.map(a => a.finished)).then(() => {
       const [num, plus, text] = STATS[k];
       n.textContent = num; pl.textContent = plus; label.textContent = text;
-      const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 16px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
-        { duration: 700, delay: j * 90, easing: E, fill: 'forwards' }));
+      const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+        { duration: 700, delay: j * 90, easing: E, fill: 'both' }));
       out.forEach(a => a.cancel());
       inn[1].finished.then(() => { inn.forEach(a => a.cancel()); busy = false; });
     }).catch(() => { busy = false; });

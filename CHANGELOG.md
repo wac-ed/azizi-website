@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.10 — 2026-12-06
+- About figures: fixed the flicker when the text changes. The label no longer pops back to full
+  opacity for a moment before fading in, the soft blur (which made the gradient text repaint and
+  flash) is gone, and both lines move on the GPU. The text only changes once both are fully hidden.
+
 ## v1.11.9 — 2026-12-06
 - About: the key figure on the photo now changes every 3 seconds: 45,000+ Homes handed over,
   150,000 Units under construction, 34,000+ Homes in Azizi Venice (the largest community), 725 m

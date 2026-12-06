@@ -579,3 +579,4 @@ html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .az
 /* v1.11.9 — About: rotating key figure; room for the longer labels */
 .about__stat { width: 520px; white-space: nowrap; }
 .about__stat-label { width: 440px; }
+.about__stat, .about__stat-label { will-change: opacity, transform; backface-visibility: hidden; }
