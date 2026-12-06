@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.11 — 2026-12-06
+- About figures: change every 6 seconds (was 3). The label now lines up exactly with the left edge
+  of the number (its extra left offset removed) on desktop and phone. "725 m" is now "725 M", with
+  the M the same size as the number.
+
 ## v1.11.10 — 2026-12-06
 - About figures: fixed the flicker when the text changes. The label no longer pops back to full
   opacity for a moment before fading in, the soft blur (which made the gradient text repaint and

@@ -512,7 +512,7 @@
   });
 })();
 
-/* About: the key figure under the photo changes every 3s (only while the section is on screen) */
+/* About: the key figure under the photo changes every 6s (only while the section is on screen) */
 (() => {
   const stat = document.querySelector('.about__stat'), label = document.querySelector('.about__stat-label');
   if (!stat || !label) return;
@@ -520,7 +520,7 @@
     ['45,000', '+', 'Homes handed over'],
     ['150,000', '', 'Units under construction'],
     ['34,000', '+', 'Homes in Azizi Venice, the largest community'],
-    ['725', ' m', 'Burj Azizi, under construction'],
+    ['725\u00a0M', '', 'Burj Azizi, under construction'],
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = stat.querySelector('.n'), pl = stat.querySelector('.p');
@@ -541,7 +541,7 @@
     }).catch(() => { busy = false; });
   }
   const tick = () => { if (busy || document.hidden) return; i = (i + 1) % STATS.length; show(i); };
-  const start = () => { if (!timer) timer = setInterval(tick, 3000); };
+  const start = () => { if (!timer) timer = setInterval(tick, 6000); };
   const stop = () => { clearInterval(timer); timer = 0; };
   new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.2 }).observe(stat.closest('section') || stat);
 })();
