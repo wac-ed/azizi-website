@@ -2,6 +2,23 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.7.0 — 2026-12-06
+- Ask Azizi: the AI search and the chat assistant are now one assistant with one conversation
+  (new `assistant.js`, `assistant.css`), so they never compete:
+  - Results page: the bottom bar takes searches and questions. Searches still refine the results;
+    questions ("Can I get a Golden Visa with Metro Heights?", "Explain the payment plan", "How many
+    units are left?") are answered in the same conversation under the results, about the home being
+    discussed. The button reads "Ask" when you type a question, "Refine" for a search.
+  - Answers come as text plus cards: homes, payment plan, availability, prices. "Talk to someone"
+    gives WhatsApp pre-filled with the home and bedroom type, plus Call me back, Book a visit and
+    Video call with a time picker and a short form (prototype: nothing is sent).
+  - Every other page: an "Ask Azizi" button (home page: after the hero; project page: in the summary
+    bar as "Ask about this home") opens the same conversation in a side panel (phones: full-screen
+    sheet), knowing which home you're on. Searches typed there show homes and "See all in results".
+  - Phones (home page): a WhatsApp · Call · Ask Azizi bar after the hero.
+  - One conversation memory across pages (localStorage, carried in window.name when blocked).
+- Fix: the phone menu's close-on-resize check could loop forever when the page's classes changed.
+
 ## v1.6.1 — 2026-12-06
 - Project page: removed the Unit types / Payment plan / Location links under the price.
 

@@ -82,6 +82,6 @@
   burger.addEventListener('click', () => document.documentElement.classList.contains('mnav-open') ? close() : open());
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('mnav-open')) close(); });
   // leaving the phone layout (rotate / resize) closes the menu
-  new MutationObserver(() => { if (!document.documentElement.classList.contains('mobile')) close(false); })
+  new MutationObserver(() => { const h = document.documentElement.classList; if (!h.contains('mobile') && h.contains('mnav-open')) close(false); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();

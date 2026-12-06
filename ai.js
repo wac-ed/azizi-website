@@ -647,6 +647,54 @@
     // quiet placeholders the same size as the real results, so nothing jumps when they arrive
     if (!reduce) { showSkeleton(turn); await sleep(750); }
     await renderResult(turn, true);
+    if (window.AZAsk) {
+      window.AZAsk.remember({ role: 'user', text: q });
+      const l = turn.list || [];
+      window.AZAsk.remember({ role: 'ai', text: l.length ? `Found ${l.length} ${l.length === 1 ? 'home' : 'homes'}: ${l.slice(0, 3).map(p => p.name).join(', ')}.` : 'No homes matched.', homes: l.slice(0, 3).map(p => p.id), q });
+    }
+  };
+
+  /* a question that isn't a search: answered in the same conversation, under the results */
+  let lastTopic = null;
+  const contextFor = q => {
+    const named = window.AZAsk.findProject(q);
+    const lastBeds = turns.at(-1) && turns.at(-1).filters ? turns.at(-1).filters.beds : null;
+    const unitIn = p => (lastBeds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === lastBeds)) : 0);
+    if (named) return { project: named.id, unit: unitIn(named) };
+    if (detail.open && detail.id) return { project: detail.id, unit: detail.unit };
+    if (lastTopic) return lastTopic;                 // the home this conversation is already about
+    const last = turns.at(-1);
+    const top = last && last.list && last.list[0];
+    if (!top) return {};
+    const b = last.filters && last.filters.beds;
+    return { project: top.id, unit: b != null ? Math.max(0, unitsFor(top).findIndex(u => u.beds === b)) : 0 };
+  };
+  const answerTurn = async q => {
+    const node = el('section', 'turn turn--answer');
+    const aside = el('aside', 'turn__side');
+    const qrow = el('div', 'turn__qrow rise');
+    qrow.append(el('p', 'turn__who', 'You asked'), el('h2', 'turn__q grad-text grad-brown', q));
+    aside.append(qrow);
+    const main = el('div', 'turn__main');
+    const slot = el('div', 'turn__reply');
+    const who = el('p', 'turn__who turn__who--ai'); who.innerHTML = '<img src="assets/ai-icon.svg" alt="" aria-hidden="true">Azizi AI';
+    main.append(who, slot);
+    node.append(aside, main);
+    thread.append(node);
+    node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (!reduce) {
+      const lines = el('div', 'answer sk-wrap');
+      [96, 100, 72].forEach(w => { const l = el('span', 'sk sk--line'); l.style.width = `${w}%`; lines.append(l); });
+      slot.append(lines);
+      await sleep(650);
+    }
+    const ctx = contextFor(q);
+    const r = window.AZAsk.reply(q, ctx);
+    if (r.project) lastTopic = { project: r.project, unit: r.project === ctx.project ? ctx.unit || 0 : 0 };
+    slot.replaceChildren(r.node);
+    slot.classList.add('rise');
+    window.AZAsk.remember({ role: 'user', text: q });
+    window.AZAsk.remember({ role: 'ai', text: r.summary });
   };
 
   const askGo = document.getElementById('askGo');
@@ -657,6 +705,7 @@
     'A waterfront villa handed over in 2028',
     'Best homes under AED 1M',
     'Which homes qualify for the Golden Visa?',
+    'How do payment plans work?',
   ];
   const showNewQuestions = () => {
     dockChips.replaceChildren(el('span', 'dock__label', 'Try asking'));
@@ -672,7 +721,7 @@
     else if (replaceNext && turns.at(-1) && turns.at(-1).list) updateDockChips(turns.at(-1));
     replaceNext = on;
     askGo.textContent = on ? 'Ask AI' : 'Refine';
-    askInput.placeholder = on ? 'Ask a new question' : 'Refine these results, e.g. “only ready to move”';
+    askInput.placeholder = on ? 'Ask a new question' : 'Refine these results, or ask anything';
   }
 
   /* refine the current results in place (no new conversation step) */
@@ -681,6 +730,7 @@
     const before = JSON.stringify(turn.filters);
     turn.filters = add.project ? { project: add.project } : merge(turn.filters, add);
     turn.refinements = [...(turn.refinements || []), q];
+    if (window.AZAsk) window.AZAsk.remember({ role: 'user', text: q });
     const changed = JSON.stringify(turn.filters) !== before;
     renderTags(turn, changed ? `Refined: ${turn.refinements.map(r => `“${r}”`).join(' · ')}` : `Couldn’t find anything to change in “${q}” — try a budget, size, area or “ready to move”.`);
     if (!changed) return;
@@ -688,15 +738,17 @@
     await softUpdate(turn);
   };
 
-  const startOver = () => { thread.replaceChildren(); turns = []; replaceNext = false; askInput.value = ''; askInput.placeholder = 'Refine these results, e.g. “only ready to move”'; };
+  const startOver = () => { thread.replaceChildren(); turns = []; replaceNext = false; lastTopic = null; askInput.value = ''; askInput.placeholder = 'Refine these results, or ask anything'; };
 
   const ask = q => {
     q = q.trim(); if (!q) return;
     const last = turns.at(-1);
-    if (replaceNext || !last) {
-      startOver();
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-      newTurn(q, parse(q), false);
+    const k = window.AZAsk ? window.AZAsk.kind(q) : 'search';
+    if (k !== 'search' && !replaceNext) {
+      answerTurn(q);
+    } else if (replaceNext || !last) {
+      if (replaceNext) { startOver(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+      if (k !== 'search') answerTurn(q); else newTurn(q, parse(q), false);
     } else {
       refine(last, q);
     }
@@ -707,7 +759,10 @@
   askForm.addEventListener('submit', e => { e.preventDefault(); ask(askInput.value); askForm.classList.remove('is-open'); });
   /* suggestions only show once the bar is clicked */
   askInput.addEventListener('focus', () => askForm.classList.add('is-open'));
-  askInput.addEventListener('input', () => dockChips.querySelectorAll('.dock__chip[aria-pressed]').forEach(c => c.removeAttribute('aria-pressed')));
+  askInput.addEventListener('input', () => {
+    dockChips.querySelectorAll('.dock__chip[aria-pressed]').forEach(c => c.removeAttribute('aria-pressed'));
+    if (!replaceNext && window.AZAsk) askGo.textContent = askInput.value.trim() && window.AZAsk.kind(askInput.value) !== 'search' ? 'Ask' : 'Refine';
+  });
   askInput.addEventListener('keydown', e => { if (e.key === 'Escape') { askForm.classList.remove('is-open'); askInput.blur(); } });
   document.addEventListener('pointerdown', e => { if (!askForm.contains(e.target)) askForm.classList.remove('is-open'); });
   document.getElementById('askNew').addEventListener('click', () => {
@@ -889,6 +944,7 @@
   let first = '';
   try { const w = JSON.parse(window.name || '{}'); if (w && w.aziziAsk) first = w.aziziAsk; } catch (e) { /* not ours */ }
   if (!first) { try { first = sessionStorage.getItem('azizi.ask') || ''; } catch (e) { /* storage unavailable */ } }
-  try { window.name = ''; } catch (e) { /* ignore */ }
+  try { const w = JSON.parse(window.name || '{}'); delete w.aziziAsk; window.name = JSON.stringify(w); } catch (e) { try { window.name = ''; } catch (x) { /* ignore */ } }
+  window.AZResults = { search: q => { setNew(true); ask(q); } };
   ask(first || 'Find me a 2 bedroom near the metro under. AED 1.5M');
 }
