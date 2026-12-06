@@ -459,12 +459,15 @@
 
   // Hero intro on load
   const hero = document.querySelector('.hero');
-  hero.classList.add('is-intro');
-  mark('.hero__title', 'reveal', 0, 300);
-  mark('.hero__scroll, .hero__scroll-line', 'reveal-fade', 0, 900);
-  mark('.search', 'reveal', 0, 650);
-  requestAnimationFrame(() => requestAnimationFrame(() =>
-    hero.querySelectorAll('.reveal, .reveal-fade').forEach(el => el.classList.add('in'))));
+  // when the logo intro runs (intro.js) it brings the hero in itself; the background stays still so it doesn't flicker
+  if (!document.documentElement.classList.contains('intro-wait')) {
+    hero.classList.add('is-intro');
+    mark('.hero__title', 'reveal', 0, 300);
+    mark('.hero__scroll, .hero__scroll-line', 'reveal-fade', 0, 900);
+    mark('.search', 'reveal', 0, 650);
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      hero.querySelectorAll('.reveal, .reveal-fade').forEach(el => el.classList.add('in'))));
+  }
 
   // Text blocks rise in, staggered within each section
   document.querySelectorAll('.page > section:not(.hero)').forEach(sec => {

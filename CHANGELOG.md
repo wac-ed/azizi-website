@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.3 — 2026-12-06
+- Fixed the hero background flicker during the intro: the old load animation (background zoom and
+  fade, title and search reveal) no longer runs on top of the logo intro. The background stays
+  still while the intro plays. Without the intro (reduced motion) nothing changes.
+
 ## v1.11.2 — 2026-12-06
 - Intro slowed down to about 4s: lines build up over ~1.3s, the word wipes in over ~0.85s, a short
   hold, the logo flies up over ~1s, then the header, title and search settle more gently.
