@@ -2,6 +2,9 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.6.1 — 2026-12-06
+- Project page: removed the Unit types / Payment plan / Location links under the price.
+
 ## v1.6.0 — 2026-12-06
 - Project page restructured like a developer's property page (reference: Emaar's Creek Haven page),
   in Azizi's look: breadcrumb → photo gallery (one large, two stacked; swipe on phones) → title with

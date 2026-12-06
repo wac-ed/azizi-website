@@ -72,9 +72,7 @@
   const reg = btn('hp__btn hp__btn--solid', 'Register interest', () => registerInterest(p, st.unit));
   const book = el('a', 'hp__btn', 'Book a consultation'); book.href = BOOK_URL; book.target = '_blank'; book.rel = 'noopener';
   acts.append(reg, book);
-  const links = el('div', 'pj__quick');
-  [['Unit types', 'sec-units'], ['Payment plan', 'sec-money'], ['Location', 'sec-life']].forEach(([t, id]) => links.append(btn('pj__qlink', t, () => { if (id === 'sec-money') { setTab('plan'); renderMoney(); } jump(id); })));
-  tr.append(price, acts, links);
+  tr.append(price, acts);
   title.append(tl, tr);
 
   /* 4 · key facts strip */
