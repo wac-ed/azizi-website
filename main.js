@@ -512,7 +512,7 @@
   });
 })();
 
-/* About: the key figure under the photo changes every 4s, sliding in from the left, with a 4-part loader under it (only while the section is on screen) */
+/* About: the key figure under the photo changes every 4s, sliding in from the left, with a 4-part loader under it (only the current part fills) (only while the section is on screen) */
 (() => {
   const stat = document.querySelector('.about__stat'), label = document.querySelector('.about__stat-label');
   if (!stat || !label) return;
@@ -548,13 +548,15 @@
   media.append(prog);
   media.classList.add('has-prog');
   let run = null, inView = false;
-  function paintProg() { fills.forEach((f, k) => { f.style.transform = `scaleX(${k < i ? 1 : 0})`; }); }
+  function paintProg() { fills.forEach((f, k) => { if (k !== i) f.style.transform = 'scaleX(0)'; }); }
   function fillCurrent() {
     paintProg();
     run = fills[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
     if (!inView || document.hidden) run.pause();
     run.finished.then(() => {
-      fills[i].style.transform = 'scaleX(1)'; run.cancel(); run = null;
+      // the finished part lets go (fades back to the plain line); only the current part is ever lit
+      const done = fills[i]; done.style.transform = 'scaleX(1)'; run.cancel(); run = null;
+      done.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease' }).finished.then(() => { done.style.transform = 'scaleX(0)'; }).catch(() => {});
       i = (i + 1) % STATS.length;
       show(i);
       fillCurrent();
