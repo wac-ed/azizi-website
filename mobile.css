@@ -380,3 +380,4 @@ html.ph .about__stat-label { right: 20px; }
 html.ph .about__stat { bottom: 86px; }
 html.ph .about__stat-label { top: calc(100% - 78px); bottom: auto; }
 html.ph .about__stat-label { left: 20px; padding: 0; }
+html.ph .about__prog { left: 20px; right: 20px; top: auto; bottom: 30px; gap: 8px; }

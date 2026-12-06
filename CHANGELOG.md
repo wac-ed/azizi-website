@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.13 — 2026-12-06
+- About figures: every 4 seconds now, with a loader under the figure. The two rules became four
+  equal segments, one per figure: the current one fills from start to end over 4s, then the next
+  figure slides in and the next segment starts (done ones stay filled, the row resets after the
+  last). The figure change is driven by the fill, so they always stay in step; it pauses when the
+  section is off screen or the tab is hidden. Desktop and phone.
+
 ## v1.11.12 — 2026-12-06
 - About figures: change every 5 seconds, and the new figure and label now slide in from the left
   (the old ones ease out to the right as they fade).

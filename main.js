@@ -512,7 +512,7 @@
   });
 })();
 
-/* About: the key figure under the photo changes every 5s, sliding in from the left (only while the section is on screen) */
+/* About: the key figure under the photo changes every 4s, sliding in from the left, with a 4-part loader under it (only while the section is on screen) */
 (() => {
   const stat = document.querySelector('.about__stat'), label = document.querySelector('.about__stat-label');
   if (!stat || !label) return;
@@ -524,7 +524,7 @@
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = stat.querySelector('.n'), pl = stat.querySelector('.p');
-  let i = 0, timer = 0, busy = false;
+  let i = 0, busy = false;
   const E = 'cubic-bezier(.22,1,.36,1)';
   function show(k) {
     busy = true;
@@ -540,8 +540,28 @@
       inn[1].finished.then(() => { inn.forEach(a => a.cancel()); busy = false; });
     }).catch(() => { busy = false; });
   }
-  const tick = () => { if (busy || document.hidden) return; i = (i + 1) % STATS.length; show(i); };
-  const start = () => { if (!timer) timer = setInterval(tick, 5000); };
-  const stop = () => { clearInterval(timer); timer = 0; };
-  new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.2 }).observe(stat.closest('section') || stat);
+  /* the two rules under the figure become a 4-part loader: the current part fills over 4s, then the next figure comes */
+  const DUR = 4000;
+  const media = stat.closest('.about__media') || stat.parentNode;
+  const prog = document.createElement('div'); prog.className = 'about__prog'; prog.setAttribute('aria-hidden', 'true');
+  const fills = STATS.map(() => { const seg = document.createElement('span'), f = document.createElement('i'); seg.append(f); prog.append(seg); return f; });
+  media.append(prog);
+  media.classList.add('has-prog');
+  let run = null, inView = false;
+  function paintProg() { fills.forEach((f, k) => { f.style.transform = `scaleX(${k < i ? 1 : 0})`; }); }
+  function fillCurrent() {
+    paintProg();
+    run = fills[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
+    if (!inView || document.hidden) run.pause();
+    run.finished.then(() => {
+      fills[i].style.transform = 'scaleX(1)'; run.cancel(); run = null;
+      i = (i + 1) % STATS.length;
+      show(i);
+      fillCurrent();
+    }).catch(() => {});
+  }
+  const resume = () => { if (run && inView && !document.hidden) run.play(); };
+  const pause = () => { if (run) run.pause(); };
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!run && inView) fillCurrent(); else (inView ? resume() : pause()); }), { threshold: 0.2 }).observe(stat.closest('section') || stat);
+  document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
 })();
