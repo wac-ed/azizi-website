@@ -4,7 +4,7 @@
   // page scaling lives in scale.js
 
   const { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor } = window.AZ;
-  const AREAS = [...new Set(PROJECTS.map(p => p.area))];
+  const AREAS = window.AZ.COMMUNITIES || [...new Set(PROJECTS.map(p => p.area))];
   const METRO_MAX = 10;
 
   /* ---------- helpers ---------- */

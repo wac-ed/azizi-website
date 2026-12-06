@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.4 — 2026-12-06
+- Community filter (bar dropdown and Advanced filters) now lists 14 communities: the sample
+  projects' areas plus Azizi's other Dubai communities: Al Jaddaf, Dubai Healthcare City, Dubai
+  Sports City, Dubai Studio City, Jebel Ali, Palm Jumeirah and Sheikh Zayed Road. The results page
+  understands them too; where the prototype has no sample homes yet it says so and offers to drop
+  the community. Nothing else changed.
+
 ## v1.9.3 — 2026-12-06
 - The filter icon in the search bar now opens one "Advanced filters" view with every filter
   together: Community, Property type, Bedrooms, Price range, Handover and Must have (waterfront,

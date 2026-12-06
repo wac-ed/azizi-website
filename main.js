@@ -213,7 +213,7 @@
 
   /* ---------- Search mode: Community · Property Type · Bedrooms · Price (+ more) ---------- */
   const FILTERS = {
-    area: { label: 'Community', opts: [['Any', null], ...['Al Furjan', 'Business Bay', 'Downtown', 'Dubai Creek Harbour', 'Dubai Marina', 'Dubai South', 'MBR City'].map(a => [a, a])] },
+    area: { label: 'Community', opts: [['Any', null], ...['Al Furjan', 'Al Jaddaf', 'Business Bay', 'Downtown', 'Dubai Creek Harbour', 'Dubai Healthcare City', 'Dubai Marina', 'Dubai South', 'Dubai Sports City', 'Dubai Studio City', 'Jebel Ali', 'MBR City', 'Palm Jumeirah', 'Sheikh Zayed Road'].map(a => [a, a])] },
     type: { label: 'Property Type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },
     beds: { label: 'Bedrooms', opts: [['Any', null], ['Studio', 0], ['1 Bedroom', 1], ['2 Bedrooms', 2], ['3 Bedrooms', 3], ['4+ Bedrooms', 4]] },
     price: { label: 'Price', opts: [['Any', null], ['Under AED 1M', '1M'], ['Under AED 1.5M', '1.5M'], ['Under AED 2M', '2M'], ['Under AED 3M', '3M']] },

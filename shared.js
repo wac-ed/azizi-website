@@ -11,6 +11,9 @@ window.AZ = (() => {
     { id: 'cloud', name: 'Cloudline Residences', area: 'Downtown', from: 1900000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 6, waterfront: false, family: false, pool: true, img: 'assets/about.webp' },
     { id: 'spire', name: 'Creek Spire', area: 'Dubai Creek Harbour', from: 2650000, beds: [2, 4], type: 'Apartment', handover: 'Q2 2028', metro: 11, waterfront: true, family: true, pool: false, img: 'assets/location-tower.webp' },
   ];
+  /* every community in the search filters: the sample projects' areas plus Azizi's other Dubai communities */
+  const COMMUNITIES = [...new Set([...PROJECTS.map(p => p.area), 'Al Jaddaf', 'Dubai Healthcare City', 'Dubai Sports City', 'Dubai Studio City',
+    'Jebel Ali', 'Palm Jumeirah', 'Sheikh Zayed Road'])].sort();
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
   const BOOK_URL = 'https://azizi-wireframe.netlify.app/book-visit.html';
   const DLD = 0.04;
@@ -199,5 +202,5 @@ window.AZ = (() => {
     name.focus();
   }
 
-  return { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest };
+  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest };
 })();
