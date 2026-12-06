@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.10.2 — 2026-12-06
+- AI toggle: the knob keeps its warm gradient with no animation. Only the outer 1px ring moves: one
+  smooth turn (about 1.6s) when the page loads, then again every 20 seconds. Search mode stays
+  plain; stops for reduced motion. Nothing else changed.
+
 ## v1.10.1 — 2026-12-06
 - AI toggle: the gradient no longer turns all the time. It makes one smooth turn when the page
   opens and each time you switch back to AI mode, then stays still. Nothing else changed.
