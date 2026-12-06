@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.12.0"></script>
-  <script src="shared.js?v=1.12.0" defer></script>
-  <script src="wishlist.js?v=1.12.0" defer></script>
-  <script src="assistant.js?v=1.12.0" defer></script>
-  <script src="mnav.js?v=1.12.0" defer></script>
+  <script src="scale.js?v=1.13.0"></script>
+  <script src="shared.js?v=1.13.0" defer></script>
+  <script src="wishlist.js?v=1.13.0" defer></script>
+  <script src="assistant.js?v=1.13.0" defer></script>
+  <script src="mnav.js?v=1.13.0" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.12.0">
-  <link rel="stylesheet" href="wishlist.css?v=1.12.0">
-  <link rel="stylesheet" href="assistant.css?v=1.12.0">
-  <link rel="stylesheet" href="mobile.css?v=1.12.0">
+  <link rel="stylesheet" href="styles.css?v=1.13.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.13.0">
+  <link rel="stylesheet" href="assistant.css?v=1.13.0">
+  <link rel="stylesheet" href="mobile.css?v=1.13.0">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -43,15 +43,7 @@
         <img class="on-dark" src="assets/logo-light.svg" width="92" height="20" alt="Azizi">
       </a>
       <div class="nav__right">
-        <div class="nav__prefs">
-          <button class="nav__pref" type="button">EN<span class="chev"></span></button>
-          <button class="nav__pref" type="button">INR<span class="chev"></span></button>
-        </div>
-        <span class="nav__divider" aria-hidden="true">
-          <img class="on-dark" src="assets/divider-light.svg" alt="">
-          <img class="on-light" src="assets/divider-dark.svg" alt="">
-        </span>
-        <div class="nav__actions">
+        <div class="nav__actions" data-wl-after="search">
           <a class="nav__action" href="#search">
             <span class="nav__icon"><img class="on-dark" src="assets/icon-search-light.svg" alt=""><img class="on-light" src="assets/icon-search-dark.svg" alt=""></span>Search
           </a>
@@ -61,6 +53,14 @@
           <a class="nav__action" href="#">
             <span class="nav__icon"><img class="on-dark" src="assets/icon-whatsapp-light.svg" alt=""><img class="on-light" src="assets/icon-whatsapp-dark.svg" alt=""></span>Whatsapp
           </a>
+        </div>
+        <span class="nav__divider" aria-hidden="true">
+          <img class="on-dark" src="assets/divider-light.svg" alt="">
+          <img class="on-light" src="assets/divider-dark.svg" alt="">
+        </span>
+        <div class="nav__prefs">
+          <button class="nav__pref" type="button">EN<span class="chev"></span></button>
+          <button class="nav__pref" type="button">INR<span class="chev"></span></button>
         </div>
       </div>
     </div>
@@ -160,20 +160,24 @@
 
       <div class="cards scroller" data-progress="cardsProgress">
         <article class="card">
-          <div class="card__media"><img src="assets/card-1.webp" alt=""><img class="card__logo" src="assets/card-logo-1.svg" alt=""></div>
-          <p class="card__label">Homes handed over</p>
+          <div class="card__media"><img src="assets/poss-1.webp" alt=""></div>
+          <p class="card__label"><img class="card__icon" src="assets/poss-icon-1.svg" alt="" aria-hidden="true">Master-Planned Communities</p>
         </article>
         <article class="card">
-          <div class="card__media card__media--shade"><img src="assets/card-2.webp" alt=""><img class="card__logo" src="assets/card-logo-2.svg" alt=""></div>
-          <p class="card__label">Homes handed over</p>
+          <div class="card__media card__media--bottom"><img src="assets/poss-2.webp" alt=""></div>
+          <p class="card__label"><img class="card__icon" src="assets/poss-icon-2.svg" alt="" aria-hidden="true">Architectural Identity</p>
         </article>
         <article class="card">
-          <div class="card__media card__media--crop"><img src="assets/card-4.webp" alt=""><img class="card__logo" src="assets/card-logo-3.svg" alt=""></div>
-          <p class="card__label">Homes handed over</p>
+          <div class="card__media card__media--bottom"><img src="assets/poss-3.webp" alt=""></div>
+          <p class="card__label"><img class="card__icon" src="assets/poss-icon-3.svg" alt="" aria-hidden="true">Luxury Home Interiors</p>
         </article>
         <article class="card">
-          <div class="card__media"><img src="assets/card-5.webp" alt=""><img class="card__logo" src="assets/card-logo-3.svg" alt=""></div>
-          <p class="card__label">Homes handed over</p>
+          <div class="card__media card__media--zoom"><img src="assets/poss-4.webp" alt=""></div>
+          <p class="card__label"><img class="card__icon" src="assets/poss-icon-4.svg" alt="" aria-hidden="true">Community &amp; Lifestyle</p>
+        </article>
+        <article class="card">
+          <div class="card__media"><img src="assets/poss-5.webp" alt=""></div>
+          <p class="card__label"><img class="card__icon" src="assets/poss-icon-4.svg" alt="" aria-hidden="true">Retail &amp; Urban Experiences</p>
         </article>
       </div>
       <div class="progress cards__progress" id="cardsProgress">
@@ -185,20 +189,29 @@
     <!-- 4. Full-bleed project slider -->
     <section class="slides" data-theme="dark">
       <div class="slides__track scroller" id="slides">
-        <div class="slide"><img src="assets/slide-1.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
+        <div class="slide"><img src="assets/venice-banner.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
         <div class="slide"><img src="assets/slide-2.webp" alt=""><span class="slide__shade s2"></span></div>
         <div class="slide"><img src="assets/slide-3.webp" alt=""><span class="slide__shade s3"></span></div>
         <div class="slide"><img src="assets/slide-4.webp" alt=""><span class="slide__shade s4"></span></div>
       </div>
-      <span class="rule slides__divider slides__divider--wide"><img src="assets/slide-divider-wide.svg" alt=""></span>
-      <span class="rule slides__divider slides__divider--narrow"><img src="assets/slide-divider-narrow.svg" alt=""></span>
-      <img class="slides__mark" style="left:1284px" src="assets/slide-mark.svg" alt="" aria-hidden="true">
-      <img class="slides__mark" style="left:1381px" src="assets/slide-mark.svg" alt="" aria-hidden="true">
-      <p class="eyebrow slides__loc">Dubai South</p>
-      <h3 class="slides__name">Azizi Venice</h3>
-      <p class="eyebrow slides__from">Apartments from</p>
-      <p class="slides__price">AED 758K</p>
-      <a class="link-cta link-cta--white slides__cta" href="#">View AZIZI VENICE<span class="rule"><img src="assets/underline-venice.svg" alt=""></span></a>
+      <div class="slides__info">
+        <img class="slides__logo" src="assets/venice-logo.svg" alt="Azizi Venice">
+        <div class="slides__cols">
+          <div class="slides__col slides__col--name">
+            <p class="eyebrow slides__loc">Dubai South</p>
+            <h3 class="slides__name">Azizi Venice</h3>
+            <img class="slides__dash" src="assets/venice-dash.svg" alt="" aria-hidden="true">
+          </div>
+          <div class="slides__col slides__col--price">
+            <p class="eyebrow slides__from">Apartments from</p>
+            <p class="slides__price">AED 1.96M</p>
+            <div class="slides__ctas">
+              <a class="slides__cta" href="project.html" data-venice="explore">Explore</a>
+              <a class="slides__cta" href="#" data-venice="register">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 4b. Burj Azizi -->
@@ -217,7 +230,7 @@
       <div class="burj__copy">
         <div class="burj__heading">
           <p class="eyebrow eyebrow--brown">About AZIZI</p>
-          <h2 class="h-display grad-text grad-burj">Burj Azizi</h2>
+          <h2 class="h-display grad-text grad-burj">Second Tallest Building in the World</h2>
         </div>
         <div class="burj__body">
           <p class="body">Omai redefines destination living with an evolving ensemble of private villas, architecturally designed in harmony with their fabled locations. Impeccably appointed residences set the scene for rarefied experiences, realised through five-star service tailored only to you.</p>
@@ -309,19 +322,149 @@
       </div>
       </div>
     </section>
-    <!-- 8. Lifestyle -->
-    <section class="lifestyle">
-      <img class="lifestyle__img" src="assets/lifestyle.webp" alt="">
+    <!-- 8. Gallery -->
+    <section class="gallery">
+      <div class="gallery__copy">
+        <div class="gallery__heading">
+          <p class="eyebrow eyebrow--brown">Gallery</p>
+          <h2 class="h-display grad-text grad-brown">Moments at Azizi</h2>
+        </div>
+        <div class="gallery__body">
+          <p class="body">Homes, communities and the everyday life around them.</p>
+          <div class="gallery__links"><a class="link-cta link-cta--brown" href="#">View gallery<span class="rule rule--line"></span></a><a class="link-cta link-cta--brown" href="#">Virtual tour<span class="rule rule--line"></span></a></div>
+        </div>
+      </div>
+      <figure class="gal gal--1"><img src="assets/gal-1.webp" alt=""></figure>
+      <span class="gal gal--2 gal--blank" aria-hidden="true"></span>
+      <figure class="gal gal--3"><img src="assets/gal-2.webp" alt=""></figure>
+      <span class="gal gal--4 gal--blank gal--soft" aria-hidden="true"></span>
+      <figure class="gal gal--5"><img src="assets/gal-3.webp" alt=""></figure>
+      <figure class="gal gal--6"><img src="assets/gal-4.webp" alt=""></figure>
     </section>
 
-    <!-- 9. Scene -->
-    <section class="scene">
-      <img class="scene__img" src="assets/scene.webp" alt="" aria-hidden="true">
+    <!-- 9. In their words + awards -->
+    <section class="words">
+      <div class="words__top">
+        <div class="words__copy">
+          <div class="words__heading">
+            <p class="eyebrow eyebrow--brown">In their words</p>
+            <p class="words__quote grad-text grad-brown">“We collected our keys on the day we were told. The building was finished and the community already felt lived in.”</p>
+          </div>
+          <div class="words__by">
+            <p class="words__who"><b>Resident, Azizi Riviera</b><span>Meydan · Sample testimonial for this prototype</span></p>
+            <a class="link-cta link-cta--brown" href="#">More stories<span class="rule rule--line"></span></a>
+          </div>
+        </div>
+        <figure class="words__img"><img src="assets/quote.webp" alt=""></figure>
+      </div>
+      <div class="awards">
+        <div class="awards__head">
+          <h2 class="awards__title grad-text grad-brown">Awards and recognition</h2>
+          <a class="link-cta link-cta--brown" href="#">View all awards<span class="rule rule--line"></span></a>
+        </div>
+        <div class="awards__list">
+          <article class="award"><div class="award__img"><img src="assets/award-1.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2025</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img src="assets/gal-2.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img src="assets/award-3.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img src="assets/award-4.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2023</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img src="assets/award-5.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2022</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+        </div>
+        <p class="awards__note">Sample awards for this prototype.</p>
+      </div>
     </section>
-    <section class="softblock" aria-hidden="true"></section>
+
+    <!-- 10. Journal -->
+    <section class="journal">
+      <div class="journal__head">
+        <div class="journal__heading">
+          <p class="eyebrow eyebrow--brown">About AZIZI</p>
+          <h2 class="h-display grad-text grad-brown">The Azizi journal</h2>
+          <p class="body">Area guides, buying advice and market notes.</p>
+        </div>
+        <a class="link-cta link-cta--brown" href="#">Read all articles<span class="rule rule--line"></span></a>
+      </div>
+      <div class="journal__list scroller" data-progress="journalProgress">
+        <article class="post"><div class="post__img"><img src="assets/journal-1.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>1 July 2026</span></p><h3 class="post__title">Al Maktoum International Airport expansion: what it means for Dubai South</h3></article>
+        <article class="post"><div class="post__img"><img src="assets/journal-2.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Buying guide</span><span>18 June 2026</span></p><h3 class="post__title">Buying off-plan in Dubai: payment plans explained, step by step</h3></article>
+        <article class="post"><div class="post__img"><img src="assets/journal-3.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Investment</span><span>2 June 2026</span></p><h3 class="post__title">Golden Visa through property: who qualifies and how to apply</h3></article>
+        <article class="post"><div class="post__img"><img src="assets/journal-4.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>20 May 2026</span></p><h3 class="post__title">Living in Meydan: schools, parks and the Riviera lagoon</h3></article>
+      </div>
+      <div class="progress journal__progress" id="journalProgress">
+        <span class="rule progress__track"><img src="assets/progress-track.svg" alt=""></span>
+        <span class="rule progress__thumb"><img src="assets/progress-thumb.svg" alt=""></span>
+      </div>
+    </section>
+
+    <!-- 11. Book a visit (on the soft gradient scene) -->
+    <section class="scene book" id="book">
+      <img class="scene__img" src="assets/scene.webp" alt="" aria-hidden="true">
+      <div class="book__copy">
+        <p class="eyebrow book__eyebrow">Talk to us</p>
+        <h2 class="h-display grad-text grad-white-warm book__title">Book a visit with an advisor</h2>
+        <a class="link-cta book__reg" href="#" data-book="register">Register interest<span class="rule rule--line"></span></a>
+      </div>
+      <form class="book__card" id="bookForm" novalidate>
+        <div class="book__tabs" role="tablist" aria-label="Type of appointment">
+          <button type="button" role="tab" class="book__tab" aria-selected="true" data-kind="Site visit">Site visit</button>
+          <button type="button" role="tab" class="book__tab" aria-selected="false" data-kind="Video call">Video call</button>
+          <button type="button" role="tab" class="book__tab" aria-selected="false" data-kind="Phone call">Phone call</button>
+        </div>
+        <div class="book__fields">
+          <label class="book__f"><span class="sr-only">Date</span><input type="date" name="date" required aria-label="Date"></label>
+          <label class="book__f"><span class="sr-only">Time</span><select name="time" required aria-label="Time"><option value="">Select time</option></select></label>
+          <label class="book__f"><span class="sr-only">Full name</span><input type="text" name="name" placeholder="Full name" autocomplete="name" required></label>
+          <label class="book__f"><span class="sr-only">Phone</span><input type="tel" name="phone" placeholder="Phone" autocomplete="tel" required></label>
+        </div>
+        <p class="book__err" role="alert"></p>
+        <button type="submit" class="book__go">Confirm site visit</button>
+        <div class="book__done" role="status" hidden></div>
+      </form>
+      <div class="book__contact">
+        <p class="book__lab">For enquiries</p>
+        <a class="book__mail" href="mailto:sales@azizidevelopments.com"><img src="assets/contact-arrow.svg" alt="" aria-hidden="true">sales@azizidevelopments.com</a>
+        <a class="book__mail" href="mailto:info@azizidevelopments.com"><img src="assets/contact-arrow.svg" alt="" aria-hidden="true">info@azizidevelopments.com</a>
+        <div class="book__team" aria-label="Advisors online"><span>AK</span><span>SR</span><span>+8</span></div>
+      </div>
+      <p class="book__clock" aria-label="Time in Dubai"><span class="book__tz">GST</span><b id="dxbTime">--:--</b></p>
+    </section>
+
+    <!-- 12. Skyline -->
+    <section class="skyline" aria-hidden="true"><img src="assets/skyline.webp" alt=""></section>
+
+    <!-- 13. Footer -->
+    <footer class="foot">
+      <p class="foot__word">AZIZI</p>
+      <div class="foot__btns">
+        <a class="foot__btn foot__btn--solid" href="#book">Get in touch</a>
+        <button type="button" class="foot__btn" data-ask-open>Ask AI</button>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div class="foot__col"><p class="foot__h">Explore</p><a href="search.html?c=launch">New launches</a><a href="search.html">Communities</a><a href="search.html?c=ready">Delivered projects</a><a href="#">Hospitality</a></div>
+        <div class="foot__col"><p class="foot__h">About</p><a href="#about">Our legacy</a><a href="#">Leadership</a><a href="#">Media centre</a><a href="#">Careers</a></div>
+        <div class="foot__col"><p class="foot__h">Connect</p><a href="#book">Book a visit</a><a href="#book">Contact us</a><a href="#">WhatsApp</a><a href="#">Broker portal</a></div>
+      </nav>
+      <form class="foot__news" id="newsForm" novalidate>
+        <p class="foot__h">Newsletter</p>
+        <div class="foot__row">
+          <input type="email" name="email" placeholder="Launch announcements and release dates, before public release." aria-label="Email for launch announcements" required>
+          <button type="submit" class="foot__sub">Subscribe</button>
+        </div>
+        <p class="foot__msg" role="status"></p>
+      </form>
+      <div class="foot__social">
+        <a href="#" aria-label="X"><img src="assets/soc-x.svg" alt=""></a>
+        <a href="#" aria-label="YouTube"><img src="assets/soc-yt.svg" alt=""></a>
+        <a href="#" aria-label="Instagram"><img src="assets/soc-ig.svg" alt=""></a>
+        <a href="#" aria-label="LinkedIn"><img src="assets/soc-in.svg" alt=""></a>
+      </div>
+      <div class="foot__legal">
+        <p>© 2026 Azizi Developments</p>
+        <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Asset Usage Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Country and Language</a><a href="#">Sitemap</a><a href="#">Cookie preferences</a></nav>
+      </div>
+    </footer>
   </main>
 
-  <script src="intro.js?v=1.12.0"></script>
-  <script src="main.js?v=1.12.0"></script>
+  <script src="intro.js?v=1.13.0"></script>
+  <script src="main.js?v=1.13.0"></script>
 </body>
 </html>

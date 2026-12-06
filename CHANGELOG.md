@@ -2,6 +2,24 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.0 — 2026-12-06
+- Home page updated to the new Figma (238:2609). Functionality and inner pages unchanged.
+  - Header: Search, Wishlist, Call us, WhatsApp, then EN / INR (home page only).
+  - Possibilities: five new cards (Master-planned communities, Architectural identity, Luxury home
+    interiors, Community & lifestyle, Retail & urban experiences) with icons beside the labels.
+  - Venice banner: new photo, Azizi Venice logo, Dubai South / Azizi Venice and Apartments from
+    AED 1.96M with Explore (opens the Venice page) and Register (register interest). The Venice
+    starting price is now AED 1.96M everywhere (data updated). Slider and wishlist heart kept.
+  - Burj Azizi heading: "Second Tallest Building in the World".
+  - New sections: Gallery mosaic; In their words (testimonial) + Awards and recognition; The Azizi
+    journal (article carousel with progress line); Book a visit with an advisor on the soft
+    gradient (working form: Site visit / Video call / Phone call, date, time, name, phone,
+    validation and confirmation; prototype only, nothing is sent), enquiry emails, advisors and a
+    live Dubai (GST) clock; skyline image; new footer (Get in touch, Ask AI opens the assistant,
+    link columns, newsletter with validation, social links, legal bar).
+  - Figma placeholders replaced with sensible sample copy (marked as sample where relevant).
+  - Phone layouts for all new sections; reveal animations as elsewhere on the page.
+
 ## v1.12.0 — 2026-12-06
 - Smooth landing on every inner page (property search, Ask Azizi results, project). Instead of
   appearing all at once, the page fades in, the header settles, then the content rises into place

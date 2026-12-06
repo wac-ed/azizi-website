@@ -2,7 +2,7 @@
    Prototype data: only Azizi Venice's name, area and starting price come from the design. */
 window.AZ = (() => {
   const PROJECTS = [
-    { id: 'venice', name: 'Azizi Venice', area: 'Dubai South', from: 758000, beds: [0, 3], type: 'Apartment', handover: 'Q4 2027', metro: 12, waterfront: true, family: true, pool: true, img: 'assets/slide-2.webp', real: true },
+    { id: 'venice', name: 'Azizi Venice', area: 'Dubai South', from: 1960000, beds: [0, 3], type: 'Apartment', handover: 'Q4 2027', metro: 12, waterfront: true, family: true, pool: true, img: 'assets/slide-2.webp', real: true },
     { id: 'harbour', name: 'Harbour Residences', area: 'Dubai Creek Harbour', from: 1320000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 9, waterfront: true, family: true, pool: true, img: 'assets/slide-3.webp' },
     { id: 'marina', name: 'Marina Crest', area: 'Dubai Marina', from: 1450000, beds: [1, 2], type: 'Apartment', handover: 'Q2 2027', metro: 5, waterfront: true, family: false, pool: true, img: 'assets/slide-4.webp' },
     { id: 'furjan', name: 'Metro Heights', area: 'Al Furjan', from: 980000, beds: [0, 2], type: 'Apartment', handover: 'Ready', metro: 4, waterfront: false, family: true, pool: true, img: 'assets/category-1.webp' },

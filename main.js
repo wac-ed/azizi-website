@@ -42,7 +42,7 @@
     'A waterfront villa handed over in 2028',
   ];
   const POPULAR = ['Azizi Venice', 'Dubai South', 'Ready to move', 'Apartments'];
-  const PROJECTS = [{ name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 758K', target: '.slides' }];
+  const PROJECTS = [{ name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 1.96M', target: '.slides' }];
   const EXAMPLES = AI_PROMPTS;   // the four example questions from the Figma hero
 
   /* placeholder typewriter, mixing keywords and questions */
@@ -470,17 +470,19 @@
   }
 
   // Text blocks rise in, staggered within each section
-  document.querySelectorAll('.page > section:not(.hero)').forEach(sec => {
+  document.querySelectorAll('.page > section:not(.hero), .page > footer').forEach(sec => {
     sec.querySelectorAll(
-      '.about__heading, .about__body, .poss__line, .poss__body, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__cta, ' +
+      '.about__heading, .about__body, .poss__line, .poss__body, .slides__logo, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__ctas, ' +
+      '.gallery__heading, .gallery__body, .words__copy, .awards__head, .journal__head, .book__copy, .book__card, .book__contact, .book__clock, .foot__word, .foot__btns, .foot__cols, .foot__news, ' +
       '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__heading, .burj__body'
     ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${i * 120}ms`); });
   });
   mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', 150);
-  mark('.about__media, .location__tower, .burj__media, .lifestyle__img', 'reveal');
+  mark('.about__media, .location__tower, .burj__media, .lifestyle__img, .words__img', 'reveal');
+  mark('.gal:not(.gal--blank)', 'reveal-fade', 120, 160);
   mark('.about__media, .location__tower, .burj__media', 'reveal-media');
-  document.querySelectorAll('.cards, .categories__list').forEach(row =>
-    row.querySelectorAll('.card, .cat').forEach((el, i) => {
+  document.querySelectorAll('.cards, .categories__list, .awards__list, .journal__list').forEach(row =>
+    row.querySelectorAll('.card, .cat, .award, .post').forEach((el, i) => {
       el.classList.add('reveal', 'reveal-media');
       el.style.setProperty('--d', `${i * 140}ms`);
     }));
@@ -568,4 +570,83 @@
   const pause = () => { if (run) run.pause(); };
   new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!run && inView) fillCurrent(); else (inView ? resume() : pause()); }), { threshold: 0.2 }).observe(stat.closest('section') || stat);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+})();
+
+/* ---------- Home (Figma 238:2609): Venice banner links, booking form, Dubai clock, newsletter, footer ---------- */
+(() => {
+  const AZ = () => window.AZ;
+  const goVenice = () => {
+    const d = { aziziProject: 'venice', unit: 0, backUrl: location.pathname.split('/').pop() || 'index.html' };
+    try { window.name = JSON.stringify(d); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem('azizi.project', JSON.stringify(d)); } catch (e) { /* ignore */ }
+    location.href = 'project.html';
+  };
+  document.querySelectorAll('[data-venice]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.dataset.venice === 'explore') goVenice();
+    else if (AZ()) AZ().registerInterest(AZ().byId.venice, 0);
+  }));
+
+  /* booking: Site visit / Video call / Phone call, then date, time, name, phone (prototype: nothing is sent) */
+  const form = document.getElementById('bookForm');
+  if (form) {
+    const tabs = [...form.querySelectorAll('.book__tab')], go = form.querySelector('.book__go'), err = form.querySelector('.book__err'), done = form.querySelector('.book__done');
+    let kind = 'Site visit';
+    const paintKind = () => { tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.kind === kind))); go.textContent = `Confirm ${kind.toLowerCase()}`; };
+    tabs.forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; paintKind(); }));
+    const date = form.elements.date, time = form.elements.time;
+    const today = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    date.min = iso(today);
+    ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'].forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; time.append(o); });
+    // show "dd/mm/yyyy" until a date is picked, as in the design
+    date.type = 'text'; date.placeholder = 'dd/mm/yyyy';
+    date.addEventListener('focus', () => { date.type = 'date'; try { date.showPicker && date.showPicker(); } catch (e) { /* ignore */ } });
+    date.addEventListener('blur', () => { if (!date.value) date.type = 'text'; });
+    const fmt = v => { const [y, m, d] = v.split('-'); return new Date(+y, +m - 1, +d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }); };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      form.querySelectorAll('.book__f').forEach(f => f.classList.remove('is-bad'));
+      const bad = [];
+      if (!date.value || date.value < date.min) bad.push([date, 'a date from today']);
+      if (!time.value) bad.push([time, 'a time']);
+      if (form.elements.name.value.trim().length < 2) bad.push([form.elements.name, 'your name']);
+      if (form.elements.phone.value.replace(/\D/g, '').length < 7) bad.push([form.elements.phone, 'a phone number']);
+      if (bad.length) {
+        bad.forEach(([f]) => f.closest('.book__f').classList.add('is-bad'));
+        err.textContent = `Please add ${bad.map(b => b[1]).join(', ')}.`;
+        bad[0][0].focus();
+        return;
+      }
+      err.textContent = '';
+      const name = form.elements.name.value.trim().split(' ')[0];
+      done.innerHTML = '';
+      const p = document.createElement('p');
+      p.append(`Thanks, ${name}. Your `, Object.assign(document.createElement('b'), { textContent: kind.toLowerCase() }), ` is booked for `,
+        Object.assign(document.createElement('b'), { textContent: `${fmt(date.value)} at ${time.value}` }), `. An advisor will call ${form.elements.phone.value.trim()} to confirm.`);
+      done.append(p); done.hidden = false;
+      go.textContent = 'Booked ✓';
+      setTimeout(paintKind, 2600);
+    });
+    document.querySelectorAll('[data-book="register"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.elements.name.focus({ preventScroll: true }), 600); }));
+    paintKind();
+  }
+
+  /* Dubai time (GST) */
+  const clock = document.getElementById('dxbTime');
+  if (clock) {
+    const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Dubai' }).format(new Date()); };
+    tick(); setInterval(tick, 15000);
+  }
+
+  /* newsletter */
+  const news = document.getElementById('newsForm');
+  if (news) news.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = news.elements.email.value.trim(), msg = news.querySelector('.foot__msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Please enter a valid email address.'; news.elements.email.focus(); return; }
+    msg.textContent = 'Thanks, you’re on the list for launch announcements.'; news.reset();
+  });
+
+  /* footer: Ask AI opens the assistant, Get in touch goes to the booking form */
+  document.querySelectorAll('[data-ask-open]').forEach(b => b.addEventListener('click', () => { if (window.AZAsk && window.AZAsk.open) window.AZAsk.open(); }));
 })();

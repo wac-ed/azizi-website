@@ -144,7 +144,8 @@
     navLink.innerHTML = '<span class="nav__icon"><img class="on-dark" src="assets/icon-heart-light.svg" alt=""><img class="on-light" src="assets/icon-heart-dark.svg" alt=""></span>Wishlist';
     const c = el('b', 'wl-count'); c.setAttribute('aria-hidden', 'true'); navLink.append(c); counts.add(c);
     navLink.addEventListener('click', e => { e.preventDefault(); open(); });
-    navActs.prepend(navLink);
+    const after = navActs.dataset.wlAfter === 'search' && navActs.querySelector('a[href="#search"]');
+    if (after) after.after(navLink); else navActs.prepend(navLink);
   }
   const addPhoneHeart = () => {
     const bar = document.querySelector('.mnav');
