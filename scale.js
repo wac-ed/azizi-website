@@ -44,3 +44,21 @@
     if (page && 'ResizeObserver' in window) { ro = new ResizeObserver(() => root.classList.contains('tmode') && apply()); ro.observe(page); }
   });
 })();
+
+/* A refresh always opens the page at the top (browsers otherwise restore the old scroll position).
+   Back / forward still return to where you were. */
+(() => {
+  try {
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    const reload = nav.type === 'reload' || (performance.navigation && performance.navigation.type === 1);
+    if (!('scrollRestoration' in history)) return;
+    history.scrollRestoration = reload ? 'manual' : 'auto';
+    if (reload) {
+      const top = () => window.scrollTo(0, 0);
+      top();
+      document.addEventListener('DOMContentLoaded', top, { once: true });
+      window.addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+      window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
+    }
+  } catch (e) { /* ignore */ }
+})();
