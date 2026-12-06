@@ -375,3 +375,7 @@ html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }
 
 /* v1.11.0 — home intro on phones: a smaller logo */
 html.ph .intro__logo { width: 230px; height: 50px; }
+html.ph .about__stat { width: auto; }
+html.ph .about__stat-label { right: 20px; }
+html.ph .about__stat { bottom: 86px; }
+html.ph .about__stat-label { top: calc(100% - 78px); bottom: auto; }

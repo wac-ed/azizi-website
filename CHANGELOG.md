@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.9 — 2026-12-06
+- About: the key figure on the photo now changes every 3 seconds: 45,000+ Homes handed over,
+  150,000 Units under construction, 34,000+ Homes in Azizi Venice (the largest community), 725 m
+  Burj Azizi (under construction). Smooth swap: the figure and label lift and fade out with a soft
+  blur, then the next rises in. Runs only while the section is on screen and the tab is visible;
+  a plain fade for reduced motion. Longer labels fit on desktop and phone.
+
 ## v1.11.8 — 2026-12-06
 - Intro: the scroll-down line (and its moving cue) no longer shows with the background; it now
   fades in together with the "Scroll" text at the end of the intro.
