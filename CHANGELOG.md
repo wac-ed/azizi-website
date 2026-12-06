@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.2 — 2026-12-06
+- Intro slowed down to about 4s: lines build up over ~1.3s, the word wipes in over ~0.85s, a short
+  hold, the logo flies up over ~1s, then the header, title and search settle more gently.
+  Failsafe moved to 6s.
+
 ## v1.11.1 — 2026-12-06
 - Intro: no blur on the hero (a light tint only), and the five Azizi lines now build up from the
   bottom line to the top one, rising into place. Rest of the intro unchanged.
