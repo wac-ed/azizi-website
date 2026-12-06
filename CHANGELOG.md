@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.8 — 2026-12-06
+- Intro: the scroll-down line (and its moving cue) no longer shows with the background; it now
+  fades in together with the "Scroll" text at the end of the intro.
+
 ## v1.11.7 — 2026-12-06
 - Intro: shorter gap between the background and the logo. The background now fades in over 0.5s
   (was 0.7s) and the pause before the lines start is 0.15s (was 0.45s).
