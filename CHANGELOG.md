@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.5 — 2026-12-06
+- AI mode feel: the search-bar toggle's outline (same 1px width, softened colours) and its knob
+  carry the site's warm hero gradient, turning slowly (one turn every 4s). No glow. In Search mode
+  both go back to the plain grey outline and flat knob, fading as you switch. Stops for reduced
+  motion. Nothing else changed.
+
 ## v1.9.4 — 2026-12-06
 - Community filter (bar dropdown and Advanced filters) now lists 14 communities: the sample
   projects' areas plus Azizi's other Dubai communities: Al Jaddaf, Dubai Healthcare City, Dubai

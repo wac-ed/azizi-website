@@ -528,3 +528,16 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 .search.adv-open .sf__more { outline: 1px solid #d0cdca; outline-offset: 8px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .sf-adv { transition: none !important; } }
 html:has(.sf-adv.is-open) .hero__title, html:has(.sf-adv.is-open) .hero__scroll, html:has(.sf-adv.is-open) .hero__scroll-line { opacity: 0; }
+
+/* v1.9.5 — AI mode: the toggle's outline and knob carry the warm hero gradient, turning slowly */
+@property --ka { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.modepill { transition: border-color .4s ease; }
+.modepill:not(.is-search) { border-color: transparent; }
+.modepill::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--ka), rgba(255,255,255,.55) 0%, rgba(255,239,227,.35) 18%, rgba(188,161,136,.65) 38%, rgba(255,248,240,.4) 58%, rgba(217,194,171,.5) 78%, rgba(255,255,255,.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: aiSpin 4s linear infinite; transition: opacity .4s ease; }
+.modepill.is-search::after { opacity: 0; animation-play-state: paused; }
+.modepill:not(.is-search)::before { background: conic-gradient(from var(--ka), #ffffff 0%, #ffefe3 18%, #bca188 38%, #fff8f0 58%, #d9c2ab 78%, #ffffff 100%); animation: aiSpin 4s linear infinite; }
+@keyframes aiSpin { to { --ka: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .modepill::after, .modepill::before { animation: none !important; } }
