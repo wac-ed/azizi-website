@@ -11,6 +11,18 @@ window.AZ = (() => {
     { id: 'cloud', name: 'Cloudline Residences', area: 'Downtown', from: 1900000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 6, waterfront: false, family: false, pool: true, img: 'assets/about.webp' },
     { id: 'spire', name: 'Creek Spire', area: 'Dubai Creek Harbour', from: 2650000, beds: [2, 4], type: 'Apartment', handover: 'Q2 2028', metro: 11, waterfront: true, family: true, pool: false, img: 'assets/location-tower.webp' },
   ];
+  /* listing extras for the search page: status, units left, sizes (sq ft), payment plan, offers (sample data) */
+  const LISTING = {
+    venice:  { status: 'Best seller', left: 46, size: [410, 1650], plan: '60/40', offer: 'Pay 1% a month until handover', best: true },
+    harbour: { status: 'Ready to move', left: 9, size: [720, 1880], plan: '100% on transfer', investor: true },
+    marina:  { status: 'New launch', left: 112, size: [690, 1240], plan: '70/30', launch: true },
+    furjan:  { status: 'Ready to move', left: 14, size: [400, 1180], plan: '100% on transfer', offer: 'DLD fee waived this month', investor: true },
+    skyline: { status: 'Now selling', left: 37, size: [700, 1210], plan: '60/40', best: true },
+    twin:    { status: 'New launch', left: 128, size: [1150, 2600], plan: '50/50 post-handover', launch: true, investor: true },
+    cloud:   { status: 'Best seller', left: 6, size: [760, 1900], plan: '100% on transfer', best: true },
+    spire:   { status: 'New launch', left: 96, size: [1120, 2450], plan: '60/40', launch: true, offer: '4% DLD paid by Azizi' },
+  };
+  PROJECTS.forEach(p => Object.assign(p, LISTING[p.id] || {}));
   /* every community in the search filters: the sample projects' areas plus Azizi's other Dubai communities */
   const COMMUNITIES = [...new Set([...PROJECTS.map(p => p.area), 'Al Jaddaf', 'Dubai Healthcare City', 'Dubai Sports City', 'Dubai Studio City',
     'Jebel Ali', 'Palm Jumeirah', 'Sheikh Zayed Road'])].sort();

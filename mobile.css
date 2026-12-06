@@ -346,3 +346,29 @@ html.ph .sf-adv__group[data-k="must"] { order: 5; }
 html.ph .sf-adv__body { padding: 4px 20px 28px; }
 html.ph .sf-adv__group { margin-top: 28px; }
 html.ph .sf-chip { height: 30px; padding: 0 13px; font-size: 12.5px; }
+
+/* v1.10.0 — property search page on phones */
+html.ph body.sr-page { padding-top: 56px; }
+html.ph .sr { width: 100%; padding: 0 18px; }
+html.ph .sr__head { padding-top: 22px; }
+html.ph .sr__crumbs { gap: 8px; font-size: 10px; letter-spacing: 1.6px; }
+html.ph .sr__eyebrow { margin-top: 26px; font-size: 10px; }
+html.ph .sr__title { margin-top: 14px; font-size: 32px; line-height: 38px; }
+html.ph .sr__sub { font-size: 15px; }
+html.ph .sr__cols { margin: 22px -18px 0; padding: 0 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html.ph .sr__col { flex: 0 0 auto; height: 36px; font-size: 13px; }
+html.ph .sr__body { margin-top: 22px; }
+html.ph .sr__bar { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 14px; }
+html.ph .sr__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; }
+html.ph .sr__all, html.ph .sr__chip { flex: 0 0 auto; height: 40px; }
+html.ph .sr__clear { flex: 0 0 auto; }
+html.ph .sr__tools { justify-content: space-between; gap: 10px; }
+html.ph .sr__sort { gap: 12px; }
+html.ph .sr__sort button { font-size: 13px; }
+html.ph .sr__lab { display: none; }
+html.ph .sr__view { margin-left: 0; }
+html.ph .sr__view button { height: 36px; padding: 0 12px; font-size: 10px; }
+html.ph .sr__grid { margin-top: 20px; }
+html.ph .sr__map svg { height: 360px; object-fit: cover; }
+html.ph .sf-adv.sr-adv { left: 0; right: 0; top: auto; bottom: 0; width: auto; translate: 0 40px; zoom: 1 !important; max-height: 88svh; }
+html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }

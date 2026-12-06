@@ -202,7 +202,7 @@
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (view === 'search') { closeAdv(); return runSearch(filterQuery()); }
+    if (view === 'search') { closeAdv(); return goFilterPage(); }
     if (!input.value.trim() && !panel.classList.contains('is-open')) { quietFocus(); return; }
     choose();
   });
@@ -316,7 +316,7 @@
     const reset = el('button', 'sf-adv__reset', 'Reset'); reset.type = 'button';
     reset.addEventListener('click', () => { Object.keys(fv).forEach(k => { fv[k] = k === 'waterfront' || k === 'metro' ? false : null; }); paintFilters(); paintAdv(); });
     const go = el('button', 'sf-adv__go', 'Show homes'); go.type = 'button';
-    go.addEventListener('click', () => { closeAdv(); runSearch(filterQuery()); });
+    go.addEventListener('click', () => { closeAdv(); goFilterPage(); });
     const acts = el('div', 'sf-adv__acts'); acts.append(reset, go);
     foot.append(count, acts);
     adv.append(head, body, foot);
@@ -367,6 +367,13 @@
   });
   /* the chosen filters become a plain search the results page understands, e.g.
      "2 bedroom apartment in Dubai South under AED 1.5M, ready to move" */
+  /* Search mode opens the property search page with the chosen filters in the address */
+  function goFilterPage() {
+    const u = new URLSearchParams();
+    ['area', 'type', 'beds', 'price', 'handover'].forEach(k => { if (fv[k] != null) u.set(k, fv[k]); });
+    if (fv.waterfront) u.set('wf', '1'); if (fv.metro) u.set('metro', '1');
+    window.location.href = `search.html${u.toString() ? `?${u}` : ''}`;
+  }
   function filterQuery() {
     const p = [];
     if (fv.beds === 0) p.push('studio'); else if (fv.beds != null) p.push(`${fv.beds} bedroom`);

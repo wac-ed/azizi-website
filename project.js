@@ -18,6 +18,7 @@
   const handoverText = ready ? 'Ready to move' : `Handover ${p.handover}`;
 
   const goBack = () => {
+    if (data && data.backUrl) { window.location.href = data.backUrl; return; }
     if (backQ) {
       try { window.name = JSON.stringify({ aziziAsk: backQ }); } catch (e) { /* ignore */ }
       try { sessionStorage.setItem('azizi.ask', backQ); } catch (e) { /* ignore */ }
@@ -25,7 +26,7 @@
     window.location.href = 'ai.html';
   };
   const goProject = id => {
-    const d = { aziziProject: id, unit: 0, back: backQ };
+    const d = { aziziProject: id, unit: 0, back: backQ, backUrl: data && data.backUrl };
     try { window.name = JSON.stringify(d); } catch (e) { /* ignore */ }
     try { sessionStorage.setItem('azizi.project', JSON.stringify(d)); } catch (e) { /* ignore */ }
     window.location.href = 'project.html';
@@ -50,7 +51,7 @@
   /* 1 · breadcrumb */
   const crumbs = el('nav', 'pj__crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
   const home = el('a', null, 'Home'); home.href = 'index.html';
-  const res = el('a', null, backQ ? 'Search results' : 'Ask Azizi AI'); res.href = 'ai.html'; res.addEventListener('click', e => { e.preventDefault(); goBack(); });
+  const res = el('a', null, (backQ || (data && data.backUrl)) ? 'Search results' : 'Ask Azizi AI'); res.href = 'ai.html'; res.addEventListener('click', e => { e.preventDefault(); goBack(); });
   crumbs.append(home, el('span', null, '/'), res, el('span', null, '/'), el('span', null, p.area), el('span', null, '/'), el('b', null, p.name));
 
   /* 2 · gallery */
@@ -195,4 +196,5 @@
   wrap.append(life, uSec, money, com, rel);
   page.append(crumbs, gallery, title, facts, wrap);
   setTab('plan'); renderMoney(); showBar();
+  if (data && data.section === 'money') setTimeout(() => document.getElementById('sec-money').scrollIntoView({ block: 'start' }), 300);
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="scale.js?v=1.10.0"></script>
+  <script src="wishlist.js?v=1.10.0" defer></script>
+  <script src="mnav.js?v=1.10.0" defer></script>
+  <title>Property search · Azizi</title>
+  <link rel="stylesheet" href="styles.css?v=1.10.0">
+  <link rel="stylesheet" href="ai.css?v=1.10.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.10.0">
+  <link rel="stylesheet" href="assistant.css?v=1.10.0">
+  <link rel="stylesheet" href="search.css?v=1.10.0">
+  <link rel="stylesheet" href="mobile.css?v=1.10.0">
+</head>
+<body class="ai-page sr-page">
+  <header class="nav is-light" id="nav">
+    <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
+    <div class="nav__row">
+      <nav class="nav__left" aria-label="Primary">
+        <button class="nav__link has-caret" type="button">Property<span class="chev"></span></button>
+        <button class="nav__link has-caret" type="button">Communities<span class="chev"></span></button>
+        <button class="nav__link nav__link--medium has-caret" type="button">Retail<span class="chev"></span></button>
+        <a class="nav__link" href="index.html#about">About AZIZI</a>
+      </nav>
+      <a class="nav__logo" href="index.html" aria-label="Azizi home">
+        <img class="on-light" src="assets/logo-dark.svg" width="92" height="20" alt="Azizi">
+      </a>
+      <div class="nav__right">
+        <div class="nav__prefs">
+          <button class="nav__pref" type="button">EN<span class="chev"></span></button>
+          <button class="nav__pref" type="button">INR<span class="chev"></span></button>
+        </div>
+        <span class="nav__divider" aria-hidden="true"><img class="on-light" src="assets/divider-dark.svg" alt=""></span>
+        <div class="nav__actions">
+          <a class="nav__action" href="index.html"><span class="nav__icon"><img class="on-light" src="assets/icon-search-dark.svg" alt=""></span>Search</a>
+          <a class="nav__action" href="#advisor"><span class="nav__icon"><img class="on-light" src="assets/icon-call-dark.svg" alt=""></span>Call Us</a>
+          <a class="nav__action" href="#advisor"><span class="nav__icon"><img class="on-light" src="assets/icon-whatsapp-dark.svg" alt=""></span>Whatsapp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page sr" id="top">
+    <section class="sr__head">
+      <nav class="sr__crumbs" aria-label="Breadcrumb"><a href="index.html">← Home</a><span>/</span><span>Communities</span><span>/</span><span aria-current="page">Search results</span></nav>
+      <p class="sr__eyebrow">Property search</p>
+      <h1 class="sr__title grad-text grad-cat" id="srTitle">Homes</h1>
+      <p class="sr__sub" id="srSub"></p>
+      <div class="sr__cols" id="srCols" role="tablist" aria-label="Collections"></div>
+    </section>
+    <section class="sr__body">
+      <div class="sr__bar">
+        <div class="sr__filters">
+          <button type="button" class="sr__all" id="srAll"><img src="assets/sf-filters.svg" alt="" aria-hidden="true"><span id="srAllText">All filters</span></button>
+          <div class="sr__chips" id="srChips"></div>
+          <button type="button" class="sr__clear" id="srClear">Clear all</button>
+        </div>
+        <div class="sr__tools">
+          <span class="sr__lab">Sort</span>
+          <div class="sr__sort" id="srSort">
+            <button type="button" data-sort="featured" aria-pressed="true">Featured</button>
+            <button type="button" data-sort="asc" aria-pressed="false">Price ↑</button>
+            <button type="button" data-sort="desc" aria-pressed="false">Price ↓</button>
+          </div>
+          <div class="sr__view" id="srView">
+            <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-view="map" aria-pressed="false">Map</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid sr__grid" id="srGrid"></div>
+      <div class="map sr__map" id="srMap" hidden></div>
+      <div class="sr__empty" id="srEmpty" hidden></div>
+      <p class="sr__note">Sample listings for this prototype. Prices, sizes and availability are indicative.</p>
+    </section>
+    <div class="sr__spacer"></div>
+  </main>
+
+  <div class="dock sr__dock" id="dock">
+    <div class="compare" id="compare" hidden>
+      <span class="compare__label">Compare</span>
+      <span class="compare__items" id="compareItems"></span>
+      <button type="button" class="compare__clear" id="compareClear">Clear</button>
+      <button type="button" class="compare__go" id="compareGo">Compare</button>
+    </div>
+  </div>
+
+  <div class="sr-dim" id="srDim" hidden></div>
+  <div class="sf-adv sr-adv" id="srAdv" role="dialog" aria-modal="true" aria-label="All filters" hidden></div>
+
+  <dialog class="cmp" id="cmpDialog" aria-labelledby="cmpTitle">
+    <div class="cmp__head">
+      <h2 id="cmpTitle" class="cmp__title grad-text grad-brown">Side by side</h2>
+      <button type="button" class="cmp__close" id="cmpClose" aria-label="Close">Close</button>
+    </div>
+    <div class="cmp__body" id="cmpBody"></div>
+  </dialog>
+
+  <script src="shared.js?v=1.10.0"></script>
+  <script src="assistant.js?v=1.10.0"></script>
+  <script src="search.js?v=1.10.0"></script>
+</body>
+</html>

@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.10.0 — 2026-12-06
+- New property search page (search.html) for Search mode: the home search bar's Search button and
+  "Show homes" in Advanced filters now open it with the chosen filters in the address. Breadcrumb,
+  "N units across N communities.", a one-line summary, and collections from the RFP: All homes,
+  New launches, Best sellers, Ready to move, Investor picks, Limited-time offers (with counts).
+  Toolbar: All filters (same panel as the home page), active filter chips with ×, Clear all, sort
+  Featured / Price ↑ / Price ↓, Grid / Map. Cards are the same home cards as the Ask Azizi results
+  (status badge, favourite heart, Compare, View details, Register interest) with units left,
+  payment plan and any offer. Compare tray and side-by-side view, Ask Azizi button, phone layout.
+  Sample status, units left, sizes, plans and offers added to the prototype data. Project pages
+  opened from here go back to the same search. AI-mode questions still go to the Ask Azizi page.
+
 ## v1.9.6 — 2026-12-06
 - Advanced filters tidied to match the reference: pills 32px tall (30px on phones) with smaller
   text and fainter outlines, 36px between groups and more room around labels and edges, grey
