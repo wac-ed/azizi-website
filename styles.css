@@ -557,6 +557,7 @@ html:has(.sf-adv.is-open) .hero__title, html:has(.sf-adv.is-open) .hero__scroll,
 /* v1.11.0 — home intro (v1.11.1: no blur, lines build up from the bottom): Azizi lines, word wipes in, logo flies to the header */
 .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; cursor: pointer; }
 .intro__veil { position: absolute; inset: 0; background: rgba(18,14,11,.38); }
+.intro__cover { position: absolute; inset: 0; background: #14100d; }
 .intro__logo { position: relative; width: 460px; height: 100px; transform-origin: 0 0; }
 .intro__bars i { position: absolute; left: 0; width: 18.83%; height: 11.74%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
 .intro__bars i:nth-child(1) { top: 0; } .intro__bars i:nth-child(2) { top: 22.06%; } .intro__bars i:nth-child(3) { top: 44.12%; }

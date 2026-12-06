@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>/* intro: hide the header, title and search until the logo intro has run (failsafe after 6s) */
+  <script>/* intro: hide the header, title and search until the logo intro has run (failsafe after 8s) */
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
-      setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 6000); })();</script>
-  <script src="scale.js?v=1.11.3"></script>
-  <script src="shared.js?v=1.11.3" defer></script>
-  <script src="wishlist.js?v=1.11.3" defer></script>
-  <script src="assistant.js?v=1.11.3" defer></script>
-  <script src="mnav.js?v=1.11.3" defer></script>
+      setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <script src="scale.js?v=1.11.4"></script>
+  <script src="shared.js?v=1.11.4" defer></script>
+  <script src="wishlist.js?v=1.11.4" defer></script>
+  <script src="assistant.js?v=1.11.4" defer></script>
+  <script src="mnav.js?v=1.11.4" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
-  <link rel="stylesheet" href="styles.css?v=1.11.3">
-  <link rel="stylesheet" href="wishlist.css?v=1.11.3">
-  <link rel="stylesheet" href="assistant.css?v=1.11.3">
-  <link rel="stylesheet" href="mobile.css?v=1.11.3">
+  <link rel="stylesheet" href="styles.css?v=1.11.4">
+  <link rel="stylesheet" href="wishlist.css?v=1.11.4">
+  <link rel="stylesheet" href="assistant.css?v=1.11.4">
+  <link rel="stylesheet" href="mobile.css?v=1.11.4">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro__veil"></div>
+    <div class="intro__cover"></div>
     <div class="intro__logo"><span class="intro__bars"><i></i><i></i><i></i><i></i><i></i></span><img class="intro__word" src="assets/logo-light.svg" alt=""></div>
   </div>
   <!-- Navigation: transparent over hero, frosted "scrolled" variant after hero -->
@@ -63,7 +65,7 @@
   <main class="page" id="top">
     <!-- 1. Hero -->
     <section class="hero" data-theme="dark">
-      <img class="hero__bg" src="assets/hero.webp" alt="Dubai skyline at sunset">
+      <img class="hero__bg" src="assets/hero.webp" alt="Dubai skyline at sunset" fetchpriority="high">
       <h1 class="hero__title grad-text grad-hero">Homes with<br>a Sense of<br>Future</h1>
       <p class="hero__scroll">Scroll</p>
       <span class="hero__scroll-line" aria-hidden="true"><span></span></span>
@@ -315,7 +317,7 @@
     <section class="softblock" aria-hidden="true"></section>
   </main>
 
-  <script src="intro.js?v=1.11.3"></script>
-  <script src="main.js?v=1.11.3"></script>
+  <script src="intro.js?v=1.11.4"></script>
+  <script src="main.js?v=1.11.4"></script>
 </body>
 </html>

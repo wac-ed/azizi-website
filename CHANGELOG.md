@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.4 — 2026-12-06
+- Intro: no more flicker on first load or refresh. The page starts on a dark screen, waits for the
+  hero picture to be ready (up to 1.6s, and it is now preloaded with high priority), fades it in,
+  pauses briefly (0.45s), then the Azizi lines build up and the rest of the intro follows.
+  Failsafe moved to 8s.
+
 ## v1.11.3 — 2026-12-06
 - Fixed the hero background flicker during the intro: the old load animation (background zoom and
   fade, title and search reveal) no longer runs on top of the logo intro. The background stays
