@@ -417,7 +417,8 @@
   }
   function renderChips() {
     chips.replaceChildren();
-    suggestions(ctxNow()).forEach(t => chips.append(btn('aza-chip', t, () => { input.value = t; input.focus(); })));
+    // the panel keeps just these two: the questions buyers most often need answered or acted on
+    ['Can I get a Golden Visa?', 'Talk to an advisor'].forEach(t => chips.append(btn('aza-chip', t, () => { input.value = t; input.focus(); })));
   }
   async function submit(q) {
     q = q.trim(); if (!q) return;

@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.8.2 — 2026-12-06
+- Ask Azizi panel: suggestions trimmed to two, on every page: "Can I get a Golden Visa?" and
+  "Talk to an advisor". On a project page the Golden Visa answer is about the home on screen.
+
 ## v1.8.1 — 2026-12-06
 - Temporary, for building: a page refresh now erases the Ask Azizi conversation (one switch,
   `RESET_ON_REFRESH` in assistant.js, to turn the memory back on later). Moving between pages still
