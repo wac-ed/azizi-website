@@ -788,3 +788,9 @@ section.slides > .wlh--slide { left: 1696px; top: 936px; }
 html.slides-pinned .slides-pin { position: relative; height: calc(1080px + var(--slD, 0px)); }
 html.slides-pinned .slides-pin > .slides { position: sticky; top: var(--slTop, 0px); }
 html.slides-pinned .slides__track { scroll-snap-type: none; scroll-behavior: auto; cursor: default; }
+
+/* ============ v1.13.3 — Venice slider settles on one full slide; Skip link ============ */
+.slides__skip { display: none; }
+html.slides-pinned .slides__skip { display: inline-flex; position: absolute; right: 180px; top: calc(120px - var(--slTop, 0px)); z-index: 3; pointer-events: auto; transition: opacity .4s ease; }
+html.slides-pinned .slides__skip.is-done { opacity: 0; pointer-events: none; }
+.slides__skip .rule--line { display: block; width: 100%; }

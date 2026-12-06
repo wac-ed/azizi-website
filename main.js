@@ -460,18 +460,24 @@
     }
   })();
 
-  /* Venice slider: on desktop the banner holds on screen while scrolling moves through its slides
-     (each slide rests, then the next eases in); after the last one the page carries on */
+  /* Venice slider: on desktop the banner holds on screen and scrolling moves through its slides.
+     When scrolling stops it always settles on one full slide: past 60% of the way to the next one
+     it finishes the move, otherwise it eases back. A Skip link jumps to the next section. */
   const slidesPinned = () => root.classList.contains('slides-pinned');
   (() => {
     const pin = document.getElementById('slidesPin');
     const track = document.getElementById('slides');
+    const skip = document.getElementById('slidesSkip');
     if (!pin || !track) return;
     const PER = 1080;            // scroll distance per slide change (about one screen)
-    const HOLD = 0.3;            // share of each step the current slide rests before moving
-    let on = false, raf = 0, n = 0, D = 0;
+    const SNAP = 0.6;            // share of the way to the next slide that commits the move
+    const IDLE = 150, DUR = 800; // ms without scrolling before settling; settle duration
+    let on = false, raf = 0, n = 0, D = 0, idle = 0, anim = 0, lastY = window.scrollY, dir = 1;
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const slTop = () => parseFloat(root.style.getPropertyValue('--slTop')) || 0;
+    const progress = () => slTop() - pin.getBoundingClientRect().top / zoom(); // 0 … D while held
+    const pageYFor = y => window.scrollY + pin.getBoundingClientRect().top - (slTop() - y) * zoom();
     const layout = () => {
       on = !root.classList.contains('ph') && !root.classList.contains('tmode');
       root.classList.toggle('slides-pinned', on);
@@ -486,13 +492,52 @@
     const update = () => {
       raf = 0;
       if (!on || n < 2) return;
-      const top = parseFloat(root.style.getPropertyValue('--slTop')) || 0;
-      const y = Math.min(D, Math.max(0, top - pin.getBoundingClientRect().top / zoom()));
-      const i = Math.min(n - 2, Math.floor(y / PER));
-      const t = Math.min(1, Math.max(0, (y / PER - i - HOLD) / (1 - HOLD)));
-      track.scrollLeft = (i + ease(t)) * (track.clientWidth || 1920);
+      const y = Math.min(D, Math.max(0, progress()));
+      track.scrollLeft = (y / PER) * (track.clientWidth || 1920);
+      if (skip) skip.classList.toggle('is-done', y >= D - PER * 0.4);
     };
-    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
+    const glide = (to, ms) => {
+      stop();
+      const from = window.scrollY, dist = to - from;
+      if (Math.abs(dist) < 1) return;
+      if (reduce) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - t0) / ms);
+        window.scrollTo({ top: from + dist * easeIO(t), behavior: 'instant' });
+        anim = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const settle = () => {
+      idle = 0;
+      if (!on || anim) return;
+      const y = progress();
+      if (y <= 1 || y >= D - 1) return;           // outside the banner, or already on an end slide
+      const i = Math.floor(y / PER), f = y / PER - i;
+      if (f < 0.002 || f > 0.998) return;          // already on a full slide
+      const target = dir > 0 ? (f >= SNAP ? i + 1 : i) : (f <= 1 - SNAP ? i : i + 1);
+      glide(pageYFor(target * PER), DUR);
+    };
+    window.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(update);
+      if (anim) return;
+      const y = window.scrollY;
+      if (y !== lastY) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      clearTimeout(idle);
+      idle = setTimeout(settle, IDLE);
+    }, { passive: true });
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev =>
+      window.addEventListener(ev, () => { if (anim) { stop(); lastY = window.scrollY; } }, { passive: true }));
+    if (skip) skip.addEventListener('click', e => {
+      e.preventDefault();
+      clearTimeout(idle);
+      const next = pin.nextElementSibling;
+      const to = next ? window.scrollY + next.getBoundingClientRect().top : pageYFor(D) + 1;
+      glide(to, 1100);
+    });
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
     layout();

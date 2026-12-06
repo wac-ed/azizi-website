@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.13.2"></script>
-  <script src="shared.js?v=1.13.2" defer></script>
-  <script src="wishlist.js?v=1.13.2" defer></script>
-  <script src="assistant.js?v=1.13.2" defer></script>
-  <script src="mnav.js?v=1.13.2" defer></script>
+  <script src="scale.js?v=1.13.3"></script>
+  <script src="shared.js?v=1.13.3" defer></script>
+  <script src="wishlist.js?v=1.13.3" defer></script>
+  <script src="assistant.js?v=1.13.3" defer></script>
+  <script src="mnav.js?v=1.13.3" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.13.2">
-  <link rel="stylesheet" href="wishlist.css?v=1.13.2">
-  <link rel="stylesheet" href="assistant.css?v=1.13.2">
-  <link rel="stylesheet" href="mobile.css?v=1.13.2">
+  <link rel="stylesheet" href="styles.css?v=1.13.3">
+  <link rel="stylesheet" href="wishlist.css?v=1.13.3">
+  <link rel="stylesheet" href="assistant.css?v=1.13.3">
+  <link rel="stylesheet" href="mobile.css?v=1.13.3">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -193,6 +193,7 @@
     <!-- 4. Full-bleed project slider -->
     <div class="slides-pin" id="slidesPin">
     <section class="slides" data-theme="dark">
+      <a class="link-cta link-cta--white slides__skip" id="slidesSkip" href="#">Skip<span class="rule rule--line"></span></a>
       <div class="slides__track scroller" id="slides">
         <div class="slide"><img src="assets/venice-banner.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
         <div class="slide"><img src="assets/slide-2.webp" alt=""><span class="slide__shade s2"></span></div>
@@ -470,7 +471,7 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.13.2"></script>
-  <script src="main.js?v=1.13.2"></script>
+  <script src="intro.js?v=1.13.3"></script>
+  <script src="main.js?v=1.13.3"></script>
 </body>
 </html>

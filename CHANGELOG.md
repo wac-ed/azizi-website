@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.3 — 2026-12-06
+- Venice banner (desktop): it always comes to rest on one full slide. While you scroll the slide
+  follows you; when you stop (about 0.15 s) it settles — 60% or more of the way to the next slide
+  finishes the move, less than that eases back (the same rule scrolling up). The settle is an
+  ease-in-out over about 0.8 s and the page settles with it, so the banner stays full-screen.
+  Scrolling again during a settle hands control straight back. The rest pause from v1.13.2 is
+  replaced by this. Pace unchanged (about one screen of scrolling per slide).
+- Venice banner: a white "Skip" link at the top right glides to Burj Azizi; it fades out on the
+  last slide. Phones unchanged.
+
 ## v1.13.2 — 2026-12-06
 - Venice banner (the full-width slider after the image strip): on desktop it now holds on screen
   and scrolling down moves through its 4 slides. Each slide rests for a moment, then the next one
