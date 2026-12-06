@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.5 — 2026-12-06
+- Favicon: the five Azizi lines. White on dark browser tabs, dark blue (#2F4A66) on light tabs
+  (one SVG that follows the browser theme, with 32px PNG fallbacks for each theme), plus a
+  180px home-screen icon. Added to every page.
+
 ## v1.11.4 — 2026-12-06
 - Intro: no more flicker on first load or refresh. The page starts on a dark screen, waits for the
   hero picture to be ready (up to 1.6s, and it is now preloaded with high priority), fades it in,
