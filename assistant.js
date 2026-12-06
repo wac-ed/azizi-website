@@ -23,8 +23,14 @@
     return [];
   };
   let log = load();
+  let muted = false;                     // the results page redrawing a stored conversation
+  const subs = new Set();
+  const notify = () => subs.forEach(f => { try { f(); } catch (e) { /* ignore */ } });
   const save = () => { log = log.slice(-MAX); try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* window.name carries it */ } };
-  const remember = m => { log.push(Object.assign({ t: Date.now() }, m)); save(); };
+  const remember = m => { if (muted) return; log.push(Object.assign({ t: Date.now() }, m)); save(); notify(); };
+  /* one "start over" for both the results page and the panel */
+  const reset = () => { log = []; save(); try { sessionStorage.removeItem('azizi.ask'); } catch (e) { /* ignore */ } notify(); };
+  window.addEventListener('storage', e => { if (e.key === KEY) { log = load(); notify(); } });
   window.addEventListener('pagehide', () => {
     try {
       let w = {}; try { w = JSON.parse(window.name || '{}') || {}; } catch (e) { w = {}; }
@@ -171,7 +177,7 @@
       const what = { 'Call me back': 'An advisor would call you back', 'Book a visit': 'Your site visit would be booked', 'Video call': 'Your video call would be booked' }[label];
       box.replaceChildren(el('p', 'aza-done', `Thank you, ${first}. ${what}${slot ? ` for ${slot}` : ''}${p ? `, about ${u.label} at ${p.name}` : ''}.`),
         el('p', 'aza-note', 'Prototype — not connected, so nothing was sent. In the live site this goes to Salesforce with this conversation.'));
-      remember({ role: 'ai', text: `${what}${slot ? ` for ${slot}` : ''}. (Prototype — nothing sent.)` });
+      remember({ role: 'ai', text: `${what}${slot ? ` for ${slot}` : ''}. (Prototype — nothing sent.)`, note: true });
     });
     box.append(f);
     name.focus({ preventScroll: true });
@@ -283,7 +289,8 @@
     return s;
   }
 
-  window.AZAsk = { kind, reply, suggestions, remember, log: () => log.slice(), personCard, findProject };
+  window.AZAsk = { kind, reply, suggestions, remember, reset, log: () => log.slice(), personCard, findProject, homesCard,
+    mute: on => { muted = !!on; }, subscribe: f => { subs.add(f); return () => subs.delete(f); } };
 
   /* ======================= panel (every page except the results page) ======================= */
   if (isResults) return;
@@ -306,7 +313,9 @@
   const sub = el('p', 'aza__sub');
   ht.append(title, sub);
   const x = btn('aza__x', '✕', () => close()); x.setAttribute('aria-label', 'Close');
-  head.append(ht, x);
+  const fresh = btn('aza__new', '+ New conversation', () => { reset(); input.focus(); });
+  const hb = el('div', 'aza__headBtns'); hb.append(fresh, x);
+  head.append(ht, hb);
   const body = el('div', 'aza__body'); body.setAttribute('aria-live', 'polite');
   const chips = el('div', 'aza__chips');
   const form = el('form', 'aza__form');
@@ -372,19 +381,27 @@
   function renderHistory() {
     body.replaceChildren();
     const ctx = ctxNow();
-    if (!log.length) {
+    const users = log.filter(m => m.role === 'user');
+    fresh.hidden = !users.length;
+    if (!users.length) {
       body.append(bubble('ai', ctx.project
         ? `Hello — ask me anything about ${byId[ctx.project].name}: prices, payment plan, availability, visas or rental income. Or talk to an advisor anytime.`
         : 'Hello — I’m Azizi’s assistant. I can find homes, explain prices and payment plans, answer visa and investment questions, or connect you with an advisor.'));
     } else {
-      body.append(el('p', 'aza-earlier', 'Earlier in this conversation'));
-      log.slice(-12).forEach(m => {
-        const n = bubble(m.role === 'user' ? 'user' : 'ai', m.text);
-        n.classList.add('aza-msg--past');
-        if (m.role !== 'user' && m.homes && m.homes.length) n.append(homesCard(m.homes.map(id => byId[id]).filter(Boolean), m.q || '', null));
-        body.append(n);
+      // replay the shared conversation: the same answers the results page shows
+      log.forEach((m, n) => {
+        if (m.role === 'user') { body.append(bubble('user', m.text)); return; }
+        const u = log.slice(0, n).reverse().find(x => x.role === 'user');
+        if (u && (u.kind === 'answer' || u.kind === 'person') && !m.note) {
+          muted = true; const r = reply(u.text, u.ctx || {}); muted = false;
+          body.append(bubble('ai', r.node));
+        } else {
+          const b = bubble('ai', m.text);
+          if (m.homes && m.homes.length) b.append(homesCard(m.homes.map(id => byId[id]).filter(Boolean), m.q || (u && u.text) || '', null));
+          body.append(b);
+        }
       });
-      if (ctx.project) body.append(bubble('ai', `You’re looking at ${byId[ctx.project].name} — ask me anything about it.`));
+      if (ctx.project && !users.some(u => u.ctx && u.ctx.project === ctx.project)) body.append(bubble('ai', `You’re looking at ${byId[ctx.project].name} — ask me anything about it.`));
     }
     renderChips();
     body.scrollTop = body.scrollHeight;
@@ -395,9 +412,10 @@
   }
   async function submit(q) {
     q = q.trim(); if (!q) return;
+    busy = true;
     const ctx = ctxNow();
     body.append(bubble('user', q));
-    remember({ role: 'user', text: q });
+    remember({ role: 'user', text: q, kind: kind(q), ctx });
     input.value = '';
     const typing = el('div', 'aza-msg aza-msg--ai aza-typing', '<span></span><span></span><span></span>');
     typing.innerHTML = '<span></span><span></span><span></span>';
@@ -405,12 +423,16 @@
     await new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650));
     const r = reply(q, ctx);
     typing.replaceWith(bubble('ai', r.node));
+    busy = true;
     const homes = [...r.node.querySelectorAll('.aza-home .aza-home__name')].map(n => (PROJECTS.find(p => p.name === n.textContent) || {}).id).filter(Boolean);
     remember({ role: 'ai', text: r.summary, homes: r.kind === 'search' ? homes : undefined, q: r.kind === 'search' ? q : undefined });
+    busy = false;
     const lastUser = body.querySelectorAll('.aza-msg--user'); const lu = lastUser[lastUser.length - 1];
     lu.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
   form.addEventListener('submit', e => { e.preventDefault(); submit(input.value); });
+  let busy = false;
+  subs.add(() => { if (isOpen && !busy && !(log[log.length - 1] || {}).note) renderHistory(); });
 
   let isOpen = false, last = null, hideT = 0;
   function open(prefill) {

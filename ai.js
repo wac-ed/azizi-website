@@ -637,7 +637,7 @@
     requestAnimationFrame(() => turn.node.classList.remove('is-updating'));
   }
 
-  const newTurn = async (q, filters, isFollow) => {
+  const newTurn = async (q, filters, isFollow, opt = {}) => {
     const node = el('section', `turn${isFollow ? ' turn--follow' : ''}`);
     const qrow = el('div', 'turn__qrow rise');
     const h = el(isFollow ? 'h2' : 'h1', 'turn__q grad-text grad-brown', isFollow ? q : `“${q}”`);
@@ -656,13 +656,13 @@
     const turn = { filters, node, sort: 'best' };
     turns.push(turn);
     renderTags(turn, isFollow ? 'Carried over from your earlier question' : '');
-    if (isFollow) node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (isFollow && !opt.replay) node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 
     // quiet placeholders the same size as the real results, so nothing jumps when they arrive
-    if (!reduce) { showSkeleton(turn); await sleep(750); }
-    await renderResult(turn, true);
+    if (!reduce && !opt.replay) { showSkeleton(turn); await sleep(750); }
+    await renderResult(turn, !opt.replay);
     if (window.AZAsk) {
-      window.AZAsk.remember({ role: 'user', text: q });
+      window.AZAsk.remember({ role: 'user', text: q, kind: 'search' });
       const l = turn.list || [];
       window.AZAsk.remember({ role: 'ai', text: l.length ? `Found ${l.length} ${l.length === 1 ? 'home' : 'homes'}: ${l.slice(0, 3).map(p => p.name).join(', ')}.` : 'No homes matched.', homes: l.slice(0, 3).map(p => p.id), q });
     }
@@ -683,7 +683,7 @@
     const b = last.filters && last.filters.beds;
     return { project: top.id, unit: b != null ? Math.max(0, unitsFor(top).findIndex(u => u.beds === b)) : 0 };
   };
-  const answerTurn = async q => {
+  const answerTurn = async (q, opt = {}) => {
     const node = el('section', 'turn turn--answer');
     const aside = el('aside', 'turn__side');
     const qrow = el('div', 'turn__qrow rise');
@@ -695,20 +695,20 @@
     main.append(who, slot);
     node.append(aside, main);
     thread.append(node);
-    node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (!reduce) {
+    if (!opt.replay) node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (!reduce && !opt.replay) {
       const lines = el('div', 'answer sk-wrap');
       [96, 100, 72].forEach(w => { const l = el('span', 'sk sk--line'); l.style.width = `${w}%`; lines.append(l); });
       slot.append(lines);
       await sleep(650);
     }
-    const ctx = contextFor(q);
+    const ctx = opt.ctx || contextFor(q);
     const r = window.AZAsk.reply(q, ctx);
     if (r.project) lastTopic = { project: r.project, unit: r.project === ctx.project ? ctx.unit || 0 : 0 };
     if (turns.at(-1) && turns.at(-1).list && !replaceNext) updateDockChips(turns.at(-1));
     slot.replaceChildren(r.node);
     slot.classList.add('rise');
-    window.AZAsk.remember({ role: 'user', text: q });
+    window.AZAsk.remember({ role: 'user', text: q, kind: r.kind, ctx });
     window.AZAsk.remember({ role: 'ai', text: r.summary });
   };
 
@@ -740,20 +740,20 @@
   }
 
   /* refine the current results in place (no new conversation step) */
-  const refine = async (turn, q) => {
+  const refine = async (turn, q, opt = {}) => {
     const add = parse(q);
     const before = JSON.stringify(turn.filters);
     turn.filters = add.project ? { project: add.project } : merge(turn.filters, add);
     turn.refinements = [...(turn.refinements || []), q];
-    if (window.AZAsk) window.AZAsk.remember({ role: 'user', text: q });
+    if (window.AZAsk) window.AZAsk.remember({ role: 'user', text: q, kind: 'refine' });
     const changed = JSON.stringify(turn.filters) !== before;
     renderTags(turn, changed ? `Refined: ${turn.refinements.map(r => `“${r}”`).join(' · ')}` : `Couldn’t find anything to change in “${q}” — try a budget, size, area or “ready to move”.`);
     if (!changed) return;
-    if (turn.node.getBoundingClientRect().top < 0) turn.node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (!opt.replay && turn.node.getBoundingClientRect().top < 0) turn.node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     await softUpdate(turn);
   };
 
-  const startOver = () => { thread.replaceChildren(); turns = []; replaceNext = false; lastTopic = null; askInput.value = ''; askInput.placeholder = 'Refine these results, or ask anything'; };
+  const startOver = () => { if (window.AZAsk) window.AZAsk.reset(); thread.replaceChildren(); turns = []; replaceNext = false; lastTopic = null; askInput.value = ''; askInput.placeholder = 'Refine these results, or ask anything'; };
 
   const ask = q => {
     q = q.trim(); if (!q) return;
@@ -956,10 +956,36 @@
   }));
 
   /* ---------- start with the question asked on the home page ---------- */
-  let first = '';
-  try { const w = JSON.parse(window.name || '{}'); if (w && w.aziziAsk) first = w.aziziAsk; } catch (e) { /* not ours */ }
+  let first = '', fresh = false;
+  try { const w = JSON.parse(window.name || '{}'); if (w && w.aziziAsk) { first = w.aziziAsk; fresh = !!w.aziziNew; } } catch (e) { /* not ours */ }
   if (!first) { try { first = sessionStorage.getItem('azizi.ask') || ''; } catch (e) { /* storage unavailable */ } }
-  try { const w = JSON.parse(window.name || '{}'); delete w.aziziAsk; window.name = JSON.stringify(w); } catch (e) { try { window.name = ''; } catch (x) { /* ignore */ } }
+  try { const w = JSON.parse(window.name || '{}'); delete w.aziziAsk; delete w.aziziNew; window.name = JSON.stringify(w); } catch (e) { try { window.name = ''; } catch (x) { /* ignore */ } }
   window.AZResults = { search: q => { setNew(true); ask(q); } };
-  ask(first || 'Find me a 2 bedroom near the metro under. AED 1.5M');
+
+  /* the results page is the full view of the Ask Azizi conversation: redraw it from the shared memory */
+  const replay = async entries => {
+    window.AZAsk.mute(true);
+    try {
+      for (const m of entries) {
+        if (m.role !== 'user') continue;
+        const k = m.kind || window.AZAsk.kind(m.text);
+        if (k === 'answer' || k === 'person') await answerTurn(m.text, { replay: true, ctx: m.ctx });
+        else if (k === 'refine' && turns.at(-1)) await refine(turns.at(-1), m.text, { replay: true });
+        else await newTurn(m.text, parse(m.text), turns.length > 0, { replay: true });
+      }
+    } finally { window.AZAsk.mute(false); }
+  };
+  (async () => {
+    const stored = window.AZAsk ? window.AZAsk.log() : [];
+    const asked = stored.filter(m => m.role === 'user');
+    if (fresh && first) { if (window.AZAsk) window.AZAsk.reset(); ask(first); return; }
+    if (asked.length) {
+      await replay(stored);
+      setNew(false);
+      if (first && !asked.some(m => m.text === first)) ask(first);
+      else { const lastNode = thread.lastElementChild; if (lastNode && asked.length > 1) lastNode.scrollIntoView({ block: 'start' }); }
+      return;
+    }
+    ask(first || 'Find me a 2 bedroom near the metro under. AED 1.5M');
+  })();
 }

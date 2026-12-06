@@ -143,7 +143,7 @@
   /* Both actions open the results page. The question travels in window.name (works inside sandboxed frames)
      and sessionStorage (if allowed). */
   const goResults = (q, mode) => {
-    try { window.name = JSON.stringify({ aziziAsk: q, mode }); } catch (e) { /* ignore */ }
+    try { window.name = JSON.stringify({ aziziAsk: q, mode, aziziNew: true }); } catch (e) { /* ignore */ }   // a new search from the hero starts a new conversation
     try { sessionStorage.setItem('azizi.ask', q); } catch (e) { /* storage blocked: window.name still carries it */ }
     closePanel();
     window.location.href = 'ai.html';

@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.8.0 — 2026-12-06
+- Ask Azizi and the search are now one conversation with one memory, shown two ways:
+  - Results page = the full view. It redraws the stored conversation on load, so a refresh, or
+    "See all in results" from the panel, shows every search, refinement and answer.
+  - The Ask Azizi panel = the compact view of the same conversation, with the full answers and homes
+    (not short recaps).
+  - Starting over clears both: "+ New search" on the results page, the new "+ New conversation"
+    button in the panel, or a new search from the home page hero.
+  - Each step remembers what it was (search, refinement, question, talk to a person) and the home it
+    was about, so both views answer it the same way.
+
 ## v1.7.2 — 2026-12-06
 - Home page: the hero search bar and Ask Azizi are never on screen together. Ask Azizi (desktop
   button / phone WhatsApp · Call · Ask bar) appears the moment the search bar leaves the top of the
