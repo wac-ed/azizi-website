@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.8.1 — 2026-12-06
+- Temporary, for building: a page refresh now erases the Ask Azizi conversation (one switch,
+  `RESET_ON_REFRESH` in assistant.js, to turn the memory back on later). Moving between pages still
+  keeps the conversation, so the results page and the panel stay in step; on a refresh the results
+  page shows your last search on its own.
+
 ## v1.8.0 — 2026-12-06
 - Ask Azizi and the search are now one conversation with one memory, shown two ways:
   - Results page = the full view. It redraws the stored conversation on load, so a refresh, or

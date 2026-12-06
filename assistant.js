@@ -23,6 +23,15 @@
     return [];
   };
   let log = load();
+  /* For now a refresh starts a clean conversation (set to false to keep it across refreshes again).
+     Moving between pages still keeps it, so the results page and the panel stay in step. */
+  const RESET_ON_REFRESH = true;
+  const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (RESET_ON_REFRESH && (nav.type === 'reload' || (performance.navigation && performance.navigation.type === 1))) {
+    log = [];
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    try { const w = JSON.parse(window.name || '{}'); if (w && typeof w === 'object') { delete w.aziziChat; window.name = JSON.stringify(w); } } catch (e) { /* ignore */ }
+  }
   let muted = false;                     // the results page redrawing a stored conversation
   const subs = new Set();
   const notify = () => subs.forEach(f => { try { f(); } catch (e) { /* ignore */ } });
