@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.6 — 2026-12-06
+- Advanced filters tidied to match the reference: pills 32px tall (30px on phones) with smaller
+  text and fainter outlines, 36px between groups and more room around labels and edges, grey
+  group labels and a warm cream for the selected pill. Communities now list the major Azizi ones
+  first (Dubai South, MBR City, Al Furjan, Palm Jumeirah, Sheikh Zayed Road, …), sample-only areas
+  last; same order in the bar's Community dropdown. Nothing else changed.
+
 ## v1.9.5 — 2026-12-06
 - AI mode feel: the search-bar toggle's outline (same 1px width, softened colours) and its knob
   carry the site's warm hero gradient, turning slowly (one turn every 4s). No glow. In Search mode

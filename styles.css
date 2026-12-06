@@ -541,3 +541,15 @@ html:has(.sf-adv.is-open) .hero__title, html:has(.sf-adv.is-open) .hero__scroll,
 .modepill:not(.is-search)::before { background: conic-gradient(from var(--ka), #ffffff 0%, #ffefe3 18%, #bca188 38%, #fff8f0 58%, #d9c2ab 78%, #ffffff 100%); animation: aiSpin 4s linear infinite; }
 @keyframes aiSpin { to { --ka: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .modepill::after, .modepill::before { animation: none !important; } }
+
+/* v1.9.6 — Advanced filters: smaller pills, more space between groups, quieter colours */
+.sf-adv { max-height: 700px; }
+.sf-adv__head { padding: 32px 36px 4px 48px; }
+.sf-adv__body { padding: 4px 48px 40px; }
+.sf-adv__grid { gap: 0 72px; }
+.sf-adv__group { margin-top: 36px; }
+.sf-adv__lab { margin-bottom: 16px; color: #a29f9b; letter-spacing: 2.6px; }
+.sf-adv__chips { gap: 10px; }
+.sf-chip { height: 32px; padding: 0 16px; font-size: 13px; border-color: #3f3a35; color: #dcd8d3; }
+.sf-chip[aria-pressed="true"] { background: #ebe2d6; border-color: #ebe2d6; color: #1e1e1e; }
+.sf-adv__foot { padding: 22px 36px 22px 48px; }

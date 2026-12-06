@@ -341,3 +341,8 @@ html.ph .sf-adv__col { display: contents; }
 html.ph .sf-adv__group[data-k="type"] { order: 1; } html.ph .sf-adv__group[data-k="beds"] { order: 2; }
 html.ph .sf-adv__group[data-k="price"] { order: 3; } html.ph .sf-adv__group[data-k="handover"] { order: 4; }
 html.ph .sf-adv__group[data-k="must"] { order: 5; }
+
+/* v1.9.6 — Advanced filters on phones: smaller pills, more space */
+html.ph .sf-adv__body { padding: 4px 20px 28px; }
+html.ph .sf-adv__group { margin-top: 28px; }
+html.ph .sf-chip { height: 30px; padding: 0 13px; font-size: 12.5px; }
