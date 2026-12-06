@@ -150,3 +150,7 @@ html.ph .dock__row .dock__chip { flex: 0 0 auto; }
 html.ph .dock__row { flex-shrink: 0; min-height: 42px; padding: 3px 0; }
 html.ph .dock__row .dock__chip { height: 36px; }
 html.ph .ask.is-open .dock__chips:has(.dock__row) { max-height: 120px; }
+
+/* the hand-over between the hero search and Ask Azizi: hide fast, appear smoothly */
+html:not(.aza-show) .aza-fab, html.ph:not(.aza-show) .aza-mbar { transition: opacity .18s ease, transform .25s ease; }
+html.aza-instant .aza-fab, html.aza-instant .aza-mbar { transition: none !important; }

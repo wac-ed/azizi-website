@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.7.2 — 2026-12-06
+- Home page: the hero search bar and Ask Azizi are never on screen together. Ask Azizi (desktop
+  button / phone WhatsApp · Call · Ask bar) appears the moment the search bar leaves the top of the
+  screen, and steps away while the search bar is still 140px out of view on the way back; a jump
+  straight to the top hides it instantly. Checked frame by frame on desktop and iPhone.
+
 ## v1.7.1 — 2026-12-06
 - Results page bottom bar: an "Ask" row of question suggestions under the "Try" refinements, about
   the home being discussed (or the best match): Golden Visa, payment plan, units left, rental income,

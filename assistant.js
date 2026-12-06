@@ -341,10 +341,28 @@
     };
     addToBar(); document.addEventListener('DOMContentLoaded', addToBar);
   }
-  /* home page: the hero already has the search, so the button waits until it has scrolled away */
-  const hero = document.querySelector('.hero');
-  const onScroll = () => root.classList.toggle('aza-show', !hero || hero.getBoundingClientRect().bottom < window.innerHeight * 0.35);
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* home page: the search bar and Ask Azizi are never on screen together. Ask Azizi appears the
+     moment the search bar has left the screen, and steps away just before it comes back. */
+  const heroSearch = isHome ? (document.querySelector('.hero .search') || document.getElementById('searchInput').closest('form, div')) : null;
+  if (heroSearch) {
+    // appears as soon as the search bar has left the top of the screen; on the way back it steps away
+    // while the search bar is still 140px out of view, so the two never share the screen
+    let shown = false;
+    const check = () => {
+      const r = heroSearch.getBoundingClientRect();
+      const next = shown ? r.bottom < -140 : r.bottom < 0;
+      if (next !== shown) {
+        // a jump straight back to the search (e.g. tapping the top of the screen): vanish at once
+        const jump = !next && r.bottom > 0;
+        if (jump) root.classList.add('aza-instant');
+        shown = next; root.classList.toggle('aza-show', shown);
+        if (jump) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('aza-instant')));
+      }
+    };
+    window.addEventListener('scroll', check, { passive: true });   // scroll events fire before the next paint
+    window.addEventListener('resize', check);
+    check();
+  } else root.classList.add('aza-show');
 
   const bubble = (role, content) => {
     const m = el('div', `aza-msg aza-msg--${role}`);
