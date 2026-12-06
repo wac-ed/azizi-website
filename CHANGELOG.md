@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.1 — 2026-12-06
+- Intro: no blur on the hero (a light tint only), and the five Azizi lines now build up from the
+  bottom line to the top one, rising into place. Rest of the intro unchanged.
+
 ## v1.11.0 — 2026-12-06
 - Home page intro (about 2.6s): the hero shows blurred, the five Azizi lines draw in one after
   another, the AZIZI word wipes in, then the logo flies up into the header as the blur lifts, and

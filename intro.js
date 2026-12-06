@@ -1,4 +1,4 @@
-/* Home page intro (about 2.6s): blurred hero, the five Azizi lines draw in, the AZIZI word wipes in,
+/* Home page intro (about 2.6s): the hero (no blur), the five Azizi lines build up from the bottom, the AZIZI word wipes in,
    the logo flies up into the header, and the header, title and search bar settle into place.
    Skipped for reduced motion; a click or key press skips it. */
 (() => {
@@ -14,7 +14,8 @@
   const play = (n, k, o) => { const a = n.animate(k, Object.assign({ fill: 'both', easing: E }, o)); anims.push(a); return a; };
   let done = false;
 
-  bars.forEach((b, i) => play(b, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 450, delay: 150 + i * 70 }));
+  // the lines build up from the bottom line to the top one
+  bars.slice().reverse().forEach((b, i) => play(b, [{ transform: 'translateY(140%) scaleX(0)', opacity: 0 }, { transform: 'translateY(0) scaleX(1)', opacity: 1 }], { duration: 480, delay: 150 + i * 90 }));
   play(word, [{ clipPath: 'inset(0 100% 0 20%)', opacity: .2 }, { clipPath: 'inset(0 0% 0 20%)', opacity: 1 }], { duration: 600, delay: 760 });
 
   const target = () => [...document.querySelectorAll('.mnav__logo, .nav__logo')].find(n => n.offsetWidth && getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().width > 0);
