@@ -396,7 +396,7 @@
     let down = false, startX = 0, startLeft = 0, moved = false;
     el.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse') return;
-      if (el.closest('.poss__stick') && root.classList.contains('poss-pin')) return;
+      if (el.id === 'slides' && root.classList.contains('slides-pinned')) return;
       down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
       el.classList.add('is-dragging');
     });
@@ -411,7 +411,7 @@
       if (!down) return;
       down = false;
       el.classList.remove('is-dragging');
-      if (el.id === 'slides') snapSlides(el);
+      if (el.id === 'slides' && !root.classList.contains('slides-pinned')) snapSlides(el);
     });
     el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
@@ -428,44 +428,74 @@
     }
   });
 
-  /* Possibilities strip: holds in place and slides left as the page scrolls (desktop only) */
+  /* Possibilities strip: prev / next arrows (one card per click), faded at either end,
+     and two small nudges on the next arrow the first time the strip comes into view */
   (() => {
-    const pin = document.getElementById('possPin');
-    const strip = pin && pin.querySelector('.cards');
-    const skip = document.getElementById('possSkip');
-    const next = document.querySelector('.slides');
-    if (!pin || !strip) return;
-    const STRIP_H = 910;
-    let D = 0, on = false, raf = 0;
+    const strip = document.querySelector('.possibilities .cards');
+    const arrows = [...document.querySelectorAll('.poss__arrow')];
+    if (!strip || !arrows.length) return;
+    const step = () => {
+      const card = strip.querySelector('.card');
+      return card ? card.offsetWidth + (parseFloat(getComputedStyle(strip).columnGap) || 0) : 600;
+    };
+    const paint = () => {
+      const max = strip.scrollWidth - strip.clientWidth - 2;
+      arrows.forEach(b => { b.disabled = +b.dataset.dir < 0 ? strip.scrollLeft <= 2 : strip.scrollLeft >= max; });
+    };
+    arrows.forEach(b => b.addEventListener('click', () => {
+      strip.scrollBy({ left: +b.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    strip.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+    const nextBtn = arrows.find(b => +b.dataset.dir > 0);
+    if (nextBtn && !reduce && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        setTimeout(() => { if (!nextBtn.disabled) nextBtn.classList.add('is-nudge'); }, 900);
+      }), { threshold: 0.6 });
+      seen.observe(nextBtn);
+      nextBtn.addEventListener('animationend', () => nextBtn.classList.remove('is-nudge'));
+    }
+  })();
+
+  /* Venice slider: on desktop the banner holds on screen while scrolling moves through its slides
+     (each slide rests, then the next eases in); after the last one the page carries on */
+  const slidesPinned = () => root.classList.contains('slides-pinned');
+  (() => {
+    const pin = document.getElementById('slidesPin');
+    const track = document.getElementById('slides');
+    if (!pin || !track) return;
+    const PER = 1080;            // scroll distance per slide change (about one screen)
+    const HOLD = 0.3;            // share of each step the current slide rests before moving
+    let on = false, raf = 0, n = 0, D = 0;
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const layout = () => {
       on = !root.classList.contains('ph') && !root.classList.contains('tmode');
-      root.classList.toggle('poss-pin', on);
-      if (!on) { root.style.removeProperty('--pinD'); return; }
+      root.classList.toggle('slides-pinned', on);
+      if (!on) { root.style.removeProperty('--slD'); return; }
+      n = track.children.length;
+      D = (n - 1) * PER;
       const vh = window.innerHeight / zoom();
-      root.style.setProperty('--stickTop', `${Math.max(70, (vh - STRIP_H) / 2)}px`);
-      D = Math.max(0, strip.scrollWidth - strip.clientWidth);
-      root.style.setProperty('--pinD', `${D}px`);
+      root.style.setProperty('--slD', `${D}px`);
+      root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
       update();
     };
     const update = () => {
       raf = 0;
-      if (!on || !D) return;
-      const z = zoom();
-      const stickTop = parseFloat(root.style.getPropertyValue('--stickTop')) || 85;
-      const p = Math.min(1, Math.max(0, (stickTop - pin.getBoundingClientRect().top / z) / D));
-      strip.scrollLeft = p * D;
-      if (skip) skip.classList.toggle('is-done', p >= 0.995);
+      if (!on || n < 2) return;
+      const top = parseFloat(root.style.getPropertyValue('--slTop')) || 0;
+      const y = Math.min(D, Math.max(0, top - pin.getBoundingClientRect().top / zoom()));
+      const i = Math.min(n - 2, Math.floor(y / PER));
+      const t = Math.min(1, Math.max(0, (y / PER - i - HOLD) / (1 - HOLD)));
+      track.scrollLeft = (i + ease(t)) * (track.clientWidth || 1920);
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
     layout();
-    if (skip) skip.addEventListener('click', e => {
-      e.preventDefault();
-      const target = next ? window.scrollY + next.getBoundingClientRect().top : window.scrollY + window.innerHeight;
-      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
-    });
   })();
 
   /* Full-bleed slider: snap after drag + autoplay */
@@ -480,7 +510,7 @@
     slides.addEventListener('pointerenter', () => paused = true);
     slides.addEventListener('pointerleave', () => paused = false);
     setInterval(() => {
-      if (paused) return;
+      if (paused || slidesPinned()) return;
       const count = slides.children.length;
       const w = slides.clientWidth || 1920;
       const idx = (Math.round(slides.scrollLeft / w) + 1) % count;

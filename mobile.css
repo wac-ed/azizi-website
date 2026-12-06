@@ -463,3 +463,8 @@ html.ph .foot__legal nav { flex-wrap: wrap; gap: 10px 16px; }
 html.ph .foot__legal a { font-size: 12px; }
 html.ph .scene.book { padding-top: 190px; background: linear-gradient(180deg, #fff 0, #b49a85 40px, #5a4334 110px, #241e19 170px, #1e1a16 100%); }
 html.ph .scene.book .scene__img { display: none; }
+
+/* v1.13.2 — possibilities arrows and the Venice slider wrapper on phones */
+html.ph .slides-pin > section { width: 100%; zoom: 1 !important; }
+html.ph .poss__arrows { position: static; justify-content: flex-end; gap: 10px; margin: 16px var(--pad) 0; }
+html.ph .poss__arrow { width: 44px; height: 44px; }

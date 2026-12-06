@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.2 — 2026-12-06
+- Venice banner (the full-width slider after the image strip): on desktop it now holds on screen
+  and scrolling down moves through its 4 slides. Each slide rests for a moment, then the next one
+  eases in — about one screen of scrolling per slide (option A). After the 4th slide the page
+  carries on to Burj Azizi; scrolling up goes back through the slides. Autoplay is off while this
+  is on. No Skip link. On phones it stays the normal swipe slider with autoplay.
+- Possibilities image strip: back to staying in place (the v1.13.1 scroll-lock and its Skip link
+  are removed — kept in branch `release/v1.13.1` if we want it back). Two round arrows (‹ ›) at
+  the end of the progress line move the strip one card per click; ‹ is faded at the start and
+  › at the end, and › gives two small nudges the first time the strip comes into view so people
+  see there is more. Drag and swipe still work; the arrows show on phones too.
+
 ## v1.13.1 — 2026-12-06
 - Home, possibilities image strip: when it reaches the screen it holds in place and the cards slide
   left as you scroll down (back again when you scroll up); the progress line follows. Once the
