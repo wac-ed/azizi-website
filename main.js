@@ -551,12 +551,14 @@
   function paintProg() { fills.forEach((f, k) => { if (k !== i) f.style.transform = 'scaleX(0)'; }); }
   function fillCurrent() {
     paintProg();
-    run = fills[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
+    run = fills[i].animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: DUR, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' });
     if (!inView || document.hidden) run.pause();
     run.finished.then(() => {
       // the finished part lets go (fades back to the plain line); only the current part is ever lit
-      const done = fills[i]; done.style.transform = 'scaleX(1)'; run.cancel(); run = null;
-      done.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease' }).finished.then(() => { done.style.transform = 'scaleX(0)'; }).catch(() => {});
+      const done = fills[i];
+      const fade = done.animate([{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 600, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+      run.cancel(); run = null;
+      fade.finished.then(() => { done.style.transform = 'scaleX(0)'; fade.cancel(); }).catch(() => {});
       i = (i + 1) % STATS.length;
       show(i);
       fillCurrent();

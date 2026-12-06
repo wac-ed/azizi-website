@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.15 — 2026-12-06
+- About loader: fixed the flash when the lit segment changes (the finished segment briefly showed
+  full white before clearing). It now fades out smoothly over 0.6s with an ease-in-out curve, and
+  the filling segment eases in and out over its 4s instead of moving at a fixed speed.
+
 ## v1.11.14 — 2026-12-06
 - About loader: only one segment is lit at a time. The current segment fills over 4s; when it
   finishes it fades back to the plain line and the next segment starts filling with the next figure.
