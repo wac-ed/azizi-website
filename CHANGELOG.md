@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.11.7 — 2026-12-06
+- Intro: shorter gap between the background and the logo. The background now fades in over 0.5s
+  (was 0.7s) and the pause before the lines start is 0.15s (was 0.45s).
+
 ## v1.11.6 — 2026-12-06
 - Every page now opens at the top on refresh (home, Ask Azizi results, property search, project).
   Browsers no longer restore the old scroll position on reload; back / forward still return you

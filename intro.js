@@ -20,7 +20,7 @@
      3. a short pause, 4. the logo builds */
   function begin() {
     if (begin.ran || done) return; begin.ran = true;
-    const FADE = 700, PAUSE = 450, S = FADE + PAUSE;
+    const FADE = 500, PAUSE = 150, S = FADE + PAUSE;
     play(cover, [{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: 'ease' });
     // the lines build up from the bottom line to the top one
     bars.slice().reverse().forEach((b, i) => play(b, [{ transform: 'translateY(140%) scaleX(0)', opacity: 0 }, { transform: 'translateY(0) scaleX(1)', opacity: 1 }], { duration: 700, delay: S + i * 150 }));
