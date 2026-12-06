@@ -231,6 +231,11 @@
         if (window.AZWish) out.append(btn('aza-more', 'Open my wishlist to compare →', () => window.AZWish.open()));
         ask(`Compared saved homes: ${ps.map(x => x.name).join(', ')}.`);
       }
+    } else if (!p && /payment plan|instal|how do i pay|down ?payment/.test(s)) {
+      say('Most Azizi homes are sold off-plan with a ', B('60/40 plan'), ': about ', B('10% to book'), ', 50% in instalments while it’s being built, and ', B('40% when you get the keys'), '. Some homes add a post-handover option, so you can move in and spread the rest over about two years.');
+      say('For ready homes you pay a deposit when you sign and the balance on transfer, in cash or with a mortgage. On top of the price there’s the ', B('4% Dubai Land Department fee'), ', paid with the booking.');
+      say('Tell me a home, or open one, and I’ll show its exact amounts.');
+      ask('Explained how payment plans work.');
     } else if (!p && /payment plan|golden visa|visa|price|cost|how much|units?|availab|handover|ready|rent|yield|return|invest/.test(s) && !/golden visa|visa|residen/.test(s)) {
       say('Happy to help — which home do you mean? For example: ', ...PROJECTS.slice(0, 3).flatMap((x, n) => [n ? ', ' : '', B(x.name)]), '. Or say “show me” what you’re looking for and I’ll find homes first.');
       ask('Asked which home.');
@@ -417,8 +422,8 @@
   }
   function renderChips() {
     chips.replaceChildren();
-    // the panel keeps just these two: the questions buyers most often need answered or acted on
-    ['Can I get a Golden Visa?', 'Talk to an advisor'].forEach(t => chips.append(btn('aza-chip', t, () => { input.value = t; input.focus(); })));
+    // the panel keeps just these three: the questions buyers most often need answered or acted on
+    ['How do payment plans work?', 'Can I get a Golden Visa?', 'Talk to an advisor'].forEach(t => chips.append(btn('aza-chip', t, () => { input.value = t; input.focus(); })));
   }
   async function submit(q) {
     q = q.trim(); if (!q) return;
@@ -426,6 +431,7 @@
     const ctx = ctxNow();
     body.append(bubble('user', q));
     remember({ role: 'user', text: q, kind: kind(q), ctx });
+    fresh.hidden = false;
     input.value = '';
     const typing = el('div', 'aza-msg aza-msg--ai aza-typing', '<span></span><span></span><span></span>');
     typing.innerHTML = '<span></span><span></span><span></span>';

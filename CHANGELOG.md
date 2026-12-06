@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.8.3 — 2026-12-06
+- Ask Azizi panel suggestions: "How do payment plans work?" added (now three, with Golden Visa and
+  Talk to an advisor). Off a project page it explains the usual plans (60/40 off-plan, ready homes,
+  the 4% DLD fee); on a project page it shows that home's plan and amounts.
+- "+ New conversation" appears as soon as the first question is asked.
+
 ## v1.8.2 — 2026-12-06
 - Ask Azizi panel: suggestions trimmed to two, on every page: "Can I get a Golden Visa?" and
   "Talk to an advisor". On a project page the Golden Visa answer is about the home on screen.
