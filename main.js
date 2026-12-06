@@ -396,6 +396,7 @@
     let down = false, startX = 0, startLeft = 0, moved = false;
     el.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse') return;
+      if (el.closest('.poss__stick') && root.classList.contains('poss-pin')) return;
       down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
       el.classList.add('is-dragging');
     });
@@ -426,6 +427,46 @@
       update();
     }
   });
+
+  /* Possibilities strip: holds in place and slides left as the page scrolls (desktop only) */
+  (() => {
+    const pin = document.getElementById('possPin');
+    const strip = pin && pin.querySelector('.cards');
+    const skip = document.getElementById('possSkip');
+    const next = document.querySelector('.slides');
+    if (!pin || !strip) return;
+    const STRIP_H = 910;
+    let D = 0, on = false, raf = 0;
+    const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
+    const layout = () => {
+      on = !root.classList.contains('ph') && !root.classList.contains('tmode');
+      root.classList.toggle('poss-pin', on);
+      if (!on) { root.style.removeProperty('--pinD'); return; }
+      const vh = window.innerHeight / zoom();
+      root.style.setProperty('--stickTop', `${Math.max(70, (vh - STRIP_H) / 2)}px`);
+      D = Math.max(0, strip.scrollWidth - strip.clientWidth);
+      root.style.setProperty('--pinD', `${D}px`);
+      update();
+    };
+    const update = () => {
+      raf = 0;
+      if (!on || !D) return;
+      const z = zoom();
+      const stickTop = parseFloat(root.style.getPropertyValue('--stickTop')) || 85;
+      const p = Math.min(1, Math.max(0, (stickTop - pin.getBoundingClientRect().top / z) / D));
+      strip.scrollLeft = p * D;
+      if (skip) skip.classList.toggle('is-done', p >= 0.995);
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
+    if (skip) skip.addEventListener('click', e => {
+      e.preventDefault();
+      const target = next ? window.scrollY + next.getBoundingClientRect().top : window.scrollY + window.innerHeight;
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
 
   /* Full-bleed slider: snap after drag + autoplay */
   const slides = document.getElementById('slides');

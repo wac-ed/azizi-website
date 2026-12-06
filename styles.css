@@ -768,3 +768,16 @@ section.slides > .wlh--slide { left: 1696px; top: 936px; }
 .book__title { width: 430px; }
 .book__copy { height: 260px; }
 .book__reg { position: absolute; top: 198px; margin: 0; }
+
+/* ============ v1.13.1 — possibilities strip moves left as you scroll ============ */
+.page { overflow: clip; } /* lets the strip stick while the page scrolls; browsers without clip keep hidden */
+.poss__skip { display: none; }
+html.poss-pin .possibilities { height: calc(2013px + var(--pinD, 0px)); }
+html.poss-pin .poss__pin { position: absolute; left: 0; top: 981px; width: 1920px; height: calc(910px + var(--pinD, 0px)); }
+html.poss-pin .poss__stick { position: sticky; top: var(--stickTop, 85px); height: 910px; }
+html.poss-pin .poss__stick .cards { top: 0; overflow-x: hidden; cursor: default; scroll-behavior: auto; }
+html.poss-pin .poss__stick .cards__progress { top: 861px; }
+html.poss-pin .poss__stick .progress__thumb { transition: none; }
+html.poss-pin .poss__skip { display: inline-flex; position: absolute; right: 181px; top: 884px; transition: opacity .4s ease; }
+html.poss-pin .poss__skip.is-done { opacity: 0; pointer-events: none; }
+.poss__skip .rule--line { display: block; width: 100%; }

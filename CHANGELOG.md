@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.1 — 2026-12-06
+- Home, possibilities image strip: when it reaches the screen it holds in place and the cards slide
+  left as you scroll down (back again when you scroll up); the progress line follows. Once the
+  last card is in view the page carries on. A "Skip" link under the line jumps straight to the
+  Venice banner, and fades out once the strip has finished. Desktop only — on phones the strip
+  stays a normal swipe row.
+
 ## v1.13.0 — 2026-12-06
 - Home page updated to the new Figma (238:2609). Functionality and inner pages unchanged.
   - Header: Search, Wishlist, Call us, WhatsApp, then EN / INR (home page only).
