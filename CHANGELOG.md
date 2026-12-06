@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.2 — 2026-12-06
+- Hero search suggestions now open only when the person engages the box (click, tap, Tab or
+  typing). Switching the toggle back to AI, the nav "Search" link and an empty Search press still
+  put the cursor in the box but no longer pop the suggestions open. Nothing else changed.
+
 ## v1.9.1 — 2026-12-06
 - Search bar toggle per Figma (238:2171). AI side keeps the typing field; Search side swaps it for
   Community / Property Type / Bedrooms / Price dropdowns with dividers, a more-filters icon

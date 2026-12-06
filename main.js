@@ -89,7 +89,7 @@
     field.inert = v === 'search';
     closeMenu();
     if (v === 'search') { closePanel(); input.blur(); }
-    else setTimeout(() => input.focus({ preventScroll: true }), 180);
+    else setTimeout(() => quietFocus(), 180);
     paint();
   };
   pill.querySelectorAll('.modepill__opt').forEach(b => b.addEventListener('click', () => setView(b.dataset.kind)));
@@ -185,7 +185,12 @@
   const openPanel = () => { panel.hidden = false; cancelAnimationFrame(openRaf); openRaf = requestAnimationFrame(() => panel.classList.add('is-open')); input.setAttribute('aria-expanded', 'true'); };
   const closePanel = () => { cancelAnimationFrame(openRaf); panel.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 250); };
 
-  input.addEventListener('focus', () => { form.classList.add('is-focused'); sel = input.value.trim() ? -1 : 0; render(); });
+  /* suggestions only when the person engages the box (click, tap, Tab or typing), never on focus moved by the page */
+  let quiet = false;
+  function quietFocus() { quiet = true; input.focus({ preventScroll: true }); quiet = false; }
+  window.AZQuietFocus = quietFocus;
+  input.addEventListener('focus', () => { form.classList.add('is-focused'); if (quiet) return; sel = input.value.trim() ? -1 : 0; render(); });
+  input.addEventListener('pointerdown', () => { if (document.activeElement === input && !panel.classList.contains('is-open')) { sel = input.value.trim() ? -1 : 0; requestAnimationFrame(render); } });
   input.addEventListener('input', () => { field.classList.toggle('has-value', input.value.length > 0); sel = input.value.trim() ? -1 : 0; render(); });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -198,7 +203,7 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (view === 'search') return runSearch(filterQuery());
-    if (!input.value.trim() && !panel.classList.contains('is-open')) { input.focus(); return; }
+    if (!input.value.trim() && !panel.classList.contains('is-open')) { quietFocus(); return; }
     choose();
   });
   document.addEventListener('pointerdown', e => {
@@ -414,6 +419,6 @@
   link.addEventListener('click', e => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => input.focus({ preventScroll: true }), 450);
+    setTimeout(() => (window.AZQuietFocus ? window.AZQuietFocus() : input.focus({ preventScroll: true })), 450);
   });
 })();
