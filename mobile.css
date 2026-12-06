@@ -310,3 +310,16 @@ html.ph .pj-page .pj__foot { padding-bottom: 110px; }
 html.ph .search { border-radius: 999px; padding: 8px; }
 html.ph .btn-search { border-radius: 999px; padding: 0 18px; }
 html.ph .hero__title { white-space: nowrap; width: max-content; min-width: 0; }
+
+/* search bar toggle on phones: the knob and the filter row (scrolls sideways) */
+html.ph .modepill::before { top: 3px; left: 3px; width: 34px; height: calc(100% - 6px); }
+html.ph .modepill.is-search::before { transform: translateX(38px); }
+html.ph .search__swap { flex: 1 1 auto; width: auto; min-width: 0; height: 42px; }
+html.ph .search__filters { gap: 16px; overflow-x: auto; scrollbar-width: none; padding-right: 8px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+html.ph .search__filters::-webkit-scrollbar { display: none; }
+html.ph .sf { flex: 0 0 auto; gap: 2px; }
+html.ph .sf__lab { font-size: 9px; letter-spacing: 1.4px; }
+html.ph .sf__btn { font-size: 13px; height: 20px; }
+html.ph .sf__div { margin: 0 -18px; width: 34px; }
+html.ph .sf-menu { left: 0 !important; right: 0; min-width: 0; max-height: 50svh; border-radius: 14px; }
+html.ph .sf-opt { height: 44px; font-size: 15px; }

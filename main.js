@@ -71,13 +71,29 @@
   let items = [], sel = 0;
   /* AI | Search pill: shows which action Enter will take, and lets the person switch it */
   const pill = document.getElementById('modePill');
-  let forced = null;
-  const setPill = kind => pill.querySelectorAll('.modepill__opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.kind === kind)));
-  pill.querySelectorAll('.modepill__opt').forEach(b => b.addEventListener('click', () => {
-    forced = b.dataset.kind; setPill(forced);
-    input.focus(); render();
-  }));
-  const modeFor = q => forced || (looksLikeQuestion(q) ? 'ai' : 'search');
+  /* The toggle switches the bar between two ways to search (Figma 238:2171 / 238:2219):
+     AI   — type anything, in your own words;
+     Search — pick Community, Property Type, Bedrooms and Price. */
+  let view = 'ai';
+  const filtersEl = document.getElementById('searchFilters');
+  const setPill = kind => {
+    pill.querySelectorAll('.modepill__opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.kind === kind)));
+    pill.classList.toggle('is-search', kind === 'search');
+  };
+  const setView = v => {
+    if (v === view) return;
+    view = v;
+    setPill(v);
+    form.classList.toggle('is-filters', v === 'search');
+    filtersEl.inert = v !== 'search';
+    field.inert = v === 'search';
+    closeMenu();
+    if (v === 'search') { closePanel(); input.blur(); }
+    else setTimeout(() => input.focus({ preventScroll: true }), 180);
+    paint();
+  };
+  pill.querySelectorAll('.modepill__opt').forEach(b => b.addEventListener('click', () => setView(b.dataset.kind)));
+  const modeFor = q => (looksLikeQuestion(q) ? 'ai' : 'search');
   const option = (kind, parts, meta, run) => {
     const b = el('button', 'opt'); b.type = 'button'; b.setAttribute('role', 'option');
     b.append(el('span', `opt__icon opt__icon--${kind}`));
@@ -128,11 +144,11 @@
     items.forEach((n, k) => n.setAttribute('aria-selected', String(k === sel)));
     const q = input.value.trim();
     const cur = sel >= 0 ? items[sel] : null;
-    const mode = q ? modeFor(q) : (forced || 'ai');
+    const mode = q ? modeFor(q) : 'ai';
     const kind = q && cur ? cur._kind : mode;
-    submit.classList.toggle('is-ai', kind === 'ai');
-    setPill(mode);
-    submitLabel.textContent = !q ? 'Search' : kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';   // at rest it reads “Search”, as in Figma
+    submit.classList.toggle('is-ai', view === 'ai' && kind === 'ai');
+    setPill(view);
+    submitLabel.textContent = view === 'search' || !q ? 'Search' : kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';   // at rest it reads “Search”, as in Figma   // at rest it reads “Search”, as in Figma
   };
 
   const showNote = (main, small) => {
@@ -179,8 +195,109 @@
       paint(); items[sel].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Escape') { closePanel(); input.blur(); }
   });
-  form.addEventListener('submit', e => { e.preventDefault(); if (!input.value.trim() && !panel.classList.contains('is-open')) { input.focus(); return; } choose(); });
-  document.addEventListener('pointerdown', e => { if (!form.contains(e.target)) { closePanel(); form.classList.remove('is-focused'); } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (view === 'search') return runSearch(filterQuery());
+    if (!input.value.trim() && !panel.classList.contains('is-open')) { input.focus(); return; }
+    choose();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!form.contains(e.target)) { closePanel(); form.classList.remove('is-focused'); }
+    if (!e.target.closest('.sf, .sf-menu')) closeMenu();
+  });
+
+  /* ---------- Search mode: Community · Property Type · Bedrooms · Price (+ more) ---------- */
+  const FILTERS = {
+    area: { label: 'Community', opts: [['Any', null], ...['Al Furjan', 'Business Bay', 'Downtown', 'Dubai Creek Harbour', 'Dubai Marina', 'Dubai South', 'MBR City'].map(a => [a, a])] },
+    type: { label: 'Property Type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },
+    beds: { label: 'Bedrooms', opts: [['Any', null], ['Studio', 0], ['1 Bedroom', 1], ['2 Bedrooms', 2], ['3 Bedrooms', 3], ['4+ Bedrooms', 4]] },
+    price: { label: 'Price', opts: [['Any', null], ['Under AED 1M', '1M'], ['Under AED 1.5M', '1.5M'], ['Under AED 2M', '2M'], ['Under AED 3M', '3M']] },
+  };
+  const MORE = { handover: [['Any', null], ['Ready to move', 'ready'], ['By 2027', '2027'], ['By 2028', '2028']] };
+  const fv = { area: null, type: null, beds: null, price: null, handover: null, waterfront: false, metro: false };
+  const menu = document.getElementById('sfMenu');
+  let menuFor = null;
+  const short = (key, label) => key === 'beds' ? label.replace(' Bedrooms', ' BR').replace(' Bedroom', ' BR') : key === 'price' ? label.replace('Under ', '< ') : label;
+  function closeMenu() {
+    if (!menuFor) return;
+    const b = form.querySelector(`.sf[data-key="${menuFor}"] button`); if (b) b.setAttribute('aria-expanded', 'false');
+    menuFor = null;
+    menu.classList.remove('is-open');
+    setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 220);
+  }
+  function placeMenu(btn) {
+    const z = (window.AZFit && window.AZFit.s) || 1;
+    const fr = form.getBoundingClientRect(), br = btn.closest('.sf').getBoundingClientRect();
+    if (document.documentElement.classList.contains('ph')) { menu.style.left = ''; return; }
+    menu.style.left = `${Math.max(0, (br.left - fr.left) / z - 20)}px`;
+  }
+  function openMenu(key, btn) {
+    if (menuFor === key) return closeMenu();
+    closeMenu();
+    menuFor = key;
+    btn.setAttribute('aria-expanded', 'true');
+    menu.replaceChildren();
+    const opt = (label, on, pick) => {
+      const o = el('button', 'sf-opt', label); o.type = 'button'; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(on));
+      o.addEventListener('click', pick); return o;
+    };
+    if (key === 'more') {
+      menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'More filters');
+      menu.append(el('p', 'sf-menu__lab', 'Handover'));
+      const row = el('div', 'sf-menu__row');
+      MORE.handover.forEach(([l, v]) => row.append(opt(l, fv.handover === v, () => { fv.handover = v; openMenu.refresh(); })));
+      menu.append(row, el('p', 'sf-menu__lab', 'Must have'));
+      const row2 = el('div', 'sf-menu__row');
+      [['Waterfront', 'waterfront'], ['Near the metro', 'metro']].forEach(([l, k]) => row2.append(opt(l, fv[k], () => { fv[k] = !fv[k]; openMenu.refresh(); })));
+      menu.append(row2);
+      const reset = el('button', 'sf-menu__reset', 'Clear all filters'); reset.type = 'button';
+      reset.addEventListener('click', () => { Object.keys(fv).forEach(k => { fv[k] = k === 'waterfront' || k === 'metro' ? false : null; }); paintFilters(); closeMenu(); });
+      menu.append(reset);
+      openMenu.refresh = () => { paintFilters(); const k = menuFor; menuFor = null; openMenu(k, btn); };
+    } else {
+      menu.setAttribute('role', 'listbox'); menu.setAttribute('aria-label', FILTERS[key].label);
+      FILTERS[key].opts.forEach(([l, v]) => menu.append(opt(l, fv[key] === v, () => { fv[key] = v; paintFilters(); closeMenu(); btn.focus({ preventScroll: true }); })));
+    }
+    placeMenu(btn);
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    const first = menu.querySelector('[aria-selected="true"]') || menu.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function paintFilters() {
+    Object.keys(FILTERS).forEach(k => {
+      const label = (FILTERS[k].opts.find(([, v]) => v === fv[k]) || ['Any'])[0];
+      const val = form.querySelector(`#sf-${k}-val`);
+      val.textContent = fv[k] == null ? 'Any' : short(k, label);
+      val.closest('.sf').classList.toggle('is-set', fv[k] != null);
+    });
+    form.querySelector('.sf__dot').hidden = !(fv.handover || fv.waterfront || fv.metro);
+  }
+  form.querySelectorAll('.sf[data-key] button').forEach(b => b.addEventListener('click', () => openMenu(b.closest('.sf').dataset.key, b)));
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { const k = menuFor; closeMenu(); const b = form.querySelector(`.sf[data-key="${k}"] button`); if (b) b.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const os = [...menu.querySelectorAll('button')]; const i = os.indexOf(document.activeElement);
+      e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : -1) + os.length) % os.length].focus();
+    }
+  });
+  /* the chosen filters become a plain search the results page understands, e.g.
+     "2 bedroom apartment in Dubai South under AED 1.5M, ready to move" */
+  function filterQuery() {
+    const p = [];
+    if (fv.beds === 0) p.push('studio'); else if (fv.beds != null) p.push(`${fv.beds} bedroom`);
+    p.push(fv.type === 'villa' ? 'villa' : fv.type === 'apartment' ? (fv.beds == null ? 'apartments' : 'apartment') : (fv.beds == null ? 'homes' : 'home'));
+    if (fv.area) p.push(`in ${fv.area}`);
+    if (fv.price) p.push(`under AED ${fv.price}`);
+    const extra = [];
+    if (fv.handover === 'ready') extra.push('ready to move'); else if (fv.handover) extra.push(`handed over by ${fv.handover}`);
+    if (fv.waterfront) extra.push('waterfront');
+    if (fv.metro) extra.push('near the metro');
+    let q = p.join(' ');
+    if (extra.length) q += `, ${extra.join(', ')}`;
+    return q.charAt(0).toUpperCase() + q.slice(1);
+  }
+  paintFilters();
   paint();
 
   /* Horizontal scrollers: mouse drag + progress indicator */

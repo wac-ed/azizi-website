@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="scale.js?v=1.9.0"></script>
-  <script src="shared.js?v=1.9.0" defer></script>
-  <script src="wishlist.js?v=1.9.0" defer></script>
-  <script src="assistant.js?v=1.9.0" defer></script>
-  <script src="mnav.js?v=1.9.0" defer></script>
+  <script src="scale.js?v=1.9.1"></script>
+  <script src="shared.js?v=1.9.1" defer></script>
+  <script src="wishlist.js?v=1.9.1" defer></script>
+  <script src="assistant.js?v=1.9.1" defer></script>
+  <script src="mnav.js?v=1.9.1" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
-  <link rel="stylesheet" href="styles.css?v=1.9.0">
-  <link rel="stylesheet" href="wishlist.css?v=1.9.0">
-  <link rel="stylesheet" href="assistant.css?v=1.9.0">
-  <link rel="stylesheet" href="mobile.css?v=1.9.0">
+  <link rel="stylesheet" href="styles.css?v=1.9.1">
+  <link rel="stylesheet" href="wishlist.css?v=1.9.1">
+  <link rel="stylesheet" href="assistant.css?v=1.9.1">
+  <link rel="stylesheet" href="mobile.css?v=1.9.1">
 </head>
 <body>
   <!-- Navigation: transparent over hero, frosted "scrolled" variant after hero -->
@@ -70,12 +70,41 @@
             <img class="i-on" src="assets/mode-search-on.svg" alt=""><img class="i-off" src="assets/mode-search-off.svg" alt="">
           </button>
         </div>
-        <label class="search__field">
-          <input type="text" id="searchInput" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel" aria-autocomplete="list" aria-label="Search projects or ask a question">
-          <span class="search__ghost" aria-hidden="true"><span id="typeText"></span><span class="search__caret"><img src="assets/caret.svg" alt=""></span></span>
-        </label>
+        <div class="search__swap">
+          <label class="search__field">
+            <input type="text" id="searchInput" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel" aria-autocomplete="list" aria-label="Search projects or ask a question">
+            <span class="search__ghost" aria-hidden="true"><span id="typeText"></span><span class="search__caret"><img src="assets/caret.svg" alt=""></span></span>
+          </label>
+          <!-- Search mode: structured filters (Figma 238:2171) -->
+          <div class="search__filters" id="searchFilters" inert>
+            <div class="sf" data-key="area">
+              <span class="sf__lab" id="sf-area">Community</span>
+              <button type="button" class="sf__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sf-area sf-area-val"><span class="sf__val" id="sf-area-val">Any</span><img class="sf__chev" src="assets/sf-chevron.svg" alt=""></button>
+            </div>
+            <img class="sf__div" src="assets/sf-divider.svg" alt="">
+            <div class="sf" data-key="type">
+              <span class="sf__lab" id="sf-type">Property Type</span>
+              <button type="button" class="sf__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sf-type sf-type-val"><span class="sf__val" id="sf-type-val">Any</span><img class="sf__chev" src="assets/sf-chevron.svg" alt=""></button>
+            </div>
+            <img class="sf__div" src="assets/sf-divider.svg" alt="">
+            <div class="sf" data-key="beds">
+              <span class="sf__lab" id="sf-beds">Bedrooms</span>
+              <button type="button" class="sf__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sf-beds sf-beds-val"><span class="sf__val" id="sf-beds-val">Any</span><img class="sf__chev" src="assets/sf-chevron.svg" alt=""></button>
+            </div>
+            <img class="sf__div" src="assets/sf-divider.svg" alt="">
+            <div class="sf" data-key="price">
+              <span class="sf__lab" id="sf-price">Price</span>
+              <button type="button" class="sf__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sf-price sf-price-val"><span class="sf__val" id="sf-price-val">Any</span><img class="sf__chev" src="assets/sf-chevron.svg" alt=""></button>
+            </div>
+            <img class="sf__div" src="assets/sf-divider.svg" alt="">
+            <div class="sf sf--more" data-key="more">
+              <button type="button" class="sf__more" aria-haspopup="dialog" aria-expanded="false" aria-label="More filters"><img src="assets/sf-filters.svg" alt=""><i class="sf__dot" hidden></i></button>
+            </div>
+          </div>
+        </div>
         <button type="submit" class="btn-search" id="searchSubmit"><span class="btn-search__icon" aria-hidden="true"></span><span id="submitLabel">Search</span></button>
         <div class="panel" id="searchPanel" role="listbox" aria-label="Suggestions" hidden></div>
+        <div class="sf-menu" id="sfMenu" hidden></div>
       </form>
 
       <img class="hero__orb" src="assets/ai-orb.svg" alt="" aria-hidden="true">
@@ -278,6 +307,6 @@
     <section class="softblock" aria-hidden="true"></section>
   </main>
 
-  <script src="main.js?v=1.9.0"></script>
+  <script src="main.js?v=1.9.1"></script>
 </body>
 </html>

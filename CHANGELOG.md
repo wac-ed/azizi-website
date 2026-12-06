@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.9.1 — 2026-12-06
+- Search bar toggle per Figma (238:2171). AI side keeps the typing field; Search side swaps it for
+  Community / Property Type / Bedrooms / Price dropdowns with dividers, a more-filters icon
+  (handover, waterfront, near the metro) and the Search button. The knob slides, the field and
+  filters crossfade, and the filters come in one after another. Search runs on the results page
+  as a plain query (e.g. "2 bedroom home in Dubai South under AED 1.5M"). Phones get a sideways
+  filter row. Nothing else changed.
+
 ## v1.9.0 — 2026-12-06
 - Hero rebuilt to the latest Figma (Development › Home Page): headline in three lines
   ("Homes with / a Sense of / Future", box 760,575 · 76/74 light, gradient unchanged); search bar as
