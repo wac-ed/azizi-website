@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.16.0 — 2026-12-07 (motion add-on)
+- New, self-contained add-on: `motion.js` and `motion.css`, loaded by two lines in index.html.
+  Delete those two lines to remove it completely; v1.15.7 is the same site without it.
+  Add `?motion=off` to the address to compare. Off for anyone whose device asks for reduced motion.
+- Depth (parallax): the hero photo, About picture, Venice text panel, community picture, Burj Azizi
+  picture, Invest background and gallery pictures drift slightly against the page as they pass
+  (30 to 40px; background photos sit 7% larger so their edges never show). Phones: only a light
+  drift on the hero photo.
+- Lean: in the categories row and the Possibilities strip, pictures tilt up to 3 degrees in the
+  direction they move when scrolled fast, stretch a touch, and ease back to straight when the
+  scroll stops. Text stays straight. Off on phones.
+
 ## v1.15.7 — 2026-12-07
 - Categories: the heading and copy on the left ("About AZIZI / Every kind of home, in one place. /
   65 projects…") no longer stay fixed; they slide out to the left with the cards. The cards now run
