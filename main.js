@@ -446,25 +446,15 @@
     strip.addEventListener('scroll', paint, { passive: true });
     window.addEventListener('resize', paint);
     paint();
-    /* the next arrow pulses (fills, slides, sends out a ring) every few seconds while the strip is
-       on screen, until the visitor uses the arrows or moves the strip themselves */
     const nextBtn = arrows.find(b => +b.dataset.dir > 0);
     if (nextBtn && !reduce && 'IntersectionObserver' in window) {
-      let done = false, timer = 0, first = 0;
-      const nudge = () => {
-        if (done || nextBtn.disabled) return;
-        nextBtn.classList.remove('is-nudge'); void nextBtn.offsetWidth; nextBtn.classList.add('is-nudge');
-      };
-      const stop = () => { clearInterval(timer); clearTimeout(first); timer = first = 0; };
-      const finish = () => { done = true; stop(); nextBtn.classList.remove('is-nudge'); seen.disconnect(); };
       const seen = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !done) { if (!timer) { first = setTimeout(nudge, 700); timer = setInterval(nudge, 4500); } }
-        else stop();
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        setTimeout(() => { if (!nextBtn.disabled) nextBtn.classList.add('is-nudge'); }, 900);
       }), { threshold: 0.6 });
       seen.observe(nextBtn);
-      nextBtn.addEventListener('animationend', e => { if (e.target === nextBtn && e.animationName === 'possPulse') nextBtn.classList.remove('is-nudge'); });
-      arrows.forEach(b => b.addEventListener('click', finish));
-      strip.addEventListener('scroll', () => { if (strip.scrollLeft > 4) finish(); }, { passive: true });
+      nextBtn.addEventListener('animationend', () => nextBtn.classList.remove('is-nudge'));
     }
   })();
 

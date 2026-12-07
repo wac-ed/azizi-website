@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.5 — 2026-12-07
+- Undo v1.14.4: the possibilities › arrow is back to its earlier gentle nudge (two small slides the
+  first time the strip comes into view). main.js and styles.css are the same as in v1.14.3.
+
 ## v1.14.4 — 2026-12-07
 - Possibilities strip: the › arrow's "there's more" nudge is now clearly visible. It fills brown with
   a white arrow, the arrow slides right twice, and a soft ring spreads out from the button — about

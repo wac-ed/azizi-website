@@ -780,6 +780,8 @@ section.slides > .wlh--slide { left: 1696px; top: 936px; }
 .poss__arrow:hover:not(:disabled) { background: var(--brown); border-color: var(--brown); color: #fff; }
 .poss__arrow:focus-visible { outline: 1px solid var(--brown); outline-offset: 3px; }
 .poss__arrow:disabled { opacity: .35; cursor: default; }
+.poss__arrow.is-nudge svg { animation: possNudge 1.6s ease-in-out 2; }
+@keyframes possNudge { 0%, 100% { translate: 0 0; } 30% { translate: 5px 0; } 55% { translate: 0 0; } 75% { translate: 3px 0; } }
 
 /* Venice slider: holds on screen; scrolling down moves through the slides, then the page carries on */
 .slides-pin > section { position: relative; width: 1920px; }
@@ -816,12 +818,3 @@ section.slides > .wlh--slide { left: 1792px; top: 900px; }
 /* v1.14.3 — Skip starts hidden and only fades in from the second Venice slide */
 html.slides-pinned .slides__skip { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 html.slides-pinned .slides__skip.is-on { opacity: 1; pointer-events: auto; }
-
-/* v1.14.4 — a clearer nudge on the possibilities next arrow */
-.poss__arrow { position: relative; }
-.poss__arrow.is-nudge { animation: possPulse 1.8s ease-in-out; }
-.poss__arrow.is-nudge svg { animation: possNudge 1.8s ease-in-out; }
-.poss__arrow.is-nudge::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--brown); pointer-events: none; animation: possRing 1.8s ease-out; }
-@keyframes possPulse { 0%, 100% { background: transparent; border-color: #d6c8ba; color: var(--brown); } 18%, 70% { background: var(--brown); border-color: var(--brown); color: #fff; } }
-@keyframes possNudge { 0%, 100% { translate: 0 0; } 22% { translate: 7px 0; } 40% { translate: 0 0; } 58% { translate: 7px 0; } 76% { translate: 0 0; } }
-@keyframes possRing { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
