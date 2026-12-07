@@ -195,11 +195,13 @@
     show(list[0]);
   }
 
+  const MAX_CMP = 3;   // compare up to three homes; a fourth gets a polite message
+  const compareFull = () => window.AZCompareFull ? window.AZCompareFull() : alert('Sorry, you can compare up to 3 homes at a time. Remove one to add another.');
   /* ---------- compare (same as the Ask Azizi results) ---------- */
   const tray = document.getElementById('compare'), trayItems = document.getElementById('compareItems'), goBtn = document.getElementById('compareGo'), dialog = document.getElementById('cmpDialog');
   function togglePick(id) {
     const i = picked.indexOf(id);
-    if (i >= 0) picked.splice(i, 1); else { if (picked.length === 3) picked.shift(); picked.push(id); }
+    if (i >= 0) picked.splice(i, 1); else { if (picked.length >= MAX_CMP) { compareFull(); return; } picked.push(id); }
     document.querySelectorAll('.home').forEach(c => c.querySelector('.home__pick').setAttribute('aria-pressed', String(picked.includes(c.dataset.id))));
     trayItems.replaceChildren(...picked.map(x => el('span', null, byId[x].name)));
     if (picked.length < 2) trayItems.append(el('em', null, picked.length ? 'Pick one more to compare' : ''));

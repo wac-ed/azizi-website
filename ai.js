@@ -902,6 +902,8 @@
     else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('input, select, textarea')) { e.preventDefault(); stepDetail(e.key === 'ArrowRight' ? 1 : -1); }
   });
 
+  const MAX_CMP = 3;   // compare up to three homes; a fourth gets a polite message
+  const compareFull = () => window.AZCompareFull ? window.AZCompareFull() : alert('Sorry, you can compare up to 3 homes at a time. Remove one to add another.');
   /* ---------- compare ---------- */
   const tray = document.getElementById('compare');
   const trayItems = document.getElementById('compareItems');
@@ -910,7 +912,7 @@
   function togglePick(id) {
     const i = picked.indexOf(id);
     if (i >= 0) picked.splice(i, 1);
-    else { if (picked.length === 3) picked.shift(); picked.push(id); }
+    else { if (picked.length >= MAX_CMP) { compareFull(); return; } picked.push(id); }
     document.querySelectorAll('.home').forEach(c => c.querySelector('.home__pick').setAttribute('aria-pressed', String(picked.includes(c.dataset.id))));
     trayItems.replaceChildren(...picked.map(x => el('span', null, byId[x].name)));
     if (picked.length < 2) trayItems.append(el('em', null, picked.length ? 'Pick one more to compare' : ''));

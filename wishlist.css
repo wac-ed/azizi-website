@@ -171,4 +171,4 @@ body:not(.ai-page) .ri__err { min-height: 18px; font-size: 13px; color: #a0412d;
 body:not(.ai-page) .ri__send { margin-left: 0; align-self: flex-start; }
 body:not(.ai-page) .ri__done { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 body:not(.ai-page) .ri__done .hp__btn { margin-top: 12px; }
-.tmode body:not(.ai-page) .cmp, .tmode body:not(.ai-page) .ri { zoom: 1; transform: scale(var(--zoom)); transform-origin: 50% 50%; }
+.tmode body:not(.ai-page) .cmp, .tmode body:not(.ai-page) .ri { zoom: 1; transform: scale(var(--zoom)); transform-origin: 50% 50%; }html.ph .wl-toast { white-space: normal; width: calc(100% - 32px); max-width: 420px; } /* v1.13.6: longer messages wrap on phones */

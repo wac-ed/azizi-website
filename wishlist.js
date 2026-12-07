@@ -244,7 +244,7 @@
       c.setAttribute('aria-pressed', String(on)); c.setAttribute('aria-label', `Compare ${p.name}`); c.title = 'Compare';
       c.addEventListener('click', () => {
         const i = picked.indexOf(p.id);
-        if (i >= 0) picked.splice(i, 1); else { if (picked.length === MAX_CMP) picked.shift(); picked.push(p.id); }
+        if (i >= 0) picked.splice(i, 1); else { if (picked.length >= MAX_CMP) { window.AZCompareFull(); return; } picked.push(p.id); }
         render();
       });
       row.append(im, txt, c);
@@ -391,6 +391,8 @@
     name.focus();
   }
 
-  window.AZWish = { open, close, has, add, remove, list: () => list.slice() };
+  window.AZWish = { open, close, has, add, remove, list: () => list.slice(), toast };
+  /* shared message when a fourth home is ticked for compare */
+  window.AZCompareFull = () => toast('Sorry, you can compare up to 3 homes at a time. Remove one to add another.');
   if (openFromLink) setTimeout(open, 700);
 })();

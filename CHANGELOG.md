@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.6 — 2026-12-07
+- Compare is limited to 3 homes everywhere: the property search page, the Ask Azizi results and the
+  wishlist panel. Ticking a fourth no longer silently drops the first one; the home stays unticked
+  and a message appears: "Sorry, you can compare up to 3 homes at a time. Remove one to add another."
+  On phones the message wraps to fit the screen.
+
 ## v1.13.5 — 2026-12-06
 - Full walkthrough video (`media/Azizi-Website-by-wac-Full-Walkthrough.mp4`, 3:41): the brand
   opening; search the classic way (filters, collections, compare, wishlist); Azizi AI as the first
