@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.6 — 2026-12-07
+- Categories: an end card after Shops and retail, built from Figma: "Every home, one list.", a line
+  of copy and a View all properties button that opens the property search. Same size as a card picture.
+- On desktop the categories section now holds on screen while scrolling moves the cards across,
+  following the scroll smoothly and stopping on the end card; then the page carries on. The bar under
+  the cards fills along. A Skip link (top right) appears once the cards start moving and jumps to the
+  next section; it is gone on the end card. Phones keep the swipe row.
+
 ## v1.15.5 — 2026-12-07
 - Categories section ("Every kind of home, in one place.") built from the Figma frame: six cards now,
   Apartments, Penthouses, Villas and townhouses, Mansions, Commercial, Shops and retail, each with its

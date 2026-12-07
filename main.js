@@ -398,6 +398,7 @@
     el.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse') return;
       if (el.id === 'slides' && root.classList.contains('slides-pinned')) return;
+      if (el.classList.contains('categories__list') && root.classList.contains('cat-pinned')) return;   // page scroll drives it
       down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
       el.classList.add('is-dragging');
     });
@@ -544,6 +545,59 @@
     layout();
   })();
 
+  /* Categories: on desktop the section holds on screen and the page scroll moves the cards across,
+     one pixel of scroll per pixel of cards, ending on the "Every home, one list." card. The bar under
+     the cards follows (it listens to the list's own scroll). Skip jumps to the next section. */
+  (() => {
+    const pin = document.getElementById('catPin');
+    const list = pin && pin.querySelector('.categories__list');
+    const skip = document.getElementById('catSkip');
+    if (!pin || !list) return;
+    const H = 1183;   // the section's height on the artboard
+    let on = false, D = 0, raf = 0, anim = 0;
+    const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
+    const top = () => parseFloat(root.style.getPropertyValue('--catTop')) || 0;
+    const progress = () => top() - pin.getBoundingClientRect().top / zoom();   // 0 … D while held
+    const layout = () => {
+      on = !root.classList.contains('ph') && !root.classList.contains('tmode');
+      root.classList.toggle('cat-pinned', on);
+      if (!on) { root.style.removeProperty('--catD'); return; }
+      D = Math.max(0, list.scrollWidth - list.clientWidth);
+      root.style.setProperty('--catD', `${D}px`);
+      root.style.setProperty('--catTop', `${Math.min(0, window.innerHeight / zoom() - H)}px`);
+      update();
+    };
+    const update = () => {
+      raf = 0;
+      if (!on || !D) return;
+      const y = Math.min(D, Math.max(0, progress()));
+      list.scrollLeft = y;
+      if (y > 0) list.querySelectorAll('.cat:not(.in)').forEach(c => c.classList.add('in'));   // cards sliding in are already shown, not mid fade
+      if (skip) skip.classList.toggle('is-on', y > 180 && y < D - 180);   // shows once the cards start moving, gone at the end card
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+    if (skip) skip.addEventListener('click', e => {
+      e.preventDefault();
+      const next = pin.nextElementSibling;
+      if (!next) return;
+      const from = window.scrollY, dist = next.getBoundingClientRect().top;
+      if (reduce) { window.scrollTo({ top: from + dist, behavior: 'instant' }); return; }
+      stop();
+      const t0 = performance.now(), ms = 1100, ease = t => 1 - Math.pow(1 - t, 3);
+      const step = now => {
+        const t = Math.min(1, (now - t0) / ms);
+        window.scrollTo({ top: from + dist * ease(t), behavior: 'instant' });
+        anim = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      anim = requestAnimationFrame(step);
+    });
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
+  })();
+
   /* Communities list: hovering (or focusing) a community shows its picture beside the list */
   (() => {
     const list = document.querySelector('.location__list');
@@ -625,7 +679,7 @@
   }
 
   // Text blocks rise in, staggered within each section
-  document.querySelectorAll('.page > section:not(.hero), .page > footer').forEach(sec => {
+  document.querySelectorAll('.page > section:not(.hero), .page > .cat-pin > section, .page > footer').forEach(sec => {
     sec.querySelectorAll(
       '.about__heading, .about__body, .poss__line, .poss__body, .slides__logo, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__ctas, ' +
       '.gallery__heading, .gallery__body, .words__copy, .awards__head, .journal__head, .book__copy, .book__card, .book__contact, .book__clock, .foot__word, .foot__btns, .foot__cols, .foot__news, ' +

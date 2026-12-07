@@ -841,3 +841,21 @@ div.location__tower img.is-on { opacity: 1; }
 
 /* v1.15.5: six categories; the bar under them now follows the scroll (95px thumb, as in the design) */
 .cat__progress .progress__thumb { width: 95px; }
+
+/* v1.15.6: categories end card ("Every home, one list.") — same size as the picture of a card */
+.cat--cta { justify-content: flex-start; }
+.cat__cta { height: 573px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; }
+.grad-cta { background-image: linear-gradient(145.37deg, #5d432e 4.99%, rgba(158,122,94,.42) 38.19%, #5c422d 80.06%); }
+.cat__cta-title { font-size: 44px; line-height: 49px; font-weight: 300; }
+.cat__cta-text { width: 232px; }
+.btn-pill { height: 48px; padding: 0 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 52px; background: var(--chip); color: #1e1e1e; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; font-weight: 500; white-space: nowrap; transition: background-color .3s ease, color .3s ease; }
+.btn-pill:hover, .btn-pill:focus-visible { background: #1e1e1e; color: #fff; outline: none; }
+
+/* v1.15.6: categories hold on screen on desktop while the page scroll moves the cards across */
+.cat-pin > section { position: relative; width: 1920px; }
+html.cat-pinned .cat-pin { position: relative; height: calc(1183px + var(--catD, 0px)); }
+html.cat-pinned .cat-pin > .categories { position: sticky; top: var(--catTop, 0px); }
+html.cat-pinned .categories__list { scroll-behavior: auto; cursor: default; }
+.cat__skip { display: none; }
+html.cat-pinned .cat__skip { display: inline-flex; position: absolute; right: 181px; top: calc(150px - var(--catTop, 0px)); z-index: 3; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }

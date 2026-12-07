@@ -488,3 +488,8 @@ html.ph .location__arrow { opacity: .55; transform: none; width: 18px; height: 1
 /* v1.15.4: landmark row under the communities */
 html.ph .location__list li.location__landmark { margin-top: 8px; padding-top: 18px; }
 html.ph .location__list li.location__landmark::before { font-size: 12px; margin-bottom: 8px; }
+
+/* v1.15.6: categories end card on phones */
+html.ph .cat-pin > section { width: 100%; zoom: 1 !important; }
+html.ph .cat__cta { height: auto; aspect-ratio: 456 / 573; gap: 22px; padding: 0 12px; }
+html.ph .cat__cta-title { font-size: 32px; line-height: 36px; }
