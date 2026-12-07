@@ -546,9 +546,9 @@
      its own settle. Scrolling again during the ease hands control straight back. */
   (() => {
     // each target: where its resting point sits relative to the section top (in page pixels). Book a
-    // visit rests with its content (heading to the clock) centred on screen, not at the section top.
+    // visit and About Azizi rest with their content centred on screen, not at the section top.
     const zoomOf = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const targets = [['.hero'], ['.burj'], ['.location'], ['.invest'],
+    const targets = [['.hero'], ['.about', vh => Math.max(0, 630 * zoomOf() - vh / 2)], ['.burj'], ['.location'], ['.invest'],
       ['.book', vh => Math.max(0, 740 * zoomOf() - vh / 2)]]
       .map(([q, off]) => ({ el: document.querySelector(q), off: off || (() => 0) })).filter(t => t.el);
     const venice = document.getElementById('slidesPin');

@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.8 — 2026-12-07
+- Gentle snapping: About Azizi is now a snap point too. When you stop near it, it settles with its
+  content — the tower image with the rotating figures, and "About Azizi", the heading, text and
+  Explore Azizi — centred in the space below the navbar. Same smooth ~1 s settle.
+
 ## v1.14.7 — 2026-12-07
 - Gentle snapping:
   - Book a visit now settles with its content — from "Talk to us" and the heading down to the
