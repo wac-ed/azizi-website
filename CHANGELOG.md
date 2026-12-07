@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.8 — 2026-12-07
+- Navbar on light backgrounds is now black (#1e1e1e) instead of blue: menu text, the Azizi logo,
+  and the search, wishlist, call, WhatsApp and dropdown icons — on desktop and in the phone header.
+  The white navbar over dark images is unchanged.
+
 ## v1.13.7 — 2026-12-07
 - Investment panels (home detail on Ask Azizi results, the Investor guide estimator, and the project
   page): "Annual Rental Income" removed; "Estimated Rental Payback" is now "Expected Rental Return"

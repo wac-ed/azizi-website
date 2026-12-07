@@ -4,9 +4,9 @@
 </g>
 <defs>
 <linearGradient id="paint0_linear_0_300" x1="7.30231" y1="6.78261" x2="19" y2="18.4803" gradientUnits="userSpaceOnUse">
-<stop stop-color="#4F6C89"/>
-<stop offset="0.679356" stop-color="#4F6C89"/>
-<stop offset="0.91379" stop-color="#4F6C89" stop-opacity="0"/>
+<stop stop-color="#1E1E1E"/>
+<stop offset="0.679356" stop-color="#1E1E1E"/>
+<stop offset="0.91379" stop-color="#1E1E1E" stop-opacity="0"/>
 </linearGradient>
 </defs>
 </svg>
