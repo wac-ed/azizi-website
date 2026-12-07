@@ -579,7 +579,7 @@ html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .az
 /* v1.11.9 — About: rotating key figure; room for the longer labels */
 .about__stat { width: 520px; white-space: nowrap; }
 .about__stat-label { width: 440px; }
-.about__stat, .about__stat-label { will-change: opacity, transform; backface-visibility: hidden; }
+.about__stat-label { will-change: opacity, transform; backface-visibility: hidden; }   /* v1.17.8: not on the gradient number (gradient text on its own layer can blink) */
 .about__stat-label { left: 41.47px; padding: 0; }
 
 /* v1.11.13 — About: the rules under the figure become a 4-part loader */
@@ -820,7 +820,8 @@ html.slides-pinned .slides__skip { opacity: 0; pointer-events: none; transition:
 html.slides-pinned .slides__skip.is-on { opacity: 1; pointer-events: auto; }
 
 /* v1.14.6 — big headings fade as they pass under the navbar (multiplies with any reveal opacity) */
-.page .h-display, .poss__line, .awards__title { filter: opacity(var(--exit, 1)); }
+/* v1.17.8: the fade is plain opacity, set only once a heading has finished rising in (see main.js); no filter, no extra layer */
+.page .x-ready { opacity: var(--exit, 1) !important; }
 
 /* ============ v1.15.2 — communities list: clickable rows with an arrow, image changes per community ============ */
 .location__list li, .location__list li:hover, .location__list li.is-first { background: none; color: #fff; -webkit-text-fill-color: currentColor; transition: none; }
@@ -863,7 +864,7 @@ html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }
 /* v1.15.7: while pinned, the cards run the full width (starting where they always did) so they slide
    past the left edge, and the heading and copy on the left move out with them */
 html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
-html.cat-pinned .categories__intro { will-change: transform; }
+
 
 /* v1.17.0: Venice slider (desktop, while held): slides sit on top of each other; the next one wipes in
    from the right edge over the current one, with a soft shadow on its moving edge */
@@ -908,5 +909,3 @@ html.slides-pinned .slide.is-wiping::after { opacity: 1; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }
 
 
-/* v1.17.7: headings that fade under the navbar get their own layer, so the fade does not repaint the text */
-.page .h-display, .poss__line, .awards__title { will-change: filter; }

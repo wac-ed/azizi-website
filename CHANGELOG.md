@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.8 — 2026-12-07
+- Flicker fixes. Gradient text (the big headings and the 45,000+ number) can blink when the browser
+  puts it on its own graphics layer, so nothing puts it there any more:
+  - the heading fade under the navbar is plain opacity again (no filter, no layer), and it only takes
+    over once the heading has finished rising in, so the two effects never fight;
+  - the categories text block that slides out with the cards no longer has its own layer;
+  - the 45,000+ number in About no longer has its own layer.
+- Every picture on the home page now decodes off the main thread, which removes the two short hitches
+  near the top of the page (About / Possibilities) while scrolling.
+
 ## v1.17.7 — 2026-12-07
 - Smoothness fixes:
   - Venice wipe rebuilt to move on the graphics chip: the slide frame slides in from the right while its

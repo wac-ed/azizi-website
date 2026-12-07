@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.17.7"></script>
-  <script src="shared.js?v=1.17.7" defer></script>
-  <script src="wishlist.js?v=1.17.7" defer></script>
-  <script src="assistant.js?v=1.17.7" defer></script>
-  <script src="mnav.js?v=1.17.7" defer></script>
+  <script src="scale.js?v=1.17.8"></script>
+  <script src="shared.js?v=1.17.8" defer></script>
+  <script src="wishlist.js?v=1.17.8" defer></script>
+  <script src="assistant.js?v=1.17.8" defer></script>
+  <script src="mnav.js?v=1.17.8" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.17.7">
-  <link rel="stylesheet" href="wishlist.css?v=1.17.7">
-  <link rel="stylesheet" href="assistant.css?v=1.17.7">
-  <link rel="stylesheet" href="mobile.css?v=1.17.7">
+  <link rel="stylesheet" href="styles.css?v=1.17.8">
+  <link rel="stylesheet" href="wishlist.css?v=1.17.8">
+  <link rel="stylesheet" href="assistant.css?v=1.17.8">
+  <link rel="stylesheet" href="mobile.css?v=1.17.8">
   <link rel="stylesheet" href="motion.css?v=1.16.0"> <!-- motion add-on: remove this line and motion.js below to take it out -->
 </head>
 <body>
@@ -31,7 +31,7 @@
   </div>
   <!-- Navigation: transparent over hero, frosted "scrolled" variant after hero -->
   <header class="nav" id="nav">
-    <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
+    <img decoding="async" class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
     <div class="nav__row">
       <nav class="nav__left" aria-label="Primary">
         <button class="nav__link has-caret" type="button">Property<span class="chev"></span></button>
@@ -129,7 +129,7 @@
     <section class="about" id="about">
       <img class="about__glow" src="assets/glow.svg" alt="" aria-hidden="true">
       <figure class="about__media">
-        <img src="assets/about.webp" alt="Azizi residential tower">
+        <img decoding="async" src="assets/about.webp" alt="Azizi residential tower">
         <span class="about__shade"></span>
         <span class="rule about__line-accent"><img src="assets/stat-line-accent.svg" alt=""></span>
         <span class="rule about__line"><img src="assets/stat-line.svg" alt=""></span>
@@ -161,23 +161,23 @@
 
       <div class="cards scroller" data-progress="cardsProgress">
         <article class="card">
-          <div class="card__media"><img src="assets/poss-1.webp" alt=""></div>
+          <div class="card__media"><img decoding="async" src="assets/poss-1.webp" alt=""></div>
           <p class="card__label"><img class="card__icon" src="assets/poss-icon-1.svg" alt="" aria-hidden="true">Master-Planned Communities</p>
         </article>
         <article class="card">
-          <div class="card__media card__media--bottom"><img src="assets/poss-2.webp" alt=""></div>
+          <div class="card__media card__media--bottom"><img decoding="async" src="assets/poss-2.webp" alt=""></div>
           <p class="card__label"><img class="card__icon" src="assets/poss-icon-2.svg" alt="" aria-hidden="true">Architectural Identity</p>
         </article>
         <article class="card">
-          <div class="card__media card__media--bottom"><img src="assets/poss-3.webp" alt=""></div>
+          <div class="card__media card__media--bottom"><img decoding="async" src="assets/poss-3.webp" alt=""></div>
           <p class="card__label"><img class="card__icon" src="assets/poss-icon-3.svg" alt="" aria-hidden="true">Luxury Home Interiors</p>
         </article>
         <article class="card">
-          <div class="card__media card__media--zoom"><img src="assets/poss-4.webp" alt=""></div>
+          <div class="card__media card__media--zoom"><img decoding="async" src="assets/poss-4.webp" alt=""></div>
           <p class="card__label"><img class="card__icon" src="assets/poss-icon-4.svg" alt="" aria-hidden="true">Community &amp; Lifestyle</p>
         </article>
         <article class="card">
-          <div class="card__media"><img src="assets/poss-5.webp" alt=""></div>
+          <div class="card__media"><img decoding="async" src="assets/poss-5.webp" alt=""></div>
           <p class="card__label"><img class="card__icon" src="assets/poss-icon-4.svg" alt="" aria-hidden="true">Retail &amp; Urban Experiences</p>
         </article>
       </div>
@@ -196,10 +196,10 @@
     <section class="slides" data-theme="dark">
       <a class="link-cta link-cta--white slides__skip" id="slidesSkip" href="#">Skip<span class="rule rule--line"></span></a>
       <div class="slides__track scroller" id="slides">
-        <div class="slide" data-pj="venice"><img src="assets/venice-banner.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
-        <div class="slide" data-pj="harbour"><img src="assets/slide-2.webp" alt=""><span class="slide__shade s1"></span></div>
-        <div class="slide" data-pj="marina"><img src="assets/slide-3.webp" alt=""><span class="slide__shade s1"></span></div>
-        <div class="slide" data-pj="twin"><img src="assets/slide-4.webp" alt=""><span class="slide__shade s1"></span></div>
+        <div class="slide" data-pj="venice"><img decoding="async" src="assets/venice-banner.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
+        <div class="slide" data-pj="harbour"><img decoding="async" src="assets/slide-2.webp" alt=""><span class="slide__shade s1"></span></div>
+        <div class="slide" data-pj="marina"><img decoding="async" src="assets/slide-3.webp" alt=""><span class="slide__shade s1"></span></div>
+        <div class="slide" data-pj="twin"><img decoding="async" src="assets/slide-4.webp" alt=""><span class="slide__shade s1"></span></div>
       </div>
       <div class="slides__info">
         <span class="slides__logos"><img class="slides__logo" src="assets/venice-logo.svg" alt="Azizi Venice"><img class="slides__logo slides__logo--azizi" src="assets/logo-light.svg" alt="Azizi"></span>
@@ -227,7 +227,7 @@
       <span class="burj__bar" style="left:1802px;opacity:.5"></span>
       <span class="burj__bar" style="left:1877px;opacity:1"></span>
       <figure class="burj__media">
-        <img src="assets/burj-azizi.webp" alt="Burj Azizi">
+        <img decoding="async" src="assets/burj-azizi.webp" alt="Burj Azizi">
         <img class="burj__logo" src="assets/burj-logo.svg" alt="">
         <span class="rule burj__line-accent"><img src="assets/stat-line-accent.svg" alt=""></span>
         <span class="rule burj__line"><img src="assets/stat-line.svg" alt=""></span>
@@ -246,7 +246,7 @@
 
     <!-- 5. Location -->
     <section class="location" data-theme="dark">
-      <img class="location__bg" src="assets/location-blur.webp" alt="">
+      <img decoding="async" class="location__bg" src="assets/location-blur.webp" alt="">
       <div class="location__panel">
         <ul class="location__list" aria-label="Azizi communities">
           <li class="is-active"><a href="search.html?area=Al%20Furjan" data-i="0"><span class="location__name">Al Furjan</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
@@ -275,19 +275,19 @@
       </div>
       </div>
       <div class="location__tower" aria-hidden="false">
-        <img src="assets/category-1.webp" alt="Al Furjan" class="is-on" loading="lazy">
-        <img src="assets/location-tower.webp" alt="Um Fanain" loading="lazy">
-        <img src="assets/journal-4.webp" alt="Jebel Ali" loading="lazy">
-        <img src="assets/slide-4.webp" alt="Palm Jumeirah" loading="lazy">
-        <img src="assets/slide-2.webp" alt="Meydan – Riviera" loading="lazy">
-        <img src="assets/category-3.webp" alt="Jumeirah Village Circle" loading="lazy">
-        <img src="assets/slide-3.webp" alt="Azizi Milan" loading="lazy">
-        <img src="assets/card-2.webp" alt="Studio City" loading="lazy">
-        <img src="assets/venice-banner.webp" alt="Dubai South – Azizi Venice" loading="lazy">
-        <img src="assets/about.webp" alt="Al Jaddaf &amp; DHCC" loading="lazy">
-        <img src="assets/card-4.webp" alt="Dubai Sports City" loading="lazy">
-        <img src="assets/journal-2.webp" alt="Dubai Islands" loading="lazy">
-        <img src="assets/burj-azizi.webp" alt="Burj Azizi" loading="lazy">
+        <img decoding="async" src="assets/category-1.webp" alt="Al Furjan" class="is-on" loading="lazy">
+        <img decoding="async" src="assets/location-tower.webp" alt="Um Fanain" loading="lazy">
+        <img decoding="async" src="assets/journal-4.webp" alt="Jebel Ali" loading="lazy">
+        <img decoding="async" src="assets/slide-4.webp" alt="Palm Jumeirah" loading="lazy">
+        <img decoding="async" src="assets/slide-2.webp" alt="Meydan – Riviera" loading="lazy">
+        <img decoding="async" src="assets/category-3.webp" alt="Jumeirah Village Circle" loading="lazy">
+        <img decoding="async" src="assets/slide-3.webp" alt="Azizi Milan" loading="lazy">
+        <img decoding="async" src="assets/card-2.webp" alt="Studio City" loading="lazy">
+        <img decoding="async" src="assets/venice-banner.webp" alt="Dubai South – Azizi Venice" loading="lazy">
+        <img decoding="async" src="assets/about.webp" alt="Al Jaddaf &amp; DHCC" loading="lazy">
+        <img decoding="async" src="assets/card-4.webp" alt="Dubai Sports City" loading="lazy">
+        <img decoding="async" src="assets/journal-2.webp" alt="Dubai Islands" loading="lazy">
+        <img decoding="async" src="assets/burj-azizi.webp" alt="Burj Azizi" loading="lazy">
       </div>
     </section>
 
@@ -347,7 +347,7 @@
 
     <!-- 7. Invest -->
     <section class="invest" data-theme="dark">
-      <img class="invest__bg" src="assets/invest-bg.webp" alt="">
+      <img decoding="async" class="invest__bg" src="assets/invest-bg.webp" alt="">
       <div class="invest__copy">
       <div class="invest__heading">
         <p class="eyebrow eyebrow--brown">About AZIZI</p>
@@ -377,12 +377,12 @@
           <div class="gallery__links"><a class="link-cta link-cta--brown" href="#">View gallery<span class="rule rule--line"></span></a><a class="link-cta link-cta--brown" href="#">Virtual tour<span class="rule rule--line"></span></a></div>
         </div>
       </div>
-      <figure class="gal gal--1"><img src="assets/gal-1.webp" alt=""></figure>
+      <figure class="gal gal--1"><img decoding="async" src="assets/gal-1.webp" alt=""></figure>
       <span class="gal gal--2 gal--blank" aria-hidden="true"></span>
-      <figure class="gal gal--3"><img src="assets/gal-2.webp" alt=""></figure>
+      <figure class="gal gal--3"><img decoding="async" src="assets/gal-2.webp" alt=""></figure>
       <span class="gal gal--4 gal--blank gal--soft" aria-hidden="true"></span>
-      <figure class="gal gal--5"><img src="assets/gal-3.webp" alt=""></figure>
-      <figure class="gal gal--6"><img src="assets/gal-4.webp" alt=""></figure>
+      <figure class="gal gal--5"><img decoding="async" src="assets/gal-3.webp" alt=""></figure>
+      <figure class="gal gal--6"><img decoding="async" src="assets/gal-4.webp" alt=""></figure>
     </section>
 
     <!-- 9. In their words + awards -->
@@ -398,7 +398,7 @@
             <a class="link-cta link-cta--brown" href="#">More stories<span class="rule rule--line"></span></a>
           </div>
         </div>
-        <figure class="words__img"><img src="assets/quote.webp" alt=""></figure>
+        <figure class="words__img"><img decoding="async" src="assets/quote.webp" alt=""></figure>
       </div>
       <div class="awards">
         <div class="awards__head">
@@ -406,11 +406,11 @@
           <a class="link-cta link-cta--brown" href="#">View all awards<span class="rule rule--line"></span></a>
         </div>
         <div class="awards__list">
-          <article class="award"><div class="award__img"><img src="assets/award-1.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2025</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
-          <article class="award"><div class="award__img"><img src="assets/gal-2.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
-          <article class="award"><div class="award__img"><img src="assets/award-3.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
-          <article class="award"><div class="award__img"><img src="assets/award-4.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2023</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
-          <article class="award"><div class="award__img"><img src="assets/award-5.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2022</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img decoding="async" src="assets/award-1.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2025</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img decoding="async" src="assets/gal-2.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img decoding="async" src="assets/award-3.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2024</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img decoding="async" src="assets/award-4.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2023</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
+          <article class="award"><div class="award__img"><img decoding="async" src="assets/award-5.webp" alt="" loading="lazy"></div><p class="eyebrow eyebrow--brown">2022</p><h3 class="award__name">Master Developer of the Year</h3><p class="award__org">Pillars of Real Estate Awards</p></article>
         </div>
         <p class="awards__note">Sample awards for this prototype.</p>
       </div>
@@ -427,10 +427,10 @@
         <a class="link-cta link-cta--brown" href="#">Read all articles<span class="rule rule--line"></span></a>
       </div>
       <div class="journal__list scroller" data-progress="journalProgress">
-        <article class="post"><div class="post__img"><img src="assets/journal-1.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>1 July 2026</span></p><h3 class="post__title">Al Maktoum International Airport expansion: what it means for Dubai South</h3></article>
-        <article class="post"><div class="post__img"><img src="assets/journal-2.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Buying guide</span><span>18 June 2026</span></p><h3 class="post__title">Buying off-plan in Dubai: payment plans explained, step by step</h3></article>
-        <article class="post"><div class="post__img"><img src="assets/journal-3.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Investment</span><span>2 June 2026</span></p><h3 class="post__title">Golden Visa through property: who qualifies and how to apply</h3></article>
-        <article class="post"><div class="post__img"><img src="assets/journal-4.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>20 May 2026</span></p><h3 class="post__title">Living in Meydan: schools, parks and the Riviera lagoon</h3></article>
+        <article class="post"><div class="post__img"><img decoding="async" src="assets/journal-1.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>1 July 2026</span></p><h3 class="post__title">Al Maktoum International Airport expansion: what it means for Dubai South</h3></article>
+        <article class="post"><div class="post__img"><img decoding="async" src="assets/journal-2.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Buying guide</span><span>18 June 2026</span></p><h3 class="post__title">Buying off-plan in Dubai: payment plans explained, step by step</h3></article>
+        <article class="post"><div class="post__img"><img decoding="async" src="assets/journal-3.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Investment</span><span>2 June 2026</span></p><h3 class="post__title">Golden Visa through property: who qualifies and how to apply</h3></article>
+        <article class="post"><div class="post__img"><img decoding="async" src="assets/journal-4.webp" alt="" loading="lazy"></div><p class="post__meta"><span>Area guide</span><span>20 May 2026</span></p><h3 class="post__title">Living in Meydan: schools, parks and the Riviera lagoon</h3></article>
       </div>
       <div class="progress journal__progress" id="journalProgress">
         <span class="rule progress__track"><img src="assets/progress-track.svg" alt=""></span>
@@ -440,7 +440,7 @@
 
     <!-- 11. Book a visit (on the soft gradient scene) -->
     <section class="scene book" id="book">
-      <img class="scene__img" src="assets/scene.webp" alt="" aria-hidden="true">
+      <img decoding="async" class="scene__img" src="assets/scene.webp" alt="" aria-hidden="true">
       <div class="book__copy">
         <p class="eyebrow book__eyebrow">Talk to us</p>
         <h2 class="h-display grad-text grad-white-warm book__title">Book a visit with an advisor</h2>
@@ -472,7 +472,7 @@
     </section>
 
     <!-- 12. Skyline -->
-    <section class="skyline" aria-hidden="true"><img src="assets/skyline.webp" alt=""></section>
+    <section class="skyline" aria-hidden="true"><img decoding="async" src="assets/skyline.webp" alt=""></section>
 
     <!-- 13. Footer -->
     <footer class="foot">
@@ -507,8 +507,8 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.17.7"></script>
-  <script src="main.js?v=1.17.7"></script>
+  <script src="intro.js?v=1.17.8"></script>
+  <script src="main.js?v=1.17.8"></script>
   <script src="motion.js?v=1.17.3"></script> <!-- motion add-on -->
 </body>
 </html>

@@ -723,6 +723,12 @@
       heads.forEach(h => {
         const r = h.getBoundingClientRect();
         if (r.top > window.innerHeight || r.bottom < -200) return;      // off screen: nothing to do
+        // v1.17.8: take over the heading's opacity only once its rise-in has finished, so the two never fight
+        if (!h.classList.contains('x-ready')) {
+          if (h.classList.contains('reveal') && !h.classList.contains('in')) return;
+          if (!h._xr) h._xr = setTimeout(() => { h.classList.add('x-ready'); if (!raf) raf = requestAnimationFrame(paint); }, h.classList.contains('reveal') ? 1400 : 0);
+          return;
+        }
         const v = (r.top >= edge ? 1 : Math.max(0, Math.min(1, (r.bottom - edge) / Math.max(1, r.height)))).toFixed(2);
         if (h._exit !== v) { h._exit = v; h.style.setProperty('--exit', v); }   // only touch the style when it changes
       });
