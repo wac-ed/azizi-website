@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.4 — 2026-12-07
+- Possibilities strip: the › arrow's "there's more" nudge is now clearly visible. It fills brown with
+  a white arrow, the arrow slides right twice, and a soft ring spreads out from the button — about
+  1.8 s. It repeats every 4.5 s while the strip is on screen and stops for good once the visitor
+  clicks an arrow or moves the strip. (Off for visitors who prefer reduced motion.)
+
 ## v1.14.3 — 2026-12-07
 - Venice banner Skip link: now hidden by default, so it can never show on the first slide (not even
   for a moment while the page loads). It fades in with the second slide and fades out on the last.
