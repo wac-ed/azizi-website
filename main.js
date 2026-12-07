@@ -545,11 +545,16 @@
      the page eases it into place. Tall content sections scroll freely, and the Venice banner keeps
      its own settle. Scrolling again during the ease hands control straight back. */
   (() => {
-    const targets = ['.hero', '.burj', '.location', '.invest', '.book'].map(q => document.querySelector(q)).filter(Boolean);
+    // each target: where its resting point sits relative to the section top (in page pixels). Book a
+    // visit rests with its content (heading to the clock) centred on screen, not at the section top.
+    const zoomOf = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
+    const targets = [['.hero'], ['.burj'], ['.location'], ['.invest'],
+      ['.book', vh => Math.max(0, 740 * zoomOf() - vh / 2)]]
+      .map(([q, off]) => ({ el: document.querySelector(q), off: off || (() => 0) })).filter(t => t.el);
     const venice = document.getElementById('slidesPin');
-    const NEAR = 0.15, IDLE = 180, DUR = 650;
+    const NEAR = 0.15, IDLE = 200, DUR = 1000;
     let idle = 0, anim = 0;
-    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const easeIO = t => -(Math.cos(Math.PI * t) - 1) / 2;   // soft sine ease in and out
     const active = () => !root.classList.contains('ph') && !root.classList.contains('tmode') && !document.querySelector('dialog[open]');
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
     const glide = to => {
@@ -568,8 +573,8 @@
       const vh = window.innerHeight;
       if (venice) { const r = venice.getBoundingClientRect(); if (r.top < 1 && r.bottom > vh - 1) return; } // Venice handles itself
       let best = null;
-      targets.forEach(sec => {
-        const top = sec.getBoundingClientRect().top;
+      targets.forEach(t => {
+        const top = t.el.getBoundingClientRect().top + t.off(vh);
         if (Math.abs(top) > 1 && Math.abs(top) < vh * NEAR && (!best || Math.abs(top) < Math.abs(best))) best = top;
       });
       if (best !== null) glide(window.scrollY + best);

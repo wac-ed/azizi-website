@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.7 — 2026-12-07
+- Gentle snapping:
+  - Book a visit now settles with its content — from "Talk to us" and the heading down to the
+    contact details and the Dubai clock — centred on screen (as in the reference screenshot),
+    instead of lining up the section's top edge.
+  - The settle is smoother on every section: about 1 s with a soft sine ease-in-out (was 0.65 s).
+
 ## v1.14.6 — 2026-12-07
 - Scrolling, option C (desktop):
   - Gentle snapping on the full-screen sections — hero, Burj Azizi, location, invest and Book a
