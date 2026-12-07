@@ -483,7 +483,8 @@
     const layout = () => {
       on = !root.classList.contains('ph') && !root.classList.contains('tmode');
       root.classList.toggle('slides-pinned', on);
-      if (!on) { root.style.removeProperty('--slD'); return; }
+      if (!on) { root.style.removeProperty('--slD'); cur = -1; [...track.children].forEach(s => s.classList.remove('is-shown', 'is-wiping')); return; }
+      track.scrollLeft = 0;
       n = track.children.length;
       D = (n - 1) * PER;
       const vh = window.innerHeight / zoom();
@@ -491,11 +492,27 @@
       root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
       update();
     };
+    /* v1.17.0: while held, slides no longer slide across. They sit on top of each other and the next
+       one wipes in from the right edge over the current one (scrolling back wipes it away again),
+       a timed move like the Joyalukkas cards, turned sideways */
+    let cur = -1, wipeT = 0;
+    const show = idx => {
+      if (idx === cur) return;
+      const kids = [...track.children], lo = Math.min(idx, cur), hi = Math.max(idx, cur);
+      kids.forEach((s, i) => {
+        s.classList.toggle('is-shown', i <= idx);
+        s.classList.toggle('is-active', i === idx);
+        s.classList.toggle('is-wiping', cur >= 0 && i > lo && i <= hi);   // the slides that move get a soft shadow on their edge
+      });
+      cur = idx;
+      clearTimeout(wipeT);
+      wipeT = setTimeout(() => kids.forEach(s => s.classList.remove('is-wiping')), 950);
+    };
     const update = () => {
       raf = 0;
       if (!on || n < 2) return;
       const y = Math.min(D, Math.max(0, progress()));
-      track.scrollLeft = (y / PER) * (track.clientWidth || 1920);
+      show(Math.min(n - 1, Math.max(0, Math.floor(y / PER + 0.65))));   // a third of a screen into the next step changes the slide
       if (skip) skip.classList.toggle('is-on', y >= PER * 0.4 && y < D - PER * 0.4); // hidden on the first slide, fades in with the second, gone on the last
     };
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
@@ -528,8 +545,7 @@
       const y = window.scrollY;
       if (y !== lastY) dir = y > lastY ? 1 : -1;
       lastY = y;
-      clearTimeout(idle);
-      idle = setTimeout(settle, IDLE);
+      // (v1.17.0: no settling: each slide change plays out on its own)
     }, { passive: true });
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev =>
       window.addEventListener(ev, () => { if (anim) { stop(); lastY = window.scrollY; } }, { passive: true }));

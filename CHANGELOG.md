@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.0 — 2026-12-07
+- Venice slider (desktop, while it holds on screen): the slides no longer slide across. They sit on top
+  of each other and each new one wipes in from the right edge over the current one (0.9s, eased), with a
+  soft shadow on its moving edge, the Joyalukkas card transition turned sideways. Scrolling back wipes
+  it away to the right again. A third of a screen of scrolling changes the slide; no settling move.
+  Skip works as before. Phones and the autoplaying (not held) slider are unchanged.
+- The motion add-on from v1.16.0 is still in, loaded by its own two lines.
+
 ## v1.16.0 — 2026-12-07 (motion add-on)
 - New, self-contained add-on: `motion.js` and `motion.css`, loaded by two lines in index.html.
   Delete those two lines to remove it completely; v1.15.7 is the same site without it.

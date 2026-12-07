@@ -864,3 +864,12 @@ html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }
    past the left edge, and the heading and copy on the left move out with them */
 html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
 html.cat-pinned .categories__intro { will-change: transform; }
+
+/* v1.17.0: Venice slider (desktop, while held): slides sit on top of each other; the next one wipes in
+   from the right edge over the current one, with a soft shadow on its moving edge */
+@property --wipe { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+html.slides-pinned .slides__track { display: block; overflow: hidden; }
+html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; --wipe: 100%; clip-path: inset(0 0 0 var(--wipe)); transition: --wipe .9s cubic-bezier(.65, 0, .35, 1); }
+html.slides-pinned .slide:first-child, html.slides-pinned .slide.is-shown { --wipe: 0%; }
+html.slides-pinned .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 220px; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0)); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 2; }
+html.slides-pinned .slide.is-wiping::after { opacity: 1; }
