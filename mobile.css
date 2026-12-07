@@ -483,3 +483,4 @@ html.ph .slides__info { flex-direction: row; align-items: flex-end; justify-cont
 html.ph .slides__info .slides__logo { display: none; }
 html.ph .slides__info .slides__col--name .slides__name { font-size: 24px; line-height: 28px; }
 html.ph .slides__info .slides__col--name .slides__cta { margin-top: 14px; }
+html.ph .location__arrow { opacity: .55; transform: none; width: 18px; height: 18px; } /* v1.15.2: phones have no hover, so the arrow always shows */

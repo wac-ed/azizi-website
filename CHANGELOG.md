@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.2 — 2026-12-07
+- Communities list (the Location section): every community is now a link to the property search
+  filtered to that community (communities not yet in the search filters open the full search).
+  On hover the name turns white and slides right, and an arrow fades in after it, so it reads as
+  clickable; keyboard focus does the same. On phones the arrow is always shown.
+- The picture beside the list now changes to the hovered community, with a soft cross-fade.
+  Sample pictures from the site for now (to be replaced with each community's photo).
+
 ## v1.15.1 — 2026-12-07
 - Section snapping removed (v1.15.0, and the earlier "fit to screen" from v1.14.6–v1.14.9): the
   page now stops exactly where you stop scrolling. Kept: the Venice banner's slide-by-slide settle,

@@ -541,6 +541,23 @@
     layout();
   })();
 
+  /* Communities list: hovering (or focusing) a community shows its picture beside the list */
+  (() => {
+    const list = document.querySelector('.location__list');
+    const imgs = [...document.querySelectorAll('div.location__tower img')];
+    if (!list || !imgs.length) return;
+    const show = i => {
+      imgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); if (k === i) im.loading = 'eager'; });
+      list.querySelectorAll('li').forEach((li, k) => li.classList.toggle('is-active', k === i));
+    };
+    list.querySelectorAll('a[data-i]').forEach(a => {
+      const i = +a.dataset.i;
+      a.addEventListener('mouseenter', () => show(i));
+      a.addEventListener('focus', () => show(i));
+    });
+    setTimeout(() => imgs.forEach(im => { im.loading = 'eager'; }), 2500);   // warm the pictures up
+  })();
+
   /* Big headings fade out as they slide up under the navbar, so a stop part-way through a section
      shows a soft fade rather than letters cut off by the bar */
   (() => {
