@@ -495,7 +495,35 @@
     /* v1.17.0: while held, slides no longer slide across. They sit on top of each other and the next
        one wipes in from the right edge over the current one (scrolling back wipes it away again),
        a timed move like the Joyalukkas cards, turned sideways */
-    let cur = -1, wipeT = 0;
+    let cur = -1, wipeT = 0, swapT = 0;
+    /* each slide is a project: its name, community, price and handover go into the text panel, which
+       fades out upward and the new lines rise in, one after another, while the picture wipes across */
+    const info = pin.querySelector('.slides__info');
+    const q = c => info && info.querySelector(c);
+    const fill = id => {
+      const AZ = window.AZ, p = AZ && AZ.byId[id];
+      if (!p || !info) return;
+      q('.slides__loc').textContent = p.area;
+      q('.slides__name').textContent = p.name;
+      q('.slides__from').textContent = `${p.type}s from`;
+      q('.slides__price').textContent = AZ.aed(p.from);
+      q('.slides__handover').textContent = p.handover === 'Ready' ? 'Ready to move in' : `Handover ${p.handover}`;
+      info.dataset.pj = id;
+      pin.querySelectorAll('.wlh--slide').forEach(h => h.classList.toggle('is-off', h.dataset.wl !== id));
+      pin.querySelector('.slides').dataset.pj = id;
+    };
+    const swapInfo = (slide, animate) => {
+      const id = slide && slide.dataset.pj;
+      if (!id || !info) return;
+      clearTimeout(swapT);
+      if (!animate || reduce) { fill(id); info.classList.remove('is-out', 'is-in'); return; }
+      info.classList.remove('is-in'); info.classList.add('is-out');
+      swapT = setTimeout(() => {
+        fill(id);
+        info.classList.remove('is-out'); info.classList.add('is-in');
+        swapT = setTimeout(() => info.classList.remove('is-in'), 900);
+      }, 320);
+    };
     const show = idx => {
       if (idx === cur) return;
       const kids = [...track.children], lo = Math.min(idx, cur), hi = Math.max(idx, cur);
@@ -504,6 +532,7 @@
         s.classList.toggle('is-active', i === idx);
         s.classList.toggle('is-wiping', cur >= 0 && i > lo && i <= hi);   // the slides that move get a soft shadow on their edge
       });
+      swapInfo(kids[idx], cur >= 0);
       cur = idx;
       clearTimeout(wipeT);
       wipeT = setTimeout(() => kids.forEach(s => s.classList.remove('is-wiping')), 950);
@@ -512,7 +541,10 @@
       raf = 0;
       if (!on || n < 2) return;
       const y = Math.min(D, Math.max(0, progress()));
-      show(Math.min(n - 1, Math.max(0, Math.floor(y / PER + 0.65))));   // a third of a screen into the next step changes the slide
+      if (anim) return;                                       // a wheel step or Skip is gliding: it set the slide itself
+      const want = Math.min(n - 1, Math.max(0, Math.floor(y / PER + 0.65)));
+      show(cur < 0 ? want : cur + Math.sign(want - cur));   // never two slides at once; a third of a screen into the next step changes the slide
+      if (want !== cur) { clearTimeout(update._t); update._t = setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 950); }   // scrollbar or keys: next slide after this one has played
       if (skip) skip.classList.toggle('is-on', y >= PER * 0.4 && y < D - PER * 0.4); // hidden on the first slide, fades in with the second, gone on the last
     };
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
@@ -548,7 +580,10 @@
       // (v1.17.0: no settling: each slide change plays out on its own)
     }, { passive: true });
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev =>
-      window.addEventListener(ev, () => { if (anim) { stop(); lastY = window.scrollY; } }, { passive: true }));
+      window.addEventListener(ev, e => {
+        if (e.type === 'wheel' && on) return;          // while held, the wheel is handled below (one slide per scroll)
+        if (anim) { stop(); lastY = window.scrollY; }
+      }, { passive: true }));
     if (skip) skip.addEventListener('click', e => {
       e.preventDefault();
       clearTimeout(idle);
@@ -556,6 +591,38 @@
       const to = next ? window.scrollY + next.getBoundingClientRect().top : pageYFor(D) + 1;
       glide(to, 1100);
     });
+    /* one slide per scroll: inside the held slider the wheel moves exactly one slide per gesture, and
+       glides the page to that slide's place while the wipe plays; a flick never skips a slide.
+       At the first slide (scrolling up) and the last (scrolling down) the wheel is let through. */
+    // phones and small screens (not held): the text follows the swiped or autoplayed slide too
+    let tT = 0;
+    track.addEventListener('scroll', () => {
+      if (on) return;
+      clearTimeout(tT);
+      tT = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+        if (i !== cur && track.children[i]) { swapInfo(track.children[i], cur >= 0); cur = i; }
+      }, 140);
+    }, { passive: true });
+    let lock = 0, lastWheel = 0, gestureUsed = false;
+    window.addEventListener('wheel', e => {
+      if (!on || n < 2 || e.ctrlKey) return;
+      const now = performance.now(), newGesture = now - lastWheel > 220;
+      lastWheel = now;
+      if (newGesture) gestureUsed = false;
+      const y = progress(), d = Math.sign(e.deltaY);
+      if (!d || y < -2 || y > D + 2) return;                         // not held
+      const at = cur < 0 ? 0 : cur;
+      if (!gestureUsed && ((d < 0 && at === 0 && y <= 2) || (d > 0 && at === n - 1 && y >= D - 2))) return;   // a fresh scroll at either end lets the page carry on
+      e.preventDefault();
+      if (now < lock || gestureUsed) return;                          // the rest of this flick, or a move still running
+      const next = Math.max(0, Math.min(n - 1, at + d));
+      gestureUsed = true;
+      lock = now + 950;
+      show(next);
+      glide(pageYFor(next * PER), 900);
+    }, { passive: false });
+
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
     layout();
@@ -804,8 +871,9 @@
 /* ---------- Home (Figma 238:2609): Venice banner links, booking form, Dubai clock, newsletter, footer ---------- */
 (() => {
   const AZ = () => window.AZ;
+  const slideId = () => { const i = document.querySelector('.slides__info'); return (i && i.dataset.pj) || 'venice'; };   // the project on the slide in view
   const goVenice = () => {
-    const d = { aziziProject: 'venice', unit: 0, backUrl: location.pathname.split('/').pop() || 'index.html' };
+    const d = { aziziProject: slideId(), unit: 0, backUrl: location.pathname.split('/').pop() || 'index.html' };
     try { window.name = JSON.stringify(d); } catch (e) { /* ignore */ }
     try { sessionStorage.setItem('azizi.project', JSON.stringify(d)); } catch (e) { /* ignore */ }
     location.href = 'project.html';
@@ -813,7 +881,7 @@
   document.querySelectorAll('[data-venice]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     if (a.dataset.venice === 'explore') goVenice();
-    else if (AZ()) AZ().registerInterest(AZ().byId.venice, 0);
+    else if (AZ()) AZ().registerInterest(AZ().byId[slideId()] || AZ().byId.venice, 0);
   }));
 
   /* booking: Site visit / Video call / Phone call, then date, time, name, phone (prototype: nothing is sent) */

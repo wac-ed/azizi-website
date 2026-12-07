@@ -130,7 +130,9 @@
     }
     // home page: Azizi Venice slide
     const slides = document.querySelector('.slides');
-    if (slides && !slides.querySelector('.wlh')) slides.append(heart('venice', () => 0, 'wlh--slide'));
+    if (slides && !slides.querySelector('.wlh'))   // one heart per slide's project; only the shown slide's heart is visible
+      [...slides.querySelectorAll('.slide[data-pj]')].map(s => s.dataset.pj).filter((id, i, a) => byId[id] && a.indexOf(id) === i)
+        .forEach((id, i) => { const h = heart(id, () => 0, 'wlh--slide'); if (i) h.classList.add('is-off'); slides.append(h); });
   }
   new MutationObserver(() => attach()).observe(document.body, { childList: true, subtree: true });
   attach();

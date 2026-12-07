@@ -493,3 +493,7 @@ html.ph .location__list li.location__landmark::before { font-size: 12px; margin-
 html.ph .cat-pin > section { width: 100%; zoom: 1 !important; }
 html.ph .cat__cta { height: auto; aspect-ratio: 456 / 573; gap: 22px; padding: 0 12px; }
 html.ph .cat__cta-title { font-size: 32px; line-height: 36px; }
+
+/* v1.17.2: Venice-slider logo slot (Venice logo or Azizi wordmark) on phones */
+html.ph .slides__logos { position: relative; left: auto; top: auto; width: 104px; height: 77px; flex: none; }
+html.ph .slides__info .slides__logos .slides__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; }

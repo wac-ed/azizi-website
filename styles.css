@@ -873,3 +873,22 @@ html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; --wipe: 1
 html.slides-pinned .slide:first-child, html.slides-pinned .slide.is-shown { --wipe: 0%; }
 html.slides-pinned .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 220px; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0)); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 2; }
 html.slides-pinned .slide.is-wiping::after { opacity: 1; }
+
+/* v1.17.2: each Venice-slider slide is its own project. The text panel swaps with the picture: the
+   lines fade out upward, then the new ones rise in one after another. The Venice logo shows on the
+   Venice slide; the other projects show the Azizi wordmark in its place. */
+.slides__logos { position: absolute; left: 3px; top: 0; width: 177px; height: 131px; }
+.slides__info .slides__logos .slides__logo { left: 0; transition: opacity .5s ease; }
+.slides__info .slides__logo--azizi { object-fit: contain; width: 150px; height: 131px; opacity: 0; }
+.slides__info[data-pj]:not([data-pj="venice"]) .slides__logo:not(.slides__logo--azizi) { opacity: 0; }
+.slides__info[data-pj]:not([data-pj="venice"]) .slides__logo--azizi { opacity: 1; }
+.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__from, .slides__info .slides__price, .slides__info .slides__handover { transition: opacity .3s ease, translate .3s ease; }
+.slides__info.is-out .slides__loc, .slides__info.is-out .slides__name, .slides__info.is-out .slides__from, .slides__info.is-out .slides__price, .slides__info.is-out .slides__handover { opacity: 0; translate: 0 -14px; }
+.slides__info.is-in .slides__loc, .slides__info.is-in .slides__name, .slides__info.is-in .slides__from, .slides__info.is-in .slides__price, .slides__info.is-in .slides__handover { animation: slInfoIn .6s cubic-bezier(.2,.7,.2,1) both; }
+.slides__info.is-in .slides__name { animation-delay: .07s; }
+.slides__info.is-in .slides__from { animation-delay: .12s; }
+.slides__info.is-in .slides__price { animation-delay: .18s; }
+.slides__info.is-in .slides__handover { animation-delay: .24s; }
+@keyframes slInfoIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+.slides .wlh--slide { transition: opacity .3s ease; }
+.slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }

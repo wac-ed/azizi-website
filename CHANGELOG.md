@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.2 — 2026-12-07
+- Venice slider: each slide is now its own project, from the sample listings: Azizi Venice, Harbour
+  Residences (Meydan – Riviera), Marina Crest (Palm Jumeirah), Twin Peaks Residences (Dubai Islands).
+  Name, community, price, handover, Explore, Register and the wishlist heart follow the slide in view.
+  The Venice logo shows on the Venice slide; the others show the Azizi wordmark in its place.
+- The text swaps with the picture: the lines fade out upward, then the new ones rise in one after
+  another while the next picture wipes across.
+- One slide per scroll: inside the held slider the wheel moves exactly one slide per gesture and glides
+  the page to that slide's place while the wipe plays, so a fast flick never skips a slide. A new scroll
+  at the first or last slide lets the page carry on. Phones: the text follows the swiped slide too.
+
 ## v1.17.1 — 2026-12-07
 - Venice slider: slides 2, 3 and 4 now use sample photos (the site's slide-2, slide-3 and slide-4
   pictures) instead of repeating the Venice banner, so each wipe shows a new picture. Slide 1 is
