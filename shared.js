@@ -132,16 +132,9 @@ window.AZ = (() => {
     const annual = u.price * st.yieldPct / 100;
     const figs = el('div', 'hp__figs');
     const fig = (l, v, s) => { const d = el('div', 'hp__fig'); d.append(lab(l), el('b', null, v), el('small', null, s)); return d; };
-    figs.append(fig('Annual Rental Income', full(annual), `About ${full(annual / 12)} a month`),
-      fig('Total Purchase Cost', aed(u.price * (1 + DLD)), 'Price + 4% registration fee'),
-      fig('Estimated Rental Payback', `${(100 / st.yieldPct).toFixed(1)} yrs`, 'Years of rent to earn back the price'));
+    figs.append(fig('Total Purchase Cost', aed(u.price * (1 + DLD)), 'Price + 4% registration fee'),
+      fig('Expected Rental Return', `≈ ${st.yieldPct}% a year`, 'Recent Dubai apartment average, before costs'));
     out.push(figs);
-    const sl = el('label', 'hp__slider');
-    sl.append(lab(`Expected Rental Return · ${st.yieldPct.toFixed(1)}% a year`), el('small', 'hp__explain', 'The rent you’d earn in a year, as a share of the price. Drag to try other rates.'));
-    const r = el('input'); r.type = 'range'; r.min = '5'; r.max = '9'; r.step = '0.5'; r.value = String(st.yieldPct);
-    r.addEventListener('input', () => { st.yieldPct = +r.value; redraw(); const n = document.querySelector(focusSel || '.hp__slider input'); if (n) n.focus(); });
-    sl.append(r, el('small', null, '5%  ·  recent Dubai apartment average ≈ 7%  ·  9%'));
-    out.push(sl);
     const ready = p.handover === 'Ready', golden = u.price >= 2e6;
     const visa = el('div'); visa.append(lab('Visa & Residency Benefits'));
     const vp = el('div', 'hp__visa');

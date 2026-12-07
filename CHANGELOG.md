@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.7 — 2026-12-07
+- Investment panels (home detail on Ask Azizi results, the Investor guide estimator, and the project
+  page): "Annual Rental Income" removed; "Estimated Rental Payback" is now "Expected Rental Return"
+  (≈ 7% a year, recent Dubai apartment average, before costs); the rental-return slider removed.
+  "Total Purchase Cost" stays. The "Investment" tab is renamed "Investment Opportunities".
+
 ## v1.13.6 — 2026-12-07
 - Compare is limited to 3 homes everywhere: the property search page, the Ask Azizi results and the
   wishlist panel. Ticking a fourth no longer silently drops the first one; the home stays unticked

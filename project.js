@@ -133,7 +133,7 @@
   money.append(head('Payment & investment', 'What you’d pay, and what it could earn'));
   const tabs = el('div', 'pj__tabs'); tabs.setAttribute('role', 'tablist');
   const tabBtns = {};
-  [['plan', 'Payment plan'], ['invest', 'Investment']].forEach(([k, t]) => {
+  [['plan', 'Payment plan'], ['invest', 'Investment Opportunities']].forEach(([k, t]) => {
     const b = btn('pj__tab', t, () => { setTab(k); renderMoney(); }); b.setAttribute('role', 'tab'); tabBtns[k] = b; tabs.append(b);
   });
   const moneyBody = el('div', 'pj__body');
@@ -142,7 +142,7 @@
   function renderMoney() {
     const y = window.scrollY;
     acts.dataset.unit = String(st.unit);
-    moneyBody.replaceChildren(...(st.tab === 'plan' ? S.plan(p, st, renderMoney) : S.invest(p, st, renderMoney, '#sec-money .hp__slider input')));
+    moneyBody.replaceChildren(...(st.tab === 'plan' ? S.plan(p, st, renderMoney) : S.invest(p, st, renderMoney, null)));
     window.scrollTo({ top: y, behavior: 'instant' });
   }
 

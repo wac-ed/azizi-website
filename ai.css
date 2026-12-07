@@ -326,7 +326,7 @@ body.has-detail { overflow: hidden; }
 .hp__facts th, .hp__facts td { padding: 12px 4px; border-bottom: 1px solid #efe7df; text-align: left; font-size: 14px; }
 .hp__facts th { width: 200px; font-weight: 400; font-size: 11px; letter-spacing: 1.92px; text-transform: uppercase; color: var(--brown); }
 .hp__jump { display: flex; gap: 28px; }
-.hp__figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hp__figs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .hp__fig { padding: 22px; background: #14100d; color: #fff; border-radius: 6px; }
 .hp__fig .hp__lab { color: #a29f9b; }
 .hp__figs:not(:is(html.ph *)) .hp__fig .hp__lab { min-height: 2.6em; }

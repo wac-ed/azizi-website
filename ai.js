@@ -459,23 +459,14 @@
     // rental return estimator
     const est = el('div', 'est');
     const left = el('div');
-    left.append(el('p', 'extra__label', 'Estimate rental income'));
+    left.append(el('p', 'extra__label', 'Choose a home'));
     left.append(homePicker(turn, id => { st.id = id; renderInvest(turn); }, st.id));
-    const sl = el('label', 'est__slider');
-    sl.append(el('span', 'extra__label', `Expected Rental Return: ${st.yieldPct.toFixed(1)}% a year`));
-    const r = el('input'); r.type = 'range'; r.min = '5'; r.max = '9'; r.step = '0.5'; r.value = String(st.yieldPct);
-    r.setAttribute('aria-label', 'Expected rental return, percent a year');
-    r.addEventListener('input', () => { st.yieldPct = +r.value; renderInvest(turn); box.querySelector('.est__slider input').focus(); });
-    sl.append(r, el('small', null, '5%  ·  recent apartment average ≈ 7%  ·  9%'));
-    left.append(sl);
 
-    const annual = p.from * st.yieldPct / 100;
     const out = el('div', 'est__out');
     const big = (label, val, small) => { const d = el('div', 'est__fig'); d.append(el('span', 'extra__label', label), el('b', null, val)); if (small) d.append(el('small', null, small)); return d; };
     out.append(
-      big('Annual Rental Income', full(annual), `About ${full(annual / 12)} a month`),
       big('Total Purchase Cost', full(p.from * (1 + DLD)), `${full(p.from)} + 4% registration fee`),
-      big('Estimated Rental Payback', `${(100 / st.yieldPct).toFixed(1)} yrs`, 'Years of rent to earn back the price'),
+      big('Expected Rental Return', `≈ ${st.yieldPct}% a year`, 'Recent Dubai apartment average, before costs'),
     );
     if (p.handover !== 'Ready') out.append(el('p', 'est__warn', `${p.name} hands over in ${p.handover} — rent starts after that.`));
     est.append(left, out);
@@ -869,7 +860,7 @@
 
     // tabs
     const tabs = el('div', 'hp__tabs'); tabs.setAttribute('role', 'tablist');
-    [['overview', 'Overview'], ['plan', 'Payment plan'], ['invest', 'Investment']].forEach(([k, t]) => {
+    [['overview', 'Overview'], ['plan', 'Payment plan'], ['invest', 'Investment Opportunities']].forEach(([k, t]) => {
       const b = el('button', 'hp__tab', t); b.type = 'button'; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(detail.tab === k));
       b.addEventListener('click', () => { detail.tab = k; renderDetail(); });
@@ -883,7 +874,7 @@
       body.append(...S.overview(p, reasons(p, turn.filters)));
     }
     if (detail.tab === 'plan') body.append(...S.plan(p, detail, redraw));
-    if (detail.tab === 'invest') body.append(...S.invest(p, detail, redraw, '#detail .hp__slider input'));
+    if (detail.tab === 'invest') body.append(...S.invest(p, detail, redraw, null));
     dp.append(body);
 
     // footer
