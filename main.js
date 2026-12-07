@@ -541,50 +541,6 @@
     layout();
   })();
 
-  /* Section snapping (desktop): whenever scrolling stops, the section in the middle of the screen
-     eases to the centre of the screen. Sections taller than the screen (possibilities, gallery …)
-     are left free so they can be read anywhere; the Venice banner keeps its own slide settle.
-     Scrolling again during the move hands control straight back. */
-  (() => {
-    const zoomOf = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const secs = [...document.querySelectorAll('.page > section, .page > footer')];
-    // where a section's visual centre sits from its top (artboard px), when it isn't simply the middle
-    const CENTRE = { about: 630, book: 740 };
-    const venice = document.getElementById('slidesPin');
-    const LONG = 1.15, IDLE = 110, DUR = 480;
-    let idle = 0, anim = 0;
-    const easeIO = t => 1 - Math.pow(1 - t, 3);   // starts at once, lands softly
-    const active = () => !root.classList.contains('ph') && !root.classList.contains('tmode') && !document.querySelector('dialog[open]');
-    const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
-    const glide = to => {
-      const from = window.scrollY, dist = to - from, t0 = performance.now();
-      if (reduce) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
-      const step = now => {
-        const t = Math.min(1, (now - t0) / DUR);
-        window.scrollTo({ top: from + dist * easeIO(t), behavior: 'instant' });
-        anim = t < 1 ? requestAnimationFrame(step) : 0;
-      };
-      anim = requestAnimationFrame(step);
-    };
-    const settle = () => {
-      idle = 0;
-      if (anim || !active()) return;
-      const vh = window.innerHeight, mid = vh / 2;
-      if (venice) { const r = venice.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) return; } // Venice handles itself
-      const sec = secs.find(x => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
-      if (!sec) return;
-      const r = sec.getBoundingClientRect();
-      if (r.height > vh * LONG) return;                       // long section: read freely
-      const key = Object.keys(CENTRE).find(k => sec.classList.contains(k));
-      const c = key ? CENTRE[key] * zoomOf() : r.height / 2;
-      const max = document.documentElement.scrollHeight - vh;
-      const to = Math.max(0, Math.min(max, window.scrollY + r.top + c - mid));
-      if (Math.abs(to - window.scrollY) > 2) glide(to);
-    };
-    window.addEventListener('scroll', () => { if (anim) return; clearTimeout(idle); idle = setTimeout(settle, IDLE); }, { passive: true });
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, () => { if (anim) stop(); }, { passive: true }));
-  })();
-
   /* Big headings fade out as they slide up under the navbar, so a stop part-way through a section
      shows a soft fade rather than letters cut off by the bar */
   (() => {

@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.1 — 2026-12-07
+- Section snapping removed (v1.15.0, and the earlier "fit to screen" from v1.14.6–v1.14.9): the
+  page now stops exactly where you stop scrolling. Kept: the Venice banner's slide-by-slide settle,
+  and big headings fading softly under the navbar.
+
 ## v1.15.0 — 2026-12-07
 - Section snapping replaces the "near the top" fit (v1.14.6–v1.14.9), desktop only:
   - Whenever scrolling stops, the section in the middle of the screen eases to the centre of the
