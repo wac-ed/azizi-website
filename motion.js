@@ -50,8 +50,8 @@
   /* ---------- 6. Lean: pictures in a moving row tilt a little with its speed, then ease back ---------- */
   const MAX = 3;          // degrees at full speed
   const PER = 0.9;        // degrees per (px per ms) of row speed
-  const rows = [...document.querySelectorAll('.categories__list, .possibilities .cards')].map(row => ({
-    row, media: [...row.querySelectorAll('.cat__media, .cat__cta, .card__media')], last: row.scrollLeft, t: performance.now(), want: 0, now: 0,
+  const rows = [...document.querySelectorAll('.possibilities .cards')   /* v1.17.3: not on the categories row */].map(row => ({
+    row, media: [...row.querySelectorAll('.card__media')], last: row.scrollLeft, t: performance.now(), want: 0, now: 0,
   }));
   rows.forEach(r => r.media.forEach(m => m.classList.add('mx-lean')));
   let spin = 0;

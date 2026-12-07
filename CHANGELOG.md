@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.3 — 2026-12-07
+- Categories: the lean (pictures tilting with scroll speed, from the motion add-on) is removed from the
+  categories row. The pinned scroll, end card, progress and Skip stay. The Possibilities strip keeps the lean.
+
 ## v1.17.2 — 2026-12-07
 - Venice slider: each slide is now its own project, from the sample listings: Azizi Venice, Harbour
   Residences (Meydan – Riviera), Marina Crest (Palm Jumeirah), Twin Peaks Residences (Dubai Islands).
