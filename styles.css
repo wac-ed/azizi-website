@@ -814,3 +814,7 @@ html.slides-pinned .slides__skip.is-done { opacity: 0; pointer-events: none; }
 .slides__info .slides__cta::after { background: #d1c0b0; }
 .slides__info .slides__col--price .slides__cta { margin-top: 24px; }
 section.slides > .wlh--slide { left: 1792px; top: 900px; }
+
+/* v1.14.3 — Skip starts hidden and only fades in from the second Venice slide */
+html.slides-pinned .slides__skip { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+html.slides-pinned .slides__skip.is-on { opacity: 1; pointer-events: auto; }

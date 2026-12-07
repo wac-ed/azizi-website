@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.3 — 2026-12-07
+- Venice banner Skip link: now hidden by default, so it can never show on the first slide (not even
+  for a moment while the page loads). It fades in with the second slide and fades out on the last.
+
 ## v1.14.2 — 2026-12-07
 - Venice banner: the Skip link no longer shows on the first slide. It fades in once you scroll on to
   the next slide, and fades out again on the last one.

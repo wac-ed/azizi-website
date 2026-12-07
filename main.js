@@ -492,7 +492,7 @@
       if (!on || n < 2) return;
       const y = Math.min(D, Math.max(0, progress()));
       track.scrollLeft = (y / PER) * (track.clientWidth || 1920);
-      if (skip) skip.classList.toggle('is-done', y < PER * 0.4 || y >= D - PER * 0.4); // only from the second slide, gone on the last
+      if (skip) skip.classList.toggle('is-on', y >= PER * 0.4 && y < D - PER * 0.4); // hidden on the first slide, fades in with the second, gone on the last
     };
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
     const glide = (to, ms) => {
