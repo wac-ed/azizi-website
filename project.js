@@ -35,14 +35,19 @@
   const btn = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; if (on) b.addEventListener('click', on); return b; };
   const head = (eyebrow, title) => { const f = document.createDocumentFragment(); f.append(el('p', 'eyebrow eyebrow--brown', eyebrow), el('h2', 'pj__h grad-text grad-brown', title)); return f; };
 
-  const COMMUNITY = {
-    'Dubai South': 'A planned city around Al Maktoum International Airport and the Expo City district, with new schools, parks and a growing business hub.',
-    'Dubai Marina': 'A waterfront district of towers around a man-made marina, with a promenade of cafés, the beach close by, and the metro and tram at its edge.',
-    'Dubai Creek Harbour': 'A waterfront community on the creek, next to the Ras Al Khor wildlife sanctuary, with views back to the Downtown skyline.',
-    'Al Furjan': 'A residential neighbourhood between Sheikh Zayed and Mohammed Bin Zayed roads, popular with families and served by its own metro station.',
-    'Business Bay': 'A business and residential district along the Dubai Water Canal, next to Downtown, with offices, hotels and waterside walks.',
-    'MBR City': 'Mohammed Bin Rashid City: a large green district between Downtown and Meydan, with parks, lagoons and family villas and apartments.',
-    'Downtown': 'The centre of the city around Burj Khalifa and The Dubai Mall, with the fountains, the opera house and the boulevard on the doorstep.',
+  const COMMUNITY = {   // the reference communities (home page Location section); sample copy
+    'Um Fanain': 'A new waterfront community on the edge of Dubai, planned around open green space, family homes and easy road links to the city.',
+    'Dubai South': 'A planned city around Al Maktoum International Airport and the Expo City district, with new schools, parks and a growing business district.',
+    'Meydan-Riviera': 'A lagoon-side district in Mohammed Bin Rashid City, next to Meydan, with crystal lagoons, a retail boulevard and quick access to Downtown.',
+    'Dubai Land (Milan)': 'A family-focused part of Dubailand with Italian-inspired streets, landscaped courtyards, schools and everyday shops close by.',
+    'Palm Jumeirah': 'The palm-shaped island off the Dubai coast, with private beaches, resort hotels, the boardwalk and some of the city\'s most sought-after addresses.',
+    'Dubai Island': 'A new group of islands off Deira, with beaches, marinas, parks and resort-style living a short drive from the old city.',
+    'Al Furjan': 'A residential neighbourhood between Sheikh Zayed and Mohammed Bin Zayed roads, popular with families and close to two metro stations.',
+    'Jebel Ali': 'A coastal area around the port and free zone, with beachfront homes, Jebel Ali Village and easy links to Dubai Marina and Abu Dhabi.',
+    'Al Jaddaf & DHCC': 'A creekside district beside Dubai Healthcare City, with the Al Jaddaf waterfront, metro access and quick links to Downtown and the airport.',
+    'Jumeirah Village Circle': 'A leafy, central community of low-rise buildings and parks, popular with young families and well connected to Al Khail Road.',
+    'Studio City': 'Dubai Studio City: a media and production district next to Dubai Sports City, with new homes, offices and studios in a quiet setting.',
+    'Dubai Sports City': 'A community built around stadiums, academies and a championship golf course, with parks, schools and good value homes.',
   };
   const SIZE = [420, 760, 1180, 1640, 2380];           // sample sizes, sq ft, by bedrooms
 

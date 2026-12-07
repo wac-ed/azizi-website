@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.15.2"></script>
-  <script src="shared.js?v=1.15.2" defer></script>
-  <script src="wishlist.js?v=1.15.2" defer></script>
-  <script src="assistant.js?v=1.15.2" defer></script>
-  <script src="mnav.js?v=1.15.2" defer></script>
+  <script src="scale.js?v=1.15.3"></script>
+  <script src="shared.js?v=1.15.3" defer></script>
+  <script src="wishlist.js?v=1.15.3" defer></script>
+  <script src="assistant.js?v=1.15.3" defer></script>
+  <script src="mnav.js?v=1.15.3" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.15.2">
-  <link rel="stylesheet" href="wishlist.css?v=1.15.2">
-  <link rel="stylesheet" href="assistant.css?v=1.15.2">
-  <link rel="stylesheet" href="mobile.css?v=1.15.2">
+  <link rel="stylesheet" href="styles.css?v=1.15.3">
+  <link rel="stylesheet" href="wishlist.css?v=1.15.3">
+  <link rel="stylesheet" href="assistant.css?v=1.15.3">
+  <link rel="stylesheet" href="mobile.css?v=1.15.3">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -248,17 +248,17 @@
       <img class="location__bg" src="assets/location-blur.webp" alt="">
       <div class="location__panel">
         <ul class="location__list" aria-label="Azizi communities">
-          <li class="is-active"><a href="search.html" data-i="0"><span class="location__name">Um Fanain</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li class="is-active"><a href="search.html?area=Um%20Fanain" data-i="0"><span class="location__name">Um Fanain</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
           <li><a href="search.html?area=Dubai%20South" data-i="1"><span class="location__name">Dubai South</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=MBR%20City" data-i="2"><span class="location__name">Meydan-Riviera</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html" data-i="3"><span class="location__name">Dubai Land (Milan)</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Meydan-Riviera" data-i="2"><span class="location__name">Meydan-Riviera</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Dubai%20Land%20%28Milan%29" data-i="3"><span class="location__name">Dubai Land (Milan)</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
           <li><a href="search.html?area=Palm%20Jumeirah" data-i="4"><span class="location__name">Palm Jumeirah</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html" data-i="5"><span class="location__name">Dubai Island</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Dubai%20Island" data-i="5"><span class="location__name">Dubai Island</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
           <li><a href="search.html?area=Al%20Furjan" data-i="6"><span class="location__name">Al Furjan</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
           <li><a href="search.html?area=Jebel%20Ali" data-i="7"><span class="location__name">Jebel Ali</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Al%20Jaddaf" data-i="8"><span class="location__name">Al Jaddaf &amp; DHCC</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html" data-i="9"><span class="location__name">Jumeirah Village Circle</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Dubai%20Studio%20City" data-i="10"><span class="location__name">Studio City</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Al%20Jaddaf%20%26%20DHCC" data-i="8"><span class="location__name">Al Jaddaf &amp; DHCC</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Jumeirah%20Village%20Circle" data-i="9"><span class="location__name">Jumeirah Village Circle</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
+          <li><a href="search.html?area=Studio%20City" data-i="10"><span class="location__name">Studio City</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
           <li><a href="search.html?area=Dubai%20Sports%20City" data-i="11"><span class="location__name">Dubai Sports City</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
         </ul>
       </div>
@@ -481,7 +481,7 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.15.2"></script>
-  <script src="main.js?v=1.15.2"></script>
+  <script src="intro.js?v=1.15.3"></script>
+  <script src="main.js?v=1.15.3"></script>
 </body>
 </html>

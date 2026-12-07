@@ -210,8 +210,11 @@
   });
 
   /* ---------- Search mode: Community · Property Type · Bedrooms · Price (+ more) ---------- */
+  /* same reference list as shared.js COMMUNITIES (shared.js loads after this script on the home page) */
+  const COMMUNITY_LIST = ['Um Fanain', 'Dubai South', 'Meydan-Riviera', 'Dubai Land (Milan)', 'Palm Jumeirah', 'Dubai Island', 'Al Furjan',
+    'Jebel Ali', 'Al Jaddaf & DHCC', 'Jumeirah Village Circle', 'Studio City', 'Dubai Sports City'];
   const FILTERS = {
-    area: { label: 'Community', opts: [['Any', null], ...['Dubai South', 'MBR City', 'Al Furjan', 'Palm Jumeirah', 'Sheikh Zayed Road', 'Dubai Healthcare City', 'Al Jaddaf', 'Jebel Ali', 'Dubai Studio City', 'Dubai Sports City', 'Business Bay', 'Downtown', 'Dubai Creek Harbour', 'Dubai Marina'].map(a => [a, a])] },
+    area: { label: 'Community', opts: [['Any', null], ...COMMUNITY_LIST.map(a => [a, a])] },
     type: { label: 'Property Type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },
     beds: { label: 'Bedrooms', opts: [['Any', null], ['Studio', 0], ['1 Bedroom', 1], ['2 Bedrooms', 2], ['3 Bedrooms', 3], ['4+ Bedrooms', 4]] },
     price: { label: 'Price', opts: [['Any', null], ['Under AED 1M', '1M'], ['Under AED 1.5M', '1.5M'], ['Under AED 2M', '2M'], ['Under AED 3M', '3M']] },

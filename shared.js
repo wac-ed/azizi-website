@@ -3,13 +3,13 @@
 window.AZ = (() => {
   const PROJECTS = [
     { id: 'venice', name: 'Azizi Venice', area: 'Dubai South', from: 1960000, beds: [0, 3], type: 'Apartment', handover: 'Q4 2027', metro: 12, waterfront: true, family: true, pool: true, img: 'assets/slide-2.webp', real: true },
-    { id: 'harbour', name: 'Harbour Residences', area: 'Dubai Creek Harbour', from: 1320000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 9, waterfront: true, family: true, pool: true, img: 'assets/slide-3.webp' },
-    { id: 'marina', name: 'Marina Crest', area: 'Dubai Marina', from: 1450000, beds: [1, 2], type: 'Apartment', handover: 'Q2 2027', metro: 5, waterfront: true, family: false, pool: true, img: 'assets/slide-4.webp' },
+    { id: 'harbour', name: 'Harbour Residences', area: 'Meydan-Riviera', from: 1320000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 9, waterfront: true, family: true, pool: true, img: 'assets/slide-3.webp' },
+    { id: 'marina', name: 'Marina Crest', area: 'Palm Jumeirah', from: 1450000, beds: [1, 2], type: 'Apartment', handover: 'Q2 2027', metro: 5, waterfront: true, family: false, pool: true, img: 'assets/slide-4.webp' },
     { id: 'furjan', name: 'Metro Heights', area: 'Al Furjan', from: 980000, beds: [0, 2], type: 'Apartment', handover: 'Ready', metro: 4, waterfront: false, family: true, pool: true, img: 'assets/category-1.webp' },
-    { id: 'skyline', name: 'Skyline Tower', area: 'Business Bay', from: 1480000, beds: [1, 2], type: 'Apartment', handover: 'Q1 2027', metro: 7, waterfront: false, family: false, pool: true, img: 'assets/category-2.webp' },
-    { id: 'twin', name: 'Twin Peaks Residences', area: 'MBR City', from: 2100000, beds: [2, 4], type: 'Apartment', handover: 'Q3 2028', metro: 14, waterfront: true, family: true, pool: true, img: 'assets/category-3.webp' },
-    { id: 'cloud', name: 'Cloudline Residences', area: 'Downtown', from: 1900000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 6, waterfront: false, family: false, pool: true, img: 'assets/about.webp' },
-    { id: 'spire', name: 'Creek Spire', area: 'Dubai Creek Harbour', from: 2650000, beds: [2, 4], type: 'Apartment', handover: 'Q2 2028', metro: 11, waterfront: true, family: true, pool: false, img: 'assets/location-tower.webp' },
+    { id: 'skyline', name: 'Skyline Tower', area: 'Jumeirah Village Circle', from: 1480000, beds: [1, 2], type: 'Apartment', handover: 'Q1 2027', metro: 7, waterfront: false, family: false, pool: true, img: 'assets/category-2.webp' },
+    { id: 'twin', name: 'Twin Peaks Residences', area: 'Dubai Island', from: 2100000, beds: [2, 4], type: 'Apartment', handover: 'Q3 2028', metro: 14, waterfront: true, family: true, pool: true, img: 'assets/category-3.webp' },
+    { id: 'cloud', name: 'Cloudline Residences', area: 'Al Jaddaf & DHCC', from: 1900000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 6, waterfront: false, family: false, pool: true, img: 'assets/about.webp' },
+    { id: 'spire', name: 'Creek Spire', area: 'Dubai Land (Milan)', from: 2650000, beds: [2, 4], type: 'Apartment', handover: 'Q2 2028', metro: 11, waterfront: true, family: true, pool: false, img: 'assets/location-tower.webp' },
   ];
   /* listing extras for the search page: status, units left, sizes (sq ft), payment plan, offers (sample data) */
   const LISTING = {
@@ -23,9 +23,9 @@ window.AZ = (() => {
     spire:   { status: 'New launch', left: 96, size: [1120, 2450], plan: '60/40', launch: true, offer: '4% DLD paid by Azizi' },
   };
   PROJECTS.forEach(p => Object.assign(p, LISTING[p.id] || {}));
-  /* every community in the search filters: the sample projects' areas plus Azizi's other Dubai communities */
-  const COMMUNITIES = [...new Set([...PROJECTS.map(p => p.area), 'Al Jaddaf', 'Dubai Healthcare City', 'Dubai Sports City', 'Dubai Studio City',
-    'Jebel Ali', 'Palm Jumeirah', 'Sheikh Zayed Road'])].sort();
+  /* the reference list of communities (the home page's Location section), used by every filter, search and map */
+  const COMMUNITIES = ['Um Fanain', 'Dubai South', 'Meydan-Riviera', 'Dubai Land (Milan)', 'Palm Jumeirah', 'Dubai Island', 'Al Furjan',
+    'Jebel Ali', 'Al Jaddaf & DHCC', 'Jumeirah Village Circle', 'Studio City', 'Dubai Sports City'];
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
   const BOOK_URL = 'https://azizi-wireframe.netlify.app/book-visit.html';
   const DLD = 0.04;

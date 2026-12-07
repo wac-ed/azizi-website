@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- filters (same options as the home search bar) ---------- */
-  const COMM = ['Dubai South', 'MBR City', 'Al Furjan', 'Palm Jumeirah', 'Sheikh Zayed Road', 'Dubai Healthcare City', 'Al Jaddaf', 'Jebel Ali', 'Dubai Studio City', 'Dubai Sports City', 'Business Bay', 'Downtown', 'Dubai Creek Harbour', 'Dubai Marina'];
+  const COMM = window.AZ.COMMUNITIES;
   const OPTS = {
     area: { label: 'Community', opts: [['Any', null], ...COMM.map(a => [a, a])] },
     type: { label: 'Property type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },
@@ -161,8 +161,11 @@
   }
 
   /* ---------- map (same simplified map as the Ask Azizi results) ---------- */
-  const SPOTS = { 'Downtown': [760, 262], 'Business Bay': [722, 300], 'Dubai Creek Harbour': [868, 196], 'MBR City': [812, 360],
-    'Dubai Marina': [338, 336], 'Al Furjan': [318, 452], 'Dubai South': [214, 590] };
+  const SPOTS = {   // every reference community, roughly where it sits (not to scale)
+    'Dubai Island': [930, 110], 'Al Jaddaf & DHCC': [880, 205], 'Meydan-Riviera': [830, 320], 'Palm Jumeirah': [420, 250],
+    'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455], 'Dubai Land (Milan)': [720, 470],
+    'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South': [214, 590],
+  };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at) => { const n = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
   function renderMap(list) {

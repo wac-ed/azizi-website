@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.3 — 2026-12-07
+- The 12 communities in the home page's Location section are now the one reference list used
+  everywhere communities appear: the home search's Community filter, the property search filter,
+  Ask Azizi AI (it recognises each name in a question, e.g. "2 bed in Palm Jumeirah"), both maps
+  (every community is labelled) and the project page's community text.
+- Every community in the Location section now opens the property search filtered to it.
+- The sample projects were moved onto reference communities (Harbour Residences → Meydan-Riviera,
+  Marina Crest → Palm Jumeirah, Skyline Tower → Jumeirah Village Circle, Twin Peaks → Dubai Island,
+  Cloudline → Al Jaddaf & DHCC, Creek Spire → Dubai Land (Milan)); Venice stays in Dubai South and
+  Metro Heights in Al Furjan. Um Fanain, Jebel Ali, Studio City and Dubai Sports City have no sample
+  listings yet, so their search shows the empty state.
+
 ## v1.15.2 — 2026-12-07
 - Communities list (the Location section): every community is now a link to the property search
   filtered to that community (communities not yet in the search filters open the full search).

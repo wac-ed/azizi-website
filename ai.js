@@ -265,9 +265,10 @@
   };
 
   /* ---------- simplified map (not to scale) ---------- */
-  const SPOTS = {
-    'Dubai Creek Harbour': [905, 150], 'Downtown': [790, 238], 'Business Bay': [748, 282], 'MBR City': [850, 330],
-    'Dubai Marina': [338, 336], 'Al Furjan': [318, 452], 'Dubai South': [214, 590],
+  const SPOTS = {   // every reference community, roughly where it sits (not to scale)
+    'Dubai Island': [930, 110], 'Al Jaddaf & DHCC': [880, 205], 'Meydan-Riviera': [830, 320], 'Palm Jumeirah': [420, 250],
+    'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455], 'Dubai Land (Milan)': [720, 470],
+    'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South': [214, 590],
   };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
