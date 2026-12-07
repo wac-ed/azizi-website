@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.4 — 2026-12-07
+- Communities updated to the final list and order: Al Furjan, Um Fanain, Jebel Ali, Palm Jumeirah,
+  Meydan – Riviera, Jumeirah Village Circle, Azizi Milan, Studio City, Dubai South – Azizi Venice,
+  Al Jaddaf & DHCC, Dubai Sports City, Dubai Islands. Each keeps its sample picture.
+- Burj Azizi – Sheikh Zayed Road added as a separate "Landmark" row under the list, with the Burj
+  Azizi picture on hover. "Sheikh Zayed Road" is also in the Community filters, both maps, Ask Azizi
+  AI and the project page text (no sample home there yet, so its search shows the empty state).
+- Ask Azizi AI understands the everyday names too: "Meydan", "Riviera", "Venice", "Milan",
+  "Dubailand", "JVC", "DHCC", "Burj Azizi" and so on. Community names keep their capitals in its reply.
+- Sample homes moved to the renamed communities.
+
 ## v1.15.3 — 2026-12-07
 - The 12 communities in the home page's Location section are now the one reference list used
   everywhere communities appear: the home search's Community filter, the property search filter,

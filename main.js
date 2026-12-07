@@ -211,8 +211,8 @@
 
   /* ---------- Search mode: Community · Property Type · Bedrooms · Price (+ more) ---------- */
   /* same reference list as shared.js COMMUNITIES (shared.js loads after this script on the home page) */
-  const COMMUNITY_LIST = ['Um Fanain', 'Dubai South', 'Meydan-Riviera', 'Dubai Land (Milan)', 'Palm Jumeirah', 'Dubai Island', 'Al Furjan',
-    'Jebel Ali', 'Al Jaddaf & DHCC', 'Jumeirah Village Circle', 'Studio City', 'Dubai Sports City'];
+  const COMMUNITY_LIST = ['Al Furjan', 'Um Fanain', 'Jebel Ali', 'Palm Jumeirah', 'Meydan – Riviera', 'Jumeirah Village Circle', 'Azizi Milan',
+    'Studio City', 'Dubai South – Azizi Venice', 'Al Jaddaf & DHCC', 'Dubai Sports City', 'Dubai Islands', 'Sheikh Zayed Road'];
   const FILTERS = {
     area: { label: 'Community', opts: [['Any', null], ...COMMUNITY_LIST.map(a => [a, a])] },
     type: { label: 'Property Type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },

@@ -5,6 +5,14 @@
 
   const { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor } = window.AZ;
   const AREAS = window.AZ.COMMUNITIES || [...new Set(PROJECTS.map(p => p.area))];
+  /* the everyday words people use for each community ("in Meydan", "near Venice", "JVC") */
+  const AREA_WORDS = [
+    ['Dubai South – Azizi Venice', /\bdubai south\b|\bvenice\b/], ['Meydan – Riviera', /\bmeydan\b|\briviera\b|\bmbr city\b/],
+    ['Azizi Milan', /\bmilan\b|dubai ?land|city of arabia/], ['Dubai Islands', /\bdubai islands?\b|\bdeira islands?\b/],
+    ['Jumeirah Village Circle', /\bjvc\b/], ['Al Jaddaf & DHCC', /\bjaddaf\b|\bdhcc\b|healthcare city/],
+    ['Studio City', /studio city/], ['Dubai Sports City', /sports city/], ['Palm Jumeirah', /\bthe palm\b|\bpalm\b/],
+    ['Sheikh Zayed Road', /sheikh zayed|\bszr\b|burj azizi/], ['Al Furjan', /\bfurjan\b/], ['Jebel Ali', /jebel ali/], ['Um Fanain', /um+ fan+ain/],
+  ];
   const METRO_MAX = 10;
 
   /* ---------- helpers ---------- */
@@ -34,7 +42,7 @@
     if (/famil|school|kids|children/.test(s)) f.family = true;
     if (/pool/.test(s)) f.pool = true;
     if (/golden visa|residency|residence visa/.test(s)) f.golden = true;
-    const area = AREAS.find(a => s.includes(a.toLowerCase()));
+    const area = AREAS.find(a => s.includes(a.toLowerCase())) || (AREA_WORDS.find(([, re]) => re.test(s)) || [])[0];
     if (area) f.area = area;
     const proj = PROJECTS.find(p => s.includes(p.name.toLowerCase()) || (p.real && s.includes('venice')));
     if (proj) f.project = proj.id;
@@ -102,7 +110,7 @@
   /* answer text as segments: strings and {p: id} project links */
   const compose = (f, list) => {
     const n = list.length; let [a, b] = list;
-    const crit = ORDER.filter(k => f[k] != null && k !== 'city' && k !== 'project').map(k => { const s = LABEL[k](f); return s[0].toLowerCase() + s.slice(1); });
+    const crit = ORDER.filter(k => f[k] != null && k !== 'city' && k !== 'project').map(k => { const s = LABEL[k](f); return k === 'area' ? s : s[0].toLowerCase() + s.slice(1); });   // place names keep their capitals
     const critText = crit.length ? ` for ${crit.length > 1 ? crit.slice(0, -1).join(', ') + ' and ' + crit.at(-1) : crit[0]}` : '';
     if (f.family && !f.beds && !f.maxPrice) {
       const areas = [...new Set(list.map(p => p.area))];
@@ -266,9 +274,9 @@
 
   /* ---------- simplified map (not to scale) ---------- */
   const SPOTS = {   // every reference community, roughly where it sits (not to scale)
-    'Dubai Island': [930, 110], 'Al Jaddaf & DHCC': [880, 205], 'Meydan-Riviera': [830, 320], 'Palm Jumeirah': [420, 250],
-    'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455], 'Dubai Land (Milan)': [720, 470],
-    'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South': [214, 590],
+    'Dubai Islands': [880, 110], 'Al Jaddaf & DHCC': [880, 205], 'Sheikh Zayed Road': [650, 232], 'Meydan – Riviera': [830, 320],
+    'Palm Jumeirah': [420, 250], 'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455],
+    'Azizi Milan': [720, 470], 'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South – Azizi Venice': [214, 590],
   };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };

@@ -162,9 +162,9 @@
 
   /* ---------- map (same simplified map as the Ask Azizi results) ---------- */
   const SPOTS = {   // every reference community, roughly where it sits (not to scale)
-    'Dubai Island': [930, 110], 'Al Jaddaf & DHCC': [880, 205], 'Meydan-Riviera': [830, 320], 'Palm Jumeirah': [420, 250],
-    'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455], 'Dubai Land (Milan)': [720, 470],
-    'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South': [214, 590],
+    'Dubai Islands': [880, 110], 'Al Jaddaf & DHCC': [880, 205], 'Sheikh Zayed Road': [650, 232], 'Meydan – Riviera': [830, 320],
+    'Palm Jumeirah': [420, 250], 'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455],
+    'Azizi Milan': [720, 470], 'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South – Azizi Venice': [214, 590],
   };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at) => { const n = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
