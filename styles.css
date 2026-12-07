@@ -882,13 +882,22 @@ html.slides-pinned .slide.is-wiping::after { opacity: 1; }
 .slides__info .slides__logo--azizi { object-fit: contain; width: 150px; height: 131px; opacity: 0; }
 .slides__info[data-pj]:not([data-pj="venice"]) .slides__logo:not(.slides__logo--azizi) { opacity: 0; }
 .slides__info[data-pj]:not([data-pj="venice"]) .slides__logo--azizi { opacity: 1; }
-.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__from, .slides__info .slides__price, .slides__info .slides__handover { transition: opacity .25s ease, translate .25s ease; }
-.slides__info.is-out .slides__loc, .slides__info.is-out .slides__name, .slides__info.is-out .slides__from, .slides__info.is-out .slides__price, .slides__info.is-out .slides__handover { opacity: 0; translate: 0 -14px; }
-.slides__info.is-in .slides__loc, .slides__info.is-in .slides__name, .slides__info.is-in .slides__from, .slides__info.is-in .slides__price, .slides__info.is-in .slides__handover { animation: slInfoIn .6s cubic-bezier(.2,.7,.2,1) both; }
-.slides__info.is-in .slides__name { animation-delay: .07s; }
-.slides__info.is-in .slides__from { animation-delay: .12s; }
-.slides__info.is-in .slides__price { animation-delay: .18s; }
-.slides__info.is-in .slides__handover { animation-delay: .24s; }
+/* v1.17.6: everything on the panel swaps with the picture: out at once, back in after the wipe, in reading order */
+.slides .slides__logos, .slides .slides__vline, .slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__from, .slides__info .slides__price, .slides__info .slides__handover, .slides__info .slides__cta { transition: opacity .25s ease, translate .25s ease; }
+.slides.is-out .slides__logos, .slides.is-out .slides__vline, .slides.is-out .slides__info .slides__loc, .slides.is-out .slides__info .slides__name, .slides.is-out .slides__info .slides__from, .slides.is-out .slides__info .slides__price, .slides.is-out .slides__info .slides__handover, .slides.is-out .slides__info .slides__cta, .slides.is-out > .wlh--slide { opacity: 0; translate: 0 -14px; }
+.slides.is-out .slides__vline { translate: none; }
+.slides.is-in .slides__logos, .slides.is-in .slides__info .slides__loc, .slides.is-in .slides__info .slides__name, .slides.is-in .slides__info .slides__from, .slides.is-in .slides__info .slides__price, .slides.is-in .slides__info .slides__handover, .slides.is-in .slides__info .slides__cta, .slides.is-in > .wlh--slide:not(.is-off) { animation: slInfoIn .6s cubic-bezier(.2,.7,.2,1) both; }
+.slides.is-in .slides__vline { animation: slLineIn .6s ease both; }
+.slides.is-in .slides__vline { animation-delay: .05s; }
+.slides.is-in .slides__info .slides__loc { animation-delay: .08s; }
+.slides.is-in .slides__info .slides__name { animation-delay: .14s; }
+.slides.is-in .slides__info .slides__col--name .slides__cta { animation-delay: .2s; }
+.slides.is-in .slides__info .slides__from { animation-delay: .2s; }
+.slides.is-in .slides__info .slides__price { animation-delay: .26s; }
+.slides.is-in .slides__info .slides__handover { animation-delay: .32s; }
+.slides.is-in .slides__info .slides__col--price .slides__cta { animation-delay: .38s; }
+.slides.is-in > .wlh--slide:not(.is-off) { animation-delay: .44s; }
 @keyframes slInfoIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes slLineIn { from { opacity: 0; } to { opacity: 1; } }
 .slides .wlh--slide { transition: opacity .3s ease; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }

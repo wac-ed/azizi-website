@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.6 — 2026-12-07
+- Venice slider: the whole panel now swaps with the picture, not just the text. Logo, divider line,
+  community, name, Explore, price label, price, handover, Register and the wishlist heart all fade out
+  at once when the slide changes, and after the picture has wiped in they come back in reading order
+  (logo first, heart last, about 0.45s from first to last).
+
 ## v1.17.5 — 2026-12-07
 - Venice slider: picture first, then text. On a slide change the old text fades out at once (0.25s),
   the new picture wipes across (0.9s), and only when it has landed do the new community, name, price

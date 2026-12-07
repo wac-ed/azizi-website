@@ -516,12 +516,13 @@
       const id = slide && slide.dataset.pj;
       if (!id || !info) return;
       clearTimeout(swapT);
-      if (!animate || reduce) { fill(id); info.classList.remove('is-out', 'is-in'); return; }
-      info.classList.remove('is-in'); info.classList.add('is-out');
+      const sec = pin.querySelector('.slides');   // v1.17.6: the whole panel swaps (logo, text, links, heart), not just the text
+      if (!animate || reduce) { fill(id); sec.classList.remove('is-out', 'is-in'); return; }
+      sec.classList.remove('is-in'); sec.classList.add('is-out');
       swapT = setTimeout(() => {
         fill(id);
-        info.classList.remove('is-out'); info.classList.add('is-in');
-        swapT = setTimeout(() => info.classList.remove('is-in'), 900);
+        sec.classList.remove('is-out'); sec.classList.add('is-in');
+        swapT = setTimeout(() => sec.classList.remove('is-in'), 1100);
       }, 860);   // v1.17.5: the picture wipes across first; the new text comes in once it has landed
     };
     const show = idx => {
