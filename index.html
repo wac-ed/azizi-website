@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.13.9"></script>
-  <script src="shared.js?v=1.13.9" defer></script>
-  <script src="wishlist.js?v=1.13.9" defer></script>
-  <script src="assistant.js?v=1.13.9" defer></script>
-  <script src="mnav.js?v=1.13.9" defer></script>
+  <script src="scale.js?v=1.14.0"></script>
+  <script src="shared.js?v=1.14.0" defer></script>
+  <script src="wishlist.js?v=1.14.0" defer></script>
+  <script src="assistant.js?v=1.14.0" defer></script>
+  <script src="mnav.js?v=1.14.0" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.13.9">
-  <link rel="stylesheet" href="wishlist.css?v=1.13.9">
-  <link rel="stylesheet" href="assistant.css?v=1.13.9">
-  <link rel="stylesheet" href="mobile.css?v=1.13.9">
+  <link rel="stylesheet" href="styles.css?v=1.14.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.14.0">
+  <link rel="stylesheet" href="assistant.css?v=1.14.0">
+  <link rel="stylesheet" href="mobile.css?v=1.14.0">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -196,26 +196,23 @@
       <a class="link-cta link-cta--white slides__skip" id="slidesSkip" href="#">Skip<span class="rule rule--line"></span></a>
       <div class="slides__track scroller" id="slides">
         <div class="slide"><img src="assets/venice-banner.webp" alt="Azizi Venice"><span class="slide__shade s1"></span></div>
-        <div class="slide"><img src="assets/slide-2.webp" alt=""><span class="slide__shade s2"></span></div>
-        <div class="slide"><img src="assets/slide-3.webp" alt=""><span class="slide__shade s3"></span></div>
-        <div class="slide"><img src="assets/slide-4.webp" alt=""><span class="slide__shade s4"></span></div>
+        <div class="slide"><img src="assets/venice-banner.webp" alt=""><span class="slide__shade s1"></span></div>
+        <div class="slide"><img src="assets/venice-banner.webp" alt=""><span class="slide__shade s1"></span></div>
+        <div class="slide"><img src="assets/venice-banner.webp" alt=""><span class="slide__shade s1"></span></div>
       </div>
       <div class="slides__info">
         <img class="slides__logo" src="assets/venice-logo.svg" alt="Azizi Venice">
-        <div class="slides__cols">
-          <div class="slides__col slides__col--name">
-            <p class="eyebrow slides__loc">Dubai South</p>
-            <h3 class="slides__name">Azizi Venice</h3>
-            <img class="slides__dash" src="assets/venice-dash.svg" alt="" aria-hidden="true">
-          </div>
-          <div class="slides__col slides__col--price">
-            <p class="eyebrow slides__from">Apartments from</p>
-            <p class="slides__price">AED 1.96M</p>
-            <div class="slides__ctas">
-              <a class="slides__cta" href="project.html" data-venice="explore">Explore</a>
-              <a class="slides__cta" href="#" data-venice="register">Register</a>
-            </div>
-          </div>
+        <span class="slides__vline" aria-hidden="true"></span>
+        <div class="slides__col slides__col--name">
+          <p class="eyebrow slides__loc">Dubai South</p>
+          <h3 class="slides__name">Azizi Venice</h3>
+          <a class="slides__cta" href="project.html" data-venice="explore">Explore</a>
+        </div>
+        <div class="slides__col slides__col--price">
+          <p class="eyebrow slides__from">Apartments from</p>
+          <p class="slides__price">AED 1.96M</p>
+          <p class="eyebrow slides__handover">Handover Q4 2027</p>
+          <a class="slides__cta" href="#" data-venice="register">Register</a>
         </div>
       </div>
     </section>
@@ -471,7 +468,7 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.13.9"></script>
-  <script src="main.js?v=1.13.9"></script>
+  <script src="intro.js?v=1.14.0"></script>
+  <script src="main.js?v=1.14.0"></script>
 </body>
 </html>

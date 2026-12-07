@@ -468,3 +468,18 @@ html.ph .scene.book .scene__img { display: none; }
 html.ph .slides-pin > section { width: 100%; zoom: 1 !important; }
 html.ph .poss__arrows { position: static; justify-content: flex-end; gap: 10px; margin: 16px var(--pad) 0; }
 html.ph .poss__arrow { width: 44px; height: 44px; }
+
+/* v1.14.0 — Venice banner info row on phones */
+html.ph .slides__info { left: var(--pad); right: var(--pad); top: auto; bottom: 28px; width: auto; height: auto; display: flex; flex-direction: column; gap: 18px; }
+html.ph .slides__info .slides__logo, html.ph .slides__info .slides__col { position: static; }
+html.ph .slides__info .slides__logo { width: 104px; height: auto; }
+html.ph .slides__vline { display: none; }
+html.ph .slides__info .slides__col--name, html.ph .slides__info .slides__col--price { width: auto; }
+html.ph .slides__info .slides__col--name .slides__name { font-size: 26px; line-height: 32px; }
+html.ph .slides__info .slides__col--price .slides__price { font-size: 20px; line-height: 24px; }
+html.ph .slides__info .slides__handover, html.ph .slides__info .slides__col--price .slides__cta { margin-top: 14px; }
+html.ph section.slides > .wlh--slide { left: auto; right: var(--pad); top: 76px; bottom: auto; }
+html.ph .slides__info { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+html.ph .slides__info .slides__logo { display: none; }
+html.ph .slides__info .slides__col--name .slides__name { font-size: 24px; line-height: 28px; }
+html.ph .slides__info .slides__col--name .slides__cta { margin-top: 14px; }

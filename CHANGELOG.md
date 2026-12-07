@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.0 — 2026-12-07
+- Venice banner rebuilt to the latest Figma (Home Page → Frame 241):
+  - All four slides use the one Azizi Venice photo, shown static — no zoom on any slide, and no
+    other photo can show along the edge.
+  - New info row: the Venice logo on the left, a thin vertical line, then Dubai South / Azizi
+    Venice / Explore, and on the right Apartments from / AED 1.96M / Handover / Register, with the
+    beige underlines from the design.
+  - The handover line reads "Handover Q4 2027" (the project's date in the prototype) instead of the
+    Figma placeholder "Handover in 5 days".
+  - The wishlist heart moved to the right of the info row so it no longer overlaps it.
+  - Phones: logo hidden, name and price side by side at the bottom of the photo.
+
 ## v1.13.9 — 2026-12-07
 - Venice banner: the next slide's photo no longer shows as a strip along the right edge of the
   current slide. Each slide's photo is gently zoomed until it becomes active; the zoomed photo of

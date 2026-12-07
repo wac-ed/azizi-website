@@ -797,3 +797,20 @@ html.slides-pinned .slides__skip.is-done { opacity: 0; pointer-events: none; }
 
 /* v1.13.9 — each slide clips its own photo, so the next slide's zoomed image never shows at the edge */
 .slide { overflow: hidden; }
+
+/* ============ v1.14.0 — Venice banner to the latest Figma (Frame 241): one static photo, new info row ============ */
+.slide img, .slide.is-active img { scale: none !important; transition: none !important; }
+.slides__info { position: absolute; left: 180px; top: 861px; right: auto; bottom: auto; width: 1560px; height: 131px; display: block; pointer-events: none; }
+.slides__info .slides__logo { position: absolute; left: 3px; top: 0; width: 177px; height: 131px; margin: 0; }
+.slides__vline { position: absolute; left: 772px; top: 1px; width: 1px; height: 130px; background: rgba(255,255,255,.22); }
+.slides__info .slides__col { position: absolute; border: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.slides__info .slides__col--name { left: 812px; top: 23px; width: 410px; }
+.slides__info .slides__col--price { left: 1262px; top: -1px; width: 295px; }
+.slides__info .slides__loc, .slides__info .slides__from, .slides__info .slides__handover { margin: 0; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; font-weight: 400; color: #fff; }
+.slides__info .slides__handover { margin-top: 24px; color: #d1c0b0; }
+.slides__info .slides__col--name .slides__name { margin: 8px 0 0; font-size: 36px; line-height: 43px; font-weight: 400; }
+.slides__info .slides__col--price .slides__price { margin: 8px 0 0; font-size: 24px; line-height: 29px; font-weight: 500; }
+.slides__info .slides__cta { pointer-events: auto; gap: 6px; }
+.slides__info .slides__cta::after { background: #d1c0b0; }
+.slides__info .slides__col--price .slides__cta { margin-top: 24px; }
+section.slides > .wlh--slide { left: 1792px; top: 900px; }
