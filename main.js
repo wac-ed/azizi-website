@@ -541,6 +541,64 @@
     layout();
   })();
 
+  /* Gentle snapping (desktop): when scrolling stops within 15% of the top of a full-screen section,
+     the page eases it into place. Tall content sections scroll freely, and the Venice banner keeps
+     its own settle. Scrolling again during the ease hands control straight back. */
+  (() => {
+    const targets = ['.hero', '.burj', '.location', '.invest', '.book'].map(q => document.querySelector(q)).filter(Boolean);
+    const venice = document.getElementById('slidesPin');
+    const NEAR = 0.15, IDLE = 180, DUR = 650;
+    let idle = 0, anim = 0;
+    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const active = () => !root.classList.contains('ph') && !root.classList.contains('tmode') && !document.querySelector('dialog[open]');
+    const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
+    const glide = to => {
+      const from = window.scrollY, dist = to - from, t0 = performance.now();
+      if (reduce) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
+      const step = now => {
+        const t = Math.min(1, (now - t0) / DUR);
+        window.scrollTo({ top: from + dist * easeIO(t), behavior: 'instant' });
+        anim = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const settle = () => {
+      idle = 0;
+      if (anim || !active()) return;
+      const vh = window.innerHeight;
+      if (venice) { const r = venice.getBoundingClientRect(); if (r.top < 1 && r.bottom > vh - 1) return; } // Venice handles itself
+      let best = null;
+      targets.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (Math.abs(top) > 1 && Math.abs(top) < vh * NEAR && (!best || Math.abs(top) < Math.abs(best))) best = top;
+      });
+      if (best !== null) glide(window.scrollY + best);
+    };
+    window.addEventListener('scroll', () => { if (anim) return; clearTimeout(idle); idle = setTimeout(settle, IDLE); }, { passive: true });
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, () => { if (anim) stop(); }, { passive: true }));
+  })();
+
+  /* Big headings fade out as they slide up under the navbar, so a stop part-way through a section
+     shows a soft fade rather than letters cut off by the bar */
+  (() => {
+    const heads = [...document.querySelectorAll('.page .h-display, .poss__line, .awards__title')];
+    const nav = document.getElementById('nav');
+    if (!heads.length || !nav || reduce) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const edge = nav.getBoundingClientRect().bottom + 24;
+      heads.forEach(h => {
+        const r = h.getBoundingClientRect();
+        const v = r.top >= edge ? 1 : Math.max(0, Math.min(1, (r.bottom - edge) / Math.max(1, r.height)));
+        h.style.setProperty('--exit', v.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  })();
+
   /* Full-bleed slider: snap after drag + autoplay */
   const slides = document.getElementById('slides');
   function snapSlides(el) {

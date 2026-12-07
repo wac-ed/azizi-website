@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.6 — 2026-12-07
+- Scrolling, option C (desktop):
+  - Gentle snapping on the full-screen sections — hero, Burj Azizi, location, invest and Book a
+    visit. If scrolling stops within 15% of a section's top, the page eases it into place
+    (ease-in-out, about 0.65 s). Further away than that, the page stays where you stopped. Tall
+    content sections (possibilities, gallery, words, journal) scroll freely. The Venice banner keeps
+    its own settle. Scrolling again during the ease hands control straight back. Off on phones.
+  - Big headings fade softly as they slide up under the navbar, so a stop part-way through a
+    section shows a gentle fade instead of letters cut off by the bar (off with reduced motion).
+
 ## v1.14.5 — 2026-12-07
 - Undo v1.14.4: the possibilities › arrow is back to its earlier gentle nudge (two small slides the
   first time the strip comes into view). main.js and styles.css are the same as in v1.14.3.
