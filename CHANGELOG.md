@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.9 — 2026-12-07
+- Snapping is faster and no longer feels laggy — for the Venice slides and every section that fits
+  the screen (hero, About Azizi, Burj, location, invest, Book a visit):
+  - It starts sooner after you stop scrolling (0.11 s, was 0.15–0.2 s).
+  - The move takes about 0.5 s (was 0.8–1 s) and starts at full speed, then lands softly
+    (ease-out), instead of starting slowly.
+
 ## v1.14.8 — 2026-12-07
 - Gentle snapping: About Azizi is now a snap point too. When you stop near it, it settles with its
   content — the tower image with the rotating figures, and "About Azizi", the heading, text and

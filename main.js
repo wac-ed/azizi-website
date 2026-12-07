@@ -469,10 +469,10 @@
     if (!pin || !track) return;
     const PER = 1080;            // scroll distance per slide change (about one screen)
     const SNAP = 0.6;            // share of the way to the next slide that commits the move
-    const IDLE = 150, DUR = 800; // ms without scrolling before settling; settle duration
+    const IDLE = 110, DUR = 480; // ms without scrolling before settling; settle duration
     let on = false, raf = 0, n = 0, D = 0, idle = 0, anim = 0, lastY = window.scrollY, dir = 1;
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const easeIO = t => 1 - Math.pow(1 - t, 3);   // starts at once, lands softly
     const slTop = () => parseFloat(root.style.getPropertyValue('--slTop')) || 0;
     const progress = () => slTop() - pin.getBoundingClientRect().top / zoom(); // 0 … D while held
     const pageYFor = y => window.scrollY + pin.getBoundingClientRect().top - (slTop() - y) * zoom();
@@ -552,9 +552,9 @@
       ['.book', vh => Math.max(0, 740 * zoomOf() - vh / 2)]]
       .map(([q, off]) => ({ el: document.querySelector(q), off: off || (() => 0) })).filter(t => t.el);
     const venice = document.getElementById('slidesPin');
-    const NEAR = 0.15, IDLE = 200, DUR = 1000;
+    const NEAR = 0.15, IDLE = 110, DUR = 480;
     let idle = 0, anim = 0;
-    const easeIO = t => -(Math.cos(Math.PI * t) - 1) / 2;   // soft sine ease in and out
+    const easeIO = t => 1 - Math.pow(1 - t, 3);   // starts at once, lands softly
     const active = () => !root.classList.contains('ph') && !root.classList.contains('tmode') && !document.querySelector('dialog[open]');
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
     const glide = to => {
