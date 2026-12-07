@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.1 — 2026-12-07
+- Navbar: transparent only over the hero. Once you scroll past it, the frosted light bar (black
+  text and logo) stays on for the rest of the home page — it no longer switches back to the
+  transparent white version over the dark sections (Venice banner, location, invest). Scrolling
+  back up to the hero brings back the transparent version. Desktop and phones.
+
 ## v1.14.0 — 2026-12-07
 - Venice banner rebuilt to the latest Figma (Home Page → Frame 241):
   - All four slides use the one Azizi Venice photo, shown static — no zoom on any slide, and no

@@ -11,16 +11,14 @@
   fit();
   window.addEventListener('resize', fit);
 
-  /* Nav: switch to the frosted light variant once past the hero, back over dark sections */
+  /* Nav: transparent over the hero; once past it, the frosted light bar stays on for the rest of
+     the page (it no longer switches back over dark sections) */
   const nav = document.getElementById('nav');
-  const darkSections = [...document.querySelectorAll('[data-theme="dark"]')];
+  const heroSec = document.querySelector('.hero');
   const updateNav = () => {
     const probe = nav.getBoundingClientRect().bottom / 2;
-    const overDark = darkSections.some(s => {
-      const r = s.getBoundingClientRect();
-      return r.top <= probe && r.bottom > probe;
-    });
-    nav.classList.toggle('is-light', !overDark);
+    const overHero = !!heroSec && heroSec.getBoundingClientRect().bottom > probe;
+    nav.classList.toggle('is-light', !overHero);
   };
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
