@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.1 — 2026-12-07
+- Venice slider: slides 2, 3 and 4 now use sample photos (the site's slide-2, slide-3 and slide-4
+  pictures) instead of repeating the Venice banner, so each wipe shows a new picture. Slide 1 is
+  still the Venice banner. To be replaced with the real Venice photos.
+
 ## v1.17.0 — 2026-12-07
 - Venice slider (desktop, while it holds on screen): the slides no longer slide across. They sit on top
   of each other and each new one wipes in from the right edge over the current one (0.9s, eased), with a
