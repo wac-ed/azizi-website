@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.14.2 — 2026-12-07
+- Venice banner: the Skip link no longer shows on the first slide. It fades in once you scroll on to
+  the next slide, and fades out again on the last one.
+
 ## v1.14.1 — 2026-12-07
 - Navbar: transparent only over the hero. Once you scroll past it, the frosted light bar (black
   text and logo) stays on for the rest of the home page — it no longer switches back to the
