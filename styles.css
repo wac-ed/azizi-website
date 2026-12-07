@@ -882,7 +882,7 @@ html.slides-pinned .slide.is-wiping::after { opacity: 1; }
 .slides__info .slides__logo--azizi { object-fit: contain; width: 150px; height: 131px; opacity: 0; }
 .slides__info[data-pj]:not([data-pj="venice"]) .slides__logo:not(.slides__logo--azizi) { opacity: 0; }
 .slides__info[data-pj]:not([data-pj="venice"]) .slides__logo--azizi { opacity: 1; }
-.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__from, .slides__info .slides__price, .slides__info .slides__handover { transition: opacity .3s ease, translate .3s ease; }
+.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__from, .slides__info .slides__price, .slides__info .slides__handover { transition: opacity .25s ease, translate .25s ease; }
 .slides__info.is-out .slides__loc, .slides__info.is-out .slides__name, .slides__info.is-out .slides__from, .slides__info.is-out .slides__price, .slides__info.is-out .slides__handover { opacity: 0; translate: 0 -14px; }
 .slides__info.is-in .slides__loc, .slides__info.is-in .slides__name, .slides__info.is-in .slides__from, .slides__info.is-in .slides__price, .slides__info.is-in .slides__handover { animation: slInfoIn .6s cubic-bezier(.2,.7,.2,1) both; }
 .slides__info.is-in .slides__name { animation-delay: .07s; }

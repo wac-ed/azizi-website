@@ -522,7 +522,7 @@
         fill(id);
         info.classList.remove('is-out'); info.classList.add('is-in');
         swapT = setTimeout(() => info.classList.remove('is-in'), 900);
-      }, 320);
+      }, 860);   // v1.17.5: the picture wipes across first; the new text comes in once it has landed
     };
     const show = idx => {
       if (idx === cur) return;

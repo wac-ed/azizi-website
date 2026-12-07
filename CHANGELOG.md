@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.5 — 2026-12-07
+- Venice slider: picture first, then text. On a slide change the old text fades out at once (0.25s),
+  the new picture wipes across (0.9s), and only when it has landed do the new community, name, price
+  and handover rise in, one after another.
+
 ## v1.17.4 — 2026-12-07
 - Venice slider fix: a quick flick that carried the page into the slider rushed past the first slide
   (from above) or the last slide (from below). Now the slider catches that flick and stops on its
