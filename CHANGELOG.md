@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.0 — 2026-12-07
+- Section snapping replaces the "near the top" fit (v1.14.6–v1.14.9), desktop only:
+  - Whenever scrolling stops, the section in the middle of the screen eases to the centre of the
+    screen (about 0.5 s, starts at once and lands softly). Applies to the hero, About Azizi, Burj,
+    location, categories, invest, words, journal, Book a visit, the skyline and the footer
+    (the footer rests at the bottom of the page). About Azizi and Book a visit centre on their
+    content.
+  - Sections taller than the screen — possibilities and the gallery — are left free to read
+    anywhere. The Venice banner keeps its own slide-by-slide settle.
+  - Scrolling again during the move hands control straight back. Phones unchanged (no snapping).
+
 ## v1.14.9 — 2026-12-07
 - Snapping is faster and no longer feels laggy — for the Venice slides and every section that fits
   the screen (hero, About Azizi, Burj, location, invest, Book a visit):
