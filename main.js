@@ -722,8 +722,9 @@
       const edge = nav.getBoundingClientRect().bottom + 24;
       heads.forEach(h => {
         const r = h.getBoundingClientRect();
-        const v = r.top >= edge ? 1 : Math.max(0, Math.min(1, (r.bottom - edge) / Math.max(1, r.height)));
-        h.style.setProperty('--exit', v.toFixed(3));
+        if (r.top > window.innerHeight || r.bottom < -200) return;      // off screen: nothing to do
+        const v = (r.top >= edge ? 1 : Math.max(0, Math.min(1, (r.bottom - edge) / Math.max(1, r.height)))).toFixed(2);
+        if (h._exit !== v) { h._exit = v; h.style.setProperty('--exit', v); }   // only touch the style when it changes
       });
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });

@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.7 — 2026-12-07
+- Smoothness fixes:
+  - Venice wipe rebuilt to move on the graphics chip: the slide frame slides in from the right while its
+    picture moves the other way by the same amount, so the picture stays still and only the edge
+    travels. Same look as before, but no repainting of the full-screen picture on every frame, and no
+    jump-to-the-end in browsers that could not animate the old cut (older Safari, Firefox).
+  - Headings that fade under the navbar get their own layer and are only touched when their fade
+    actually changes, and not at all when off screen.
+  - Category pictures load with the page instead of popping in as they slide into view.
+
 ## v1.17.6 — 2026-12-07
 - Venice slider: the whole panel now swaps with the picture, not just the text. Logo, divider line,
   community, name, Explore, price label, price, handover, Register and the wishlist heart all fade out

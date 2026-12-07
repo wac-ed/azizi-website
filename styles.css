@@ -867,11 +867,16 @@ html.cat-pinned .categories__intro { will-change: transform; }
 
 /* v1.17.0: Venice slider (desktop, while held): slides sit on top of each other; the next one wipes in
    from the right edge over the current one, with a soft shadow on its moving edge */
-@property --wipe { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+/* v1.17.7: the wipe is two opposite slides (the slide frame moves in from the right while its picture
+   moves the other way by the same amount, so the picture itself stays still) — moved by the graphics chip,
+   no repainting, smooth everywhere */
 html.slides-pinned .slides__track { display: block; overflow: hidden; }
-html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; --wipe: 100%; clip-path: inset(0 0 0 var(--wipe)); transition: --wipe .9s cubic-bezier(.65, 0, .35, 1); }
-html.slides-pinned .slide:first-child, html.slides-pinned .slide.is-shown { --wipe: 0%; }
-html.slides-pinned .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 220px; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0)); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 2; }
+html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; transform: translate3d(100%, 0, 0); transition: transform .9s cubic-bezier(.65, 0, .35, 1); will-change: transform; backface-visibility: hidden; }
+html.slides-pinned .slide > img, html.slides-pinned .slide > .slide__shade { transform: translate3d(-100%, 0, 0); transition: transform .9s cubic-bezier(.65, 0, .35, 1) !important; will-change: transform; backface-visibility: hidden; }
+html.slides-pinned .slide:first-child, html.slides-pinned .slide.is-shown,
+html.slides-pinned .slide:first-child > img, html.slides-pinned .slide.is-shown > img,
+html.slides-pinned .slide:first-child > .slide__shade, html.slides-pinned .slide.is-shown > .slide__shade { transform: translate3d(0, 0, 0); }
+html.slides-pinned .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 220px; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0)); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 2; }
 html.slides-pinned .slide.is-wiping::after { opacity: 1; }
 
 /* v1.17.2: each Venice-slider slide is its own project. The text panel swaps with the picture: the
@@ -901,3 +906,7 @@ html.slides-pinned .slide.is-wiping::after { opacity: 1; }
 @keyframes slLineIn { from { opacity: 0; } to { opacity: 1; } }
 .slides .wlh--slide { transition: opacity .3s ease; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }
+
+
+/* v1.17.7: headings that fade under the navbar get their own layer, so the fade does not repaint the text */
+.page .h-display, .poss__line, .awards__title { will-change: filter; }
