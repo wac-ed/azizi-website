@@ -552,7 +552,11 @@
     const pin = document.getElementById('catPin');
     const list = pin && pin.querySelector('.categories__list');
     const skip = document.getElementById('catSkip');
+    const intro = pin && pin.querySelector('.categories__intro');
     if (!pin || !list) return;
+    // the heading and copy on the left travel with the cards
+    const follow = () => { if (intro) intro.style.transform = on && list.scrollLeft ? `translateX(${-list.scrollLeft}px)` : ''; };
+    list.addEventListener('scroll', follow, { passive: true });
     const H = 1183;   // the section's height on the artboard
     let on = false, D = 0, raf = 0, anim = 0;
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
@@ -561,7 +565,7 @@
     const layout = () => {
       on = !root.classList.contains('ph') && !root.classList.contains('tmode');
       root.classList.toggle('cat-pinned', on);
-      if (!on) { root.style.removeProperty('--catD'); return; }
+      if (!on) { root.style.removeProperty('--catD'); follow(); return; }
       D = Math.max(0, list.scrollWidth - list.clientWidth);
       root.style.setProperty('--catD', `${D}px`);
       root.style.setProperty('--catTop', `${Math.min(0, window.innerHeight / zoom() - H)}px`);

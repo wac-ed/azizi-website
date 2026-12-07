@@ -859,3 +859,8 @@ html.cat-pinned .categories__list { scroll-behavior: auto; cursor: default; }
 .cat__skip { display: none; }
 html.cat-pinned .cat__skip { display: inline-flex; position: absolute; right: 181px; top: calc(150px - var(--catTop, 0px)); z-index: 3; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }
+
+/* v1.15.7: while pinned, the cards run the full width (starting where they always did) so they slide
+   past the left edge, and the heading and copy on the left move out with them */
+html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
+html.cat-pinned .categories__intro { will-change: transform; }

@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.7 — 2026-12-07
+- Categories: the heading and copy on the left ("About AZIZI / Every kind of home, in one place. /
+  65 projects…") no longer stay fixed; they slide out to the left with the cards. The cards now run
+  the full width of the screen so they slide past the left edge instead of being cut off at the
+  text's column. Scrolling back brings everything back into place.
+
 ## v1.15.6 — 2026-12-07
 - Categories: an end card after Shops and retail, built from Figma: "Every home, one list.", a line
   of copy and a View all properties button that opens the property search. Same size as a card picture.
