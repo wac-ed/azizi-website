@@ -551,6 +551,7 @@
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
     const glide = (to, ms) => {
       stop();
+      if (window.AZSmooth) window.AZSmooth.cancel();
       const from = window.scrollY, dist = to - from;
       if (Math.abs(dist) < 1) return;
       if (reduce) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
@@ -615,8 +616,8 @@
       if (newGesture) gestureUsed = false;
       const d = Math.sign(e.deltaY);
       if (!d) return;
-      const sy = window.scrollY, top = pageYFor(0), bottom = pageYFor(D);
-      const step = (idx, to, ms) => { e.preventDefault(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms); };
+      const sy = window.AZSmooth ? window.AZSmooth.target() : window.scrollY, top = pageYFor(0), bottom = pageYFor(D);   // with smooth scroll on, where the page is heading
+      const step = (idx, to, ms) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms); };
       // v1.17.4: a flick that would carry the page into the slider stops on its first slide (from above)
       // or its last slide (from below), instead of rushing past it
       if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 380); }
@@ -677,6 +678,7 @@
       e.preventDefault();
       const next = pin.nextElementSibling;
       if (!next) return;
+      if (window.AZSmooth) window.AZSmooth.cancel();
       const from = window.scrollY, dist = next.getBoundingClientRect().top;
       if (reduce) { window.scrollTo({ top: from + dist, behavior: 'instant' }); return; }
       stop();

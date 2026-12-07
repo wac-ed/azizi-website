@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.18.0 — 2026-12-07 (smooth scroll add-on)
+- New, self-contained add-on `smooth.js` (one line in index.html; delete it to remove, or add
+  `?smooth=off` to compare). Every mouse-wheel and trackpad scroll on the home page now glides towards
+  where you scrolled and eases into place, instead of jumping in steps.
+- It hands over cleanly: the Venice slider still takes one slide per scroll and catches you at its first
+  and last slide, the categories row still moves with the page, Skip links still glide, and panels,
+  lists and dialogs that scroll on their own are left alone. Off on phones and touch screens (they
+  already glide) and for anyone whose device asks for reduced motion.
+
 ## v1.17.8 — 2026-12-07
 - Flicker fixes. Gradient text (the big headings and the 45,000+ number) can blink when the browser
   puts it on its own graphics layer, so nothing puts it there any more:
