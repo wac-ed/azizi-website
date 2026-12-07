@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.17.4 — 2026-12-07
+- Venice slider fix: a quick flick that carried the page into the slider rushed past the first slide
+  (from above) or the last slide (from below). Now the slider catches that flick and stops on its
+  first or last slide; the next scroll moves one slide on. Trackpads: a fresh push after a flick has
+  died down counts as a new scroll, so the slider answers without waiting.
+
 ## v1.17.3 — 2026-12-07
 - Categories: the lean (pictures tilting with scroll speed, from the motion add-on) is removed from the
   categories row. The pinned scroll, end card, progress and Skip stay. The Possibilities strip keeps the lean.

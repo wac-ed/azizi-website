@@ -604,23 +604,30 @@
         if (i !== cur && track.children[i]) { swapInfo(track.children[i], cur >= 0); cur = i; }
       }, 140);
     }, { passive: true });
-    let lock = 0, lastWheel = 0, gestureUsed = false;
+    let lock = 0, lastWheel = 0, lastAbs = 0, gestureUsed = false;
     window.addEventListener('wheel', e => {
       if (!on || n < 2 || e.ctrlKey) return;
-      const now = performance.now(), newGesture = now - lastWheel > 220;
-      lastWheel = now;
+      const now = performance.now(), abs = Math.abs(e.deltaY);
+      // a new gesture: a pause in the wheel, or (trackpads) a fresh push after the previous flick has died down
+      const newGesture = now - lastWheel > 220 || (now > lock && abs > lastAbs * 1.6 + 6);
+      lastWheel = now; lastAbs = abs;
       if (newGesture) gestureUsed = false;
-      const y = progress(), d = Math.sign(e.deltaY);
-      if (!d || y < -2 || y > D + 2) return;                         // not held
+      const d = Math.sign(e.deltaY);
+      if (!d) return;
+      const sy = window.scrollY, top = pageYFor(0), bottom = pageYFor(D);
+      const step = (idx, to, ms) => { e.preventDefault(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms); };
+      // v1.17.4: a flick that would carry the page into the slider stops on its first slide (from above)
+      // or its last slide (from below), instead of rushing past it
+      if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 380); }
+      if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return step(n - 1, bottom, 380); }
+      const y = progress();
+      if (y < -2 || y > D + 2) return;                               // not held
       const at = cur < 0 ? 0 : cur;
       if (!gestureUsed && ((d < 0 && at === 0 && y <= 2) || (d > 0 && at === n - 1 && y >= D - 2))) return;   // a fresh scroll at either end lets the page carry on
       e.preventDefault();
       if (now < lock || gestureUsed) return;                          // the rest of this flick, or a move still running
       const next = Math.max(0, Math.min(n - 1, at + d));
-      gestureUsed = true;
-      lock = now + 950;
-      show(next);
-      glide(pageYFor(next * PER), 900);
+      step(next, pageYFor(next * PER), 900);
     }, { passive: false });
 
     window.addEventListener('resize', layout);
