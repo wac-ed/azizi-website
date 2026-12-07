@@ -838,3 +838,6 @@ div.location__tower img.is-on { opacity: 1; }
 /* v1.15.4: Burj Azizi sits under the 12 communities as a separate landmark */
 .location__list li.location__landmark { margin-top: 14px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); width: 100%; }
 .location__list li.location__landmark::before { content: 'Landmark'; display: block; margin-bottom: 10px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #c9b49a; -webkit-text-fill-color: #c9b49a; }
+
+/* v1.15.5: six categories; the bar under them now follows the scroll (95px thumb, as in the design) */
+.cat__progress .progress__thumb { width: 95px; }

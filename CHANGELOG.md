@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.15.5 — 2026-12-07
+- Categories section ("Every kind of home, in one place.") built from the Figma frame: six cards now,
+  Apartments, Penthouses, Villas and townhouses, Mansions, Commercial, Shops and retail, each with its
+  picture and line of copy from the design (three new pictures; new copy for Penthouses and Villas).
+- The thin bar under the cards now follows the scroll (95px marker, as in the design); before it was a
+  fixed drawing.
+
 ## v1.15.4 — 2026-12-07
 - Communities updated to the final list and order: Al Furjan, Um Fanain, Jebel Ali, Palm Jumeirah,
   Meydan – Riviera, Jumeirah Village Circle, Azizi Milan, Studio City, Dubai South – Azizi Venice,

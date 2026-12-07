@@ -7,20 +7,20 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.15.4"></script>
-  <script src="shared.js?v=1.15.4" defer></script>
-  <script src="wishlist.js?v=1.15.4" defer></script>
-  <script src="assistant.js?v=1.15.4" defer></script>
-  <script src="mnav.js?v=1.15.4" defer></script>
+  <script src="scale.js?v=1.15.5"></script>
+  <script src="shared.js?v=1.15.5" defer></script>
+  <script src="wishlist.js?v=1.15.5" defer></script>
+  <script src="assistant.js?v=1.15.5" defer></script>
+  <script src="mnav.js?v=1.15.5" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.15.4">
-  <link rel="stylesheet" href="wishlist.css?v=1.15.4">
-  <link rel="stylesheet" href="assistant.css?v=1.15.4">
-  <link rel="stylesheet" href="mobile.css?v=1.15.4">
+  <link rel="stylesheet" href="styles.css?v=1.15.5">
+  <link rel="stylesheet" href="wishlist.css?v=1.15.5">
+  <link rel="stylesheet" href="assistant.css?v=1.15.5">
+  <link rel="stylesheet" href="mobile.css?v=1.15.5">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -304,20 +304,33 @@
       </div>
       <div class="categories__list scroller" data-progress="catProgress">
         <article class="cat">
-          <div class="cat__media"><img src="assets/category-1.webp" alt=""></div>
+          <div class="cat__media"><img src="assets/category-1.webp" alt="" loading="lazy"></div>
           <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Apartments</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
         </article>
         <article class="cat">
-          <div class="cat__media cat__media--fill"><img src="assets/category-2.webp" alt=""></div>
-          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Penthouses</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
+          <div class="cat__media cat__media--fill"><img src="assets/category-2.webp" alt="" loading="lazy"></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Penthouses</h3><p class="body">Top-floor homes on the water at Palm Jumeirah and Dubai Islands.</p></div>
         </article>
         <article class="cat">
-          <div class="cat__media"><img src="assets/category-3.webp" alt=""></div>
-          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Villas and townhouses</h3><p class="body">Studios to multi-bedroom, in towers and low-rise buildings.</p></div>
+          <div class="cat__media"><img src="assets/category-3.webp" alt="" loading="lazy"></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Villas and townhouses</h3><p class="body">Three to six bedrooms in gated, landscaped clusters.</p></div>
+        </article>
+        <article class="cat">
+          <div class="cat__media"><img src="assets/category-4.webp" alt="" loading="lazy"></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Mansions</h3><p class="body">Large private homes for those who want space and privacy.</p></div>
+        </article>
+        <article class="cat">
+          <div class="cat__media"><img src="assets/category-5.webp" alt="" loading="lazy"></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Commercial</h3><p class="body">Offices and commercial buildings for businesses.</p></div>
+        </article>
+        <article class="cat">
+          <div class="cat__media"><img src="assets/category-6.webp" alt="" loading="lazy"></div>
+          <div class="cat__text"><h3 class="cat__title grad-text grad-cat">Shops and retail</h3><p class="body">Retail units for business owners, inside the communities.</p></div>
         </article>
       </div>
       <div class="progress cat__progress" id="catProgress">
-        <span class="rule progress__track"><img src="assets/category-progress.svg" alt=""></span>
+        <span class="rule progress__track"><img src="assets/progress-track.svg" alt=""></span>
+        <span class="rule progress__thumb"><img src="assets/progress-thumb.svg" alt=""></span>
       </div>
     </section>
 
@@ -483,7 +496,7 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.15.4"></script>
-  <script src="main.js?v=1.15.4"></script>
+  <script src="intro.js?v=1.15.5"></script>
+  <script src="main.js?v=1.15.5"></script>
 </body>
 </html>
