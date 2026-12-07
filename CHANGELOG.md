@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.13.9 — 2026-12-07
+- Venice banner: the next slide's photo no longer shows as a strip along the right edge of the
+  current slide. Each slide's photo is gently zoomed until it becomes active; the zoomed photo of
+  the next slide was spilling over its edge. Each slide now clips its own photo.
+
 ## v1.13.8 — 2026-12-07
 - Navbar on light backgrounds is now black (#1e1e1e) instead of blue: menu text, the Azizi logo,
   and the search, wishlist, call, WhatsApp and dropdown icons — on desktop and in the phone header.

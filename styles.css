@@ -794,3 +794,6 @@ html.slides-pinned .slides__track { scroll-snap-type: none; scroll-behavior: aut
 html.slides-pinned .slides__skip { display: inline-flex; position: absolute; right: 180px; top: calc(120px - var(--slTop, 0px)); z-index: 3; pointer-events: auto; transition: opacity .4s ease; }
 html.slides-pinned .slides__skip.is-done { opacity: 0; pointer-events: none; }
 .slides__skip .rule--line { display: block; width: 100%; }
+
+/* v1.13.9 — each slide clips its own photo, so the next slide's zoomed image never shows at the edge */
+.slide { overflow: hidden; }
