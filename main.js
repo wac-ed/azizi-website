@@ -784,26 +784,98 @@
   });
 })();
 
-/* About: the key figure under the photo changes every 4s, sliding in from the left, with a 4-part loader under it (only the current part fills) (only while the section is on screen) */
+/* About: the key figure under the photo changes every 4s, sliding in from the left, with a 4-part loader under it (only the current part fills) (only while the section is on screen).
+   Each figure has its own photo. The photo changes first, in strips: about 24 horizontal strips each grow the new
+   photo in from the left at their own moment, every strip's edge trailing a few fading blocks (a pixel-dissolve);
+   the new figure slides in as the photo lands. */
 (() => {
   const stat = document.querySelector('.about__stat'), label = document.querySelector('.about__stat-label');
   if (!stat || !label) return;
-  const STATS = [
-    ['45,000', '+', 'Homes handed over'],
-    ['150,000', '', 'Units under construction'],
-    ['34,000', '+', 'Homes in Azizi Venice, the largest community'],
-    ['725\u00a0M', '', 'Burj Azizi, under construction'],
+  const STATS = [   // figure, suffix, label, photo (sample photos for now)
+    ['45,000', '+', 'Homes handed over', 'about'],
+    ['150,000', '', 'Units under construction', 'category-5'],
+    ['34,000', '+', 'Homes in Azizi Venice, the largest community', 'venice-banner'],
+    ['725\u00a0M', '', 'Burj Azizi, under construction', 'burj-azizi'],
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = stat.querySelector('.n'), pl = stat.querySelector('.p');
   let i = 0, busy = false;
   const E = 'cubic-bezier(.22,1,.36,1)';
+
+  /* ---- the photo change ---- */
+  const media = stat.closest('.about__media') || stat.parentNode;
+  const photo = media.querySelector(':scope > img');
+  const ext = (photo.getAttribute('src').match(/\.(\w+)$/) || [, 'png'])[1];   // .png in the source, .webp when published
+  const pics = STATS.map(s => { const im = new Image(); im.decoding = 'async'; im.src = `assets/${s[3]}.${ext}`; return im; });
+  const canvas = document.createElement('canvas');
+  canvas.className = 'about__swap'; canvas.setAttribute('aria-hidden', 'true');
+  photo.after(canvas);
+  const ROWS = 24, TDUR = 1100;
+  // where the photo sits in the frame (it is wider and a little taller than the frame) and a "cover" fit inside that
+  const fit = (im, W, H) => {
+    const bx = -0.1648 * W, bw = 1.3295 * W, bh = 1.024 * H;
+    const s = Math.max(bw / im.naturalWidth, bh / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    return [bx + (bw - w) / 2, (bh - h) / 2, w, h];
+  };
+  let pi = 0;   // photo in view (the figure's index moves on before the photo does)
+  const swapPhoto = k => new Promise(done => {
+    const from = pics[pi], to = pics[k];
+    pi = k;
+    media.classList.toggle('is-dim', k !== 0);   // brighter photos get a little more shade under the figure
+    const ready = () => to.complete && to.naturalWidth && from.complete && from.naturalWidth;
+    if (!ready()) { photo.src = to.src; return done(); }
+    const r = media.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(media.clientWidth), H = Math.round(media.clientHeight);
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    const fa = fit(from, W, H), ta = fit(to, W, H);
+    const rowH = H / ROWS, B = W / 16;          // block size of the stepped trail
+    // every strip: its own start, its own trail of 2-4 fading blocks of 1-2 block widths
+    const rows = Array.from({ length: ROWS }, () => {
+      const nb = 2 + Math.floor(Math.random() * 3);
+      const trail = Array.from({ length: nb }, (_, j) => ({ w: B * (1 + Math.floor(Math.random() * 2)), a: 0.78 - j * (0.6 / nb) }));
+      return { d: Math.random() * 0.38, trail, len: trail.reduce((s, b) => s + b.w, 0) };
+    });
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const draw = t => {
+      ctx.globalAlpha = 1; ctx.drawImage(from, ...fa);
+      if (reduce) { ctx.globalAlpha = t; ctx.drawImage(to, ...ta); return; }
+      rows.forEach((row, r) => {
+        const p = ease(Math.max(0, Math.min(1, (t - row.d) / 0.62)));
+        const y = Math.floor(r * rowH), h = Math.ceil(rowH) + 1;
+        let x = Math.round((p * (W + row.len) - row.len) / (B / 2)) * (B / 2);   // the edge moves in half-block steps
+        ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, h); ctx.clip();
+        if (x > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, y, x, h); ctx.clip(); ctx.globalAlpha = 1; ctx.drawImage(to, ...ta); ctx.restore(); }
+        row.trail.forEach(b => {
+          if (x < W && x + b.w > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x, y, b.w, h); ctx.clip(); ctx.globalAlpha = b.a; ctx.drawImage(to, ...ta); ctx.restore(); }
+          x += b.w;
+        });
+        ctx.restore();
+      });
+    };
+    canvas.classList.add('is-on');
+    const t0 = performance.now(); let half = false;
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / TDUR);
+      draw(t);
+      if (!half && t >= 0.72) { half = true; done(); }       // the figure may come in as the photo lands
+      if (t < 1) return requestAnimationFrame(tick);
+      photo.src = to.src;
+      (photo.decode ? photo.decode() : Promise.resolve()).catch(() => {}).then(() => canvas.classList.remove('is-on'));
+      if (!half) done();
+    };
+    requestAnimationFrame(tick);
+  });
+
   function show(k) {
     busy = true;
+    const pic = swapPhoto(k);
     const els = [stat, label];
     const out = els.map((e, j) => e.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 0, transform: 'translate3d(18px,0,0)' }],
       { duration: 420, delay: j * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'both' }));
-    Promise.all(out.map(a => a.finished)).then(() => {
+    Promise.all([...out.map(a => a.finished), pic]).then(() => {
       const [num, plus, text] = STATS[k];
       n.textContent = num; pl.textContent = plus; label.textContent = text;
       const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translate3d(-28px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
@@ -814,7 +886,6 @@
   }
   /* the two rules under the figure become a 4-part loader: the current part fills over 4s, then the next figure comes */
   const DUR = 4000;
-  const media = stat.closest('.about__media') || stat.parentNode;
   const prog = document.createElement('div'); prog.className = 'about__prog'; prog.setAttribute('aria-hidden', 'true');
   const fills = STATS.map(() => { const seg = document.createElement('span'), f = document.createElement('i'); seg.append(f); prog.append(seg); return f; });
   media.append(prog);

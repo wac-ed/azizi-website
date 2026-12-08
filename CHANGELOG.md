@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.19.0 — 2026-12-08
+- About: the photo now changes with the key figure, one photo per figure (sample photos for now):
+  45,000 homes handed over (the About tower), 150,000 units under construction (a sample building),
+  34,000 homes in Azizi Venice (the Venice banner), 725 M Burj Azizi (the Burj Azizi photo).
+- The change is a strip transition after the reference poster: the photo is cut into 24 horizontal strips;
+  each strip grows the new photo in from the left at its own moment, its edge moving in steps and
+  trailing 2 to 4 blocks of the new photo at fading strength, so the edge looks ragged and pixelated
+  (about 1.1s, a new random pattern every time). The old figure fades out as the strips start; the new
+  figure slides in as the photo lands. Reduced motion: a plain fade.
+- The brighter photos get a little more shade under the figure so it stays readable; the original
+  About photo keeps its look.
+
 ## v1.18.1 — 2026-12-08 (code clean-up, no visible change)
 - Removed CSS that nothing on the site uses any more: 79 rules for elements that no longer exist
   (old project-page layout, old Venice dividers and marks, old filter menus, earlier Ask Azizi parts),
