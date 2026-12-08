@@ -3,7 +3,7 @@
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
 ## v1.18.1 — 2026-12-08 (code clean-up, no visible change)
-- Removed CSS that nothing on the site uses any more: 116 rules for elements that no longer exist
+- Removed CSS that nothing on the site uses any more: 79 rules for elements that no longer exist
   (old project-page layout, old Venice dividers and marks, old filter menus, earlier Ask Azizi parts),
   19 rules that a later rule for the same element fully replaced, and the replaced lines inside 56 more.
 - Removed JavaScript that nothing calls: the old Venice "settle" move and its timers, an unused filter
