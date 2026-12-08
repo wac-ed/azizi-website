@@ -149,11 +149,6 @@
     submitLabel.textContent = view === 'search' || !q ? 'Search' : kind === 'ai' ? 'Ask AI' : kind === 'place' ? 'View' : 'Search';   // at rest it reads “Search”, as in Figma   // at rest it reads “Search”, as in Figma
   };
 
-  const showNote = (main, small) => {
-    panel.replaceChildren(group(null, [Object.assign(el('p', 'panel__note', main), {}), ]));
-    panel.querySelector('.panel__note').append(el('small', null, small));
-    items = []; openPanel();
-  };
   /* Both actions open the results page. The question travels in window.name (works inside sandboxed frames)
      and sessionStorage (if allowed). */
   const goResults = (q, mode) => {
@@ -375,20 +370,6 @@
     if (fv.waterfront) u.set('wf', '1'); if (fv.metro) u.set('metro', '1');
     window.location.href = `search.html${u.toString() ? `?${u}` : ''}`;
   }
-  function filterQuery() {
-    const p = [];
-    if (fv.beds === 0) p.push('studio'); else if (fv.beds != null) p.push(`${fv.beds} bedroom`);
-    p.push(fv.type === 'villa' ? 'villa' : fv.type === 'apartment' ? (fv.beds == null ? 'apartments' : 'apartment') : (fv.beds == null ? 'homes' : 'home'));
-    if (fv.area) p.push(`in ${fv.area}`);
-    if (fv.price) p.push(`under AED ${fv.price}`);
-    const extra = [];
-    if (fv.handover === 'ready') extra.push('ready to move'); else if (fv.handover) extra.push(`handed over by ${fv.handover}`);
-    if (fv.waterfront) extra.push('waterfront');
-    if (fv.metro) extra.push('near the metro');
-    let q = p.join(' ');
-    if (extra.length) q += `, ${extra.join(', ')}`;
-    return q.charAt(0).toUpperCase() + q.slice(1);
-  }
   paintFilters();
   paint();
 
@@ -462,9 +443,8 @@
     }
   })();
 
-  /* Venice slider: on desktop the banner holds on screen and scrolling moves through its slides.
-     When scrolling stops it always settles on one full slide: past 60% of the way to the next one
-     it finishes the move, otherwise it eases back. A Skip link jumps to the next section. */
+  /* Venice slider: on desktop the banner holds on screen and each scroll moves one slide on; the next
+     slide wipes in from the right and its details follow. A Skip link jumps to the next section. */
   const slidesPinned = () => root.classList.contains('slides-pinned');
   (() => {
     const pin = document.getElementById('slidesPin');
@@ -472,9 +452,8 @@
     const skip = document.getElementById('slidesSkip');
     if (!pin || !track) return;
     const PER = 1080;            // scroll distance per slide change (about one screen)
-    const SNAP = 0.6;            // share of the way to the next slide that commits the move
-    const IDLE = 110, DUR = 480; // ms without scrolling before settling; settle duration
-    let on = false, raf = 0, n = 0, D = 0, idle = 0, anim = 0, lastY = window.scrollY, dir = 1;
+    let on = false, raf = 0, n = 0, D = 0, anim = 0;
+    let cur = -1, wipeT = 0, swapT = 0;   // slide in view; timers for the wipe shadow and the panel swap
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
     const easeIO = t => 1 - Math.pow(1 - t, 3);   // starts at once, lands softly
     const slTop = () => parseFloat(root.style.getPropertyValue('--slTop')) || 0;
@@ -492,12 +471,9 @@
       root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
       update();
     };
-    /* v1.17.0: while held, slides no longer slide across. They sit on top of each other and the next
-       one wipes in from the right edge over the current one (scrolling back wipes it away again),
-       a timed move like the Joyalukkas cards, turned sideways */
-    let cur = -1, wipeT = 0, swapT = 0;
-    /* each slide is a project: its name, community, price and handover go into the text panel, which
-       fades out upward and the new lines rise in, one after another, while the picture wipes across */
+    /* Each slide is a project. While held, the slides sit on top of each other and the next one wipes
+       in from the right over the current one (scrolling back wipes it away again). The panel (logo,
+       details, links, heart) fades out at once and comes back, line by line, once the picture has landed. */
     const info = pin.querySelector('.slides__info');
     const q = c => info && info.querySelector(c);
     const fill = id => {
@@ -516,14 +492,14 @@
       const id = slide && slide.dataset.pj;
       if (!id || !info) return;
       clearTimeout(swapT);
-      const sec = pin.querySelector('.slides');   // v1.17.6: the whole panel swaps (logo, text, links, heart), not just the text
+      const sec = pin.querySelector('.slides');
       if (!animate || reduce) { fill(id); sec.classList.remove('is-out', 'is-in'); return; }
       sec.classList.remove('is-in'); sec.classList.add('is-out');
       swapT = setTimeout(() => {
         fill(id);
         sec.classList.remove('is-out'); sec.classList.add('is-in');
         swapT = setTimeout(() => sec.classList.remove('is-in'), 1100);
-      }, 860);   // v1.17.5: the picture wipes across first; the new text comes in once it has landed
+      }, 860);   // after the picture has wiped across
     };
     const show = idx => {
       if (idx === cur) return;
@@ -563,40 +539,19 @@
       };
       anim = requestAnimationFrame(step);
     };
-    const settle = () => {
-      idle = 0;
-      if (!on || anim) return;
-      const y = progress();
-      if (y <= 1 || y >= D - 1) return;           // outside the banner, or already on an end slide
-      const i = Math.floor(y / PER), f = y / PER - i;
-      if (f < 0.002 || f > 0.998) return;          // already on a full slide
-      const target = dir > 0 ? (f >= SNAP ? i + 1 : i) : (f <= 1 - SNAP ? i : i + 1);
-      glide(pageYFor(target * PER), DUR);
-    };
-    window.addEventListener('scroll', () => {
-      if (!raf) raf = requestAnimationFrame(update);
-      if (anim) return;
-      const y = window.scrollY;
-      if (y !== lastY) dir = y > lastY ? 1 : -1;
-      lastY = y;
-      // (v1.17.0: no settling: each slide change plays out on its own)
-    }, { passive: true });
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev =>
       window.addEventListener(ev, e => {
         if (e.type === 'wheel' && on) return;          // while held, the wheel is handled below (one slide per scroll)
-        if (anim) { stop(); lastY = window.scrollY; }
+        if (anim) stop();
       }, { passive: true }));
     if (skip) skip.addEventListener('click', e => {
       e.preventDefault();
-      clearTimeout(idle);
       const next = pin.nextElementSibling;
       const to = next ? window.scrollY + next.getBoundingClientRect().top : pageYFor(D) + 1;
       glide(to, 1100);
     });
-    /* one slide per scroll: inside the held slider the wheel moves exactly one slide per gesture, and
-       glides the page to that slide's place while the wipe plays; a flick never skips a slide.
-       At the first slide (scrolling up) and the last (scrolling down) the wheel is let through. */
-    // phones and small screens (not held): the text follows the swiped or autoplayed slide too
+    // phones and small screens (not held): the panel follows the swiped or autoplayed slide too
     let tT = 0;
     track.addEventListener('scroll', () => {
       if (on) return;
@@ -606,6 +561,10 @@
         if (i !== cur && track.children[i]) { swapInfo(track.children[i], cur >= 0); cur = i; }
       }, 140);
     }, { passive: true });
+    /* One slide per scroll: inside the held slider the wheel moves exactly one slide per gesture and glides
+       the page to that slide's place while the wipe plays, so a flick never skips a slide. A flick that
+       would carry the page into the slider stops on its first slide (from above) or last (from below);
+       a fresh scroll at either end lets the page carry on. */
     let lock = 0, lastWheel = 0, lastAbs = 0, gestureUsed = false;
     window.addEventListener('wheel', e => {
       if (!on || n < 2 || e.ctrlKey) return;
@@ -618,8 +577,6 @@
       if (!d) return;
       const sy = window.AZSmooth ? window.AZSmooth.target() : window.scrollY, top = pageYFor(0), bottom = pageYFor(D);   // with smooth scroll on, where the page is heading
       const step = (idx, to, ms) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms); };
-      // v1.17.4: a flick that would carry the page into the slider stops on its first slide (from above)
-      // or its last slide (from below), instead of rushing past it
       if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 380); }
       if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return step(n - 1, bottom, 380); }
       const y = progress();
@@ -725,7 +682,7 @@
       heads.forEach(h => {
         const r = h.getBoundingClientRect();
         if (r.top > window.innerHeight || r.bottom < -200) return;      // off screen: nothing to do
-        // v1.17.8: take over the heading's opacity only once its rise-in has finished, so the two never fight
+        // take over the heading's opacity only once its rise-in has finished, so the two never fight
         if (!h.classList.contains('x-ready')) {
           if (h.classList.contains('reveal') && !h.classList.contains('in')) return;
           if (!h._xr) h._xr = setTimeout(() => { h.classList.add('x-ready'); if (!raf) raf = requestAnimationFrame(paint); }, h.classList.contains('reveal') ? 1400 : 0);

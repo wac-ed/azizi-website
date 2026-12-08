@@ -1,4 +1,4 @@
-/* Motion add-on (v1.16.0): depth while scrolling (parallax) and cards that lean with scroll speed.
+/* Motion add-on (v1.16.0): depth while scrolling (parallax) and cards in the Possibilities strip that lean with scroll speed.
    Self-contained: remove the motion.js and motion.css lines from index.html to take it out.
    Add ?motion=off to the address to compare without it. Off for people who ask for reduced motion. */
 (() => {
@@ -50,7 +50,7 @@
   /* ---------- 6. Lean: pictures in a moving row tilt a little with its speed, then ease back ---------- */
   const MAX = 3;          // degrees at full speed
   const PER = 0.9;        // degrees per (px per ms) of row speed
-  const rows = [...document.querySelectorAll('.possibilities .cards')   /* v1.17.3: not on the categories row */].map(row => ({
+  const rows = [...document.querySelectorAll('.possibilities .cards')].map(row => ({
     row, media: [...row.querySelectorAll('.card__media')], last: row.scrollLeft, t: performance.now(), want: 0, now: 0,
   }));
   rows.forEach(r => r.media.forEach(m => m.classList.add('mx-lean')));

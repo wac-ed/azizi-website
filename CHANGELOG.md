@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.18.1 — 2026-12-08 (code clean-up, no visible change)
+- Removed CSS that nothing on the site uses any more: 116 rules for elements that no longer exist
+  (old project-page layout, old Venice dividers and marks, old filter menus, earlier Ask Azizi parts),
+  19 rules that a later rule for the same element fully replaced, and the replaced lines inside 56 more.
+- Removed JavaScript that nothing calls: the old Venice "settle" move and its timers, an unused filter
+  sentence builder, an unused note panel, an unused calculation in the investment section.
+- Removed 11 picture files nothing refers to (old card logos, old slide-1, Venice dividers and marks).
+- Tidied code comments: version labels removed (the history lives here), outdated descriptions updated.
+- Checked: every page on desktop and phone looks the same as before (screenshot comparison), and the
+  Venice slider, categories, Skip links, community links, search filter, wishlist, Ask Azizi, project
+  page and phone swipe all still work, with no errors.
+
 ## v1.18.0 — 2026-12-07 (smooth scroll add-on)
 - New, self-contained add-on `smooth.js` (one line in index.html; delete it to remove, or add
   `?smooth=off` to compare). Every mouse-wheel and trackpad scroll on the home page now glides towards

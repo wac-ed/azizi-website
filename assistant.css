@@ -81,7 +81,7 @@ body.aza-lock { overflow: hidden; }
 .aza__sub { margin-top: 6px; font-size: 13px; color: #8e8176; }
 .aza__x { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid #d6c8ba; display: grid; place-items: center; font-size: 14px; color: #3a2f26; }
 .aza__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 36px; display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth; }
-.aza-earlier { align-self: center; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #b3a596; }
+
 .aza-msg { max-width: 92%; animation: azaIn .45s var(--aza-ease) both; }
 .aza-msg--user { align-self: flex-end; padding: 10px 16px; border-radius: 16px 16px 4px 16px; background: #2a211b; color: #f3ece5; }
 .aza-msg--user .aza-p { color: inherit; font-size: 15px; line-height: 22px; }
@@ -135,9 +135,6 @@ html.ph body:has(.aza-mbar) .page { padding-bottom: 76px; }
 @media (prefers-reduced-motion: reduce) {
   .aza, .aza-dim, .aza-fab, .aza-mbar, .aza-msg, .aza-flow, .turn__reply { transition: none !important; animation: none !important; }
 }
-
-.aza-msg--ai.aza-msg--past > .aza-p { color: #8e8176; font-size: 14px; }
-.aza-msg--user.aza-msg--past { opacity: .75; }
 
 /* results page bottom bar: "Try" (refine) and "Ask" (questions) rows */
 .dock__chips:has(.dock__row) { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; }

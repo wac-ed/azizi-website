@@ -130,7 +130,6 @@ window.AZ = (() => {
     const out = [unitChips(p, st, redraw)];
     const u = unitOf(p, st);
     st.yieldPct = st.yieldPct || 7;
-    const annual = u.price * st.yieldPct / 100;
     const figs = el('div', 'hp__figs');
     const fig = (l, v, s) => { const d = el('div', 'hp__fig'); d.append(lab(l), el('b', null, v), el('small', null, s)); return d; };
     figs.append(fig('Total Purchase Cost', aed(u.price * (1 + DLD)), 'Price + 4% registration fee'),

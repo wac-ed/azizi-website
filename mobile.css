@@ -26,20 +26,17 @@ html.ph .about__copy .h-display { position: static; width: auto; transform: none
 
 /* ---------- 1. Hero: one full screen, search at the thumb ---------- */
 html.ph .hero { height: 100vh; height: 100svh; min-height: 560px; }
-html.ph .hero__title { left: 50%; bottom: calc(150px + var(--safe-b)); width: 300px; font-size: 46px; line-height: 46px; }
+html.ph .hero__title { left: 50%; bottom: calc(150px + var(--safe-b)); font-size: 46px; line-height: 46px; }
 html.ph .hero__scroll, html.ph .hero__scroll-line { display: none; }
 html.ph .hero__orb { left: auto; right: -40px; top: auto; bottom: calc(60px + var(--safe-b)); width: 200px; height: 200px; opacity: .7; }
-html.ph .search {
-  left: 12px; right: 12px; top: auto; bottom: calc(16px + var(--safe-b)); transform: none;
-  gap: 8px; padding: 8px; border-radius: 14px; justify-content: stretch;
-}
+html.ph .search { left: 12px; right: 12px; top: auto; bottom: calc(16px + var(--safe-b)); transform: none; gap: 8px; justify-content: stretch; }
 html.ph .modepill { height: 42px; padding: 3px; }
 html.ph .modepill__opt { width: 34px; }
 html.ph .search__field, html.ph .search__field.search__field { flex: 1 1 auto; width: auto; min-width: 0; height: 42px; overflow: hidden; }
 html.ph .search__field input { font-size: 16px; }
 html.ph .search__ghost { font-size: 15px; }
-html.ph .search__hint { display: none; }
-html.ph .btn-search { height: 42px; min-width: 0; padding: 0 14px; border-radius: 10px; font-size: 11px; letter-spacing: 1.4px; }
+
+html.ph .btn-search { height: 42px; min-width: 0; font-size: 11px; letter-spacing: 1.4px; }
 html.ph .panel { left: 0; right: 0; max-height: calc(100svh - 200px); border-radius: 14px; padding: 8px; }
 html.ph .opt { padding: 12px 10px; font-size: 15px; }
 html.ph .opt__key { display: none; }
@@ -50,10 +47,10 @@ html.ph .chip { height: 36px; }
 html.ph .about { height: auto; padding: 72px var(--pad) 64px; }
 html.ph .about__glow { top: 30%; left: -50%; width: 200%; height: auto; }
 html.ph .about__media { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 620 / 801; }
-html.ph .about__stat { left: 20px; top: auto; bottom: 70px; width: auto; }
+html.ph .about__stat { left: 20px; top: auto; }
 html.ph .about__stat .n { font-size: 48px; }
 html.ph .about__stat .p { font-size: 30px; }
-html.ph .about__stat-label { left: 24px; top: auto; bottom: 48px; width: auto; }
+html.ph .about__stat-label { width: auto; }
 html.ph .about__line-accent { left: 20px; top: auto; bottom: 30px; width: 48px; }
 html.ph .about__line { left: 80px; right: 20px; top: auto; bottom: 30px; width: auto; }
 html.ph .about__copy { margin-top: 40px; gap: 28px; }
@@ -67,10 +64,9 @@ html.ph .poss__line { position: static; transform: none; white-space: normal; te
 html.ph .poss__line--2 { margin-top: 2px; }
 html.ph .poss__body { margin: 28px var(--pad) 0; gap: 24px; }
 html.ph .cards { position: static; margin-top: 44px; width: 100%; gap: 12px; padding: 0 var(--pad); scroll-padding: 0 var(--pad); scroll-snap-type: x mandatory; scroll-behavior: auto; }
-html.ph .card { flex: 0 0 78%; scroll-snap-align: start; }
-html.ph .card__media { width: 100%; height: auto; aspect-ratio: 543 / 711; }
-html.ph .card__logo { left: 20px; bottom: 20px; width: 84px; height: auto; }
-html.ph .card__label { margin-top: 14px; }
+html.ph .card { scroll-snap-align: start; }
+html.ph .card__media { width: 100%; height: auto; }
+
 html.ph .progress { position: relative; }
 html.ph .cards__progress, html.ph .cat__progress { left: auto; top: auto; margin: 28px var(--pad) 0; width: auto; }
 html.ph .progress__thumb { width: 64px; }
@@ -79,7 +75,7 @@ html.ph .progress__thumb { width: 64px; }
 html.ph .slides { height: 78svh; min-height: 520px; }
 html.ph .slide { flex: 0 0 100%; height: 100%; }
 html.ph .slides__track { scroll-behavior: auto; }
-html.ph .slides__divider, html.ph .slides__mark { display: none; }
+html.ph .slides__divider { display: none; }
 html.ph .slides__loc  { left: var(--pad); top: auto; bottom: 122px; width: auto; }
 html.ph .slides__name { left: var(--pad); top: auto; bottom: 76px; width: auto; font-size: 34px; line-height: 36px; }
 html.ph .slides__from { left: auto; right: var(--pad); top: auto; bottom: 122px; width: auto; text-align: right; }
@@ -125,7 +121,6 @@ html.ph .invest__list li { font-size: 15px; line-height: 22px; }
 html.ph .lifestyle { height: auto; padding: 56px var(--pad); }
 html.ph .lifestyle__img { position: static; width: 100%; height: auto; aspect-ratio: 1558 / 872; }
 html.ph .scene { height: 75vw; }
-html.ph .softblock { height: 96px; }
 
 /* ==========================================================================
    Results page (ai.html) and project page (project.html)
@@ -221,7 +216,7 @@ html.ph .hp__body { padding: 22px var(--pad) 28px; }
 html.ph .hp__figs, html.ph .hp__ways { grid-template-columns: 1fr; }
 html.ph .hp__fig b { font-size: 26px; line-height: 30px; }
 html.ph .hp__facts th { width: 120px; }
-html.ph .hp__jump { flex-wrap: wrap; gap: 14px 24px; }
+
 html.ph .hp__foot { padding: 12px var(--pad) calc(12px + var(--safe-b)); gap: 14px; }
 html.ph .hp__foot .hp__btn--solid { min-width: 0; flex: 1; padding: 0 16px; }
 html.ph .hp-toast { top: 70px; max-width: calc(100vw - 32px); }
@@ -235,18 +230,11 @@ html.ph .ri__how { flex-wrap: wrap; }
 html.ph .ri__send { align-self: stretch; justify-content: center; }
 
 /* project page */
-html.ph .pj__hero { height: 70svh; min-height: 460px; }
-html.ph .pj__back { left: var(--pad); top: 20px; }
-html.ph .pj__heroText { left: var(--pad); right: var(--pad); bottom: 112px; max-width: none; gap: 10px; }
-html.ph .pj__name { font-size: 40px; line-height: 42px; }
-html.ph .pj__facts { font-size: 14px; }
-html.ph .pj__price { left: var(--pad); right: var(--pad); bottom: 28px; align-items: flex-start; text-align: left; flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
-html.ph .pj__priceVal { font-size: 26px; line-height: 30px; }
+
 html.ph .pj__wrap { display: flex; flex-direction: column; gap: 40px; padding: 32px var(--pad) 64px; }
-html.ph .pj__aside { position: static; order: -1; }
-html.ph .pj__main { min-width: 0; }
+
 html.ph .pj__card { padding: 22px; }
-html.ph .pj__sec + .pj__sec { margin-top: 56px; padding-top: 56px; }
+html.ph .pj__sec + .pj__sec { margin-top: 56px; }
 html.ph .pj__h { font-size: 30px; line-height: 34px; }
 html.ph .pj__intro { font-size: 16px; line-height: 25px; }
 html.ph .pj__foot { padding: 32px var(--pad) calc(48px + var(--safe-b)); }
@@ -255,7 +243,6 @@ html.ph .pj__foot { padding: 32px var(--pad) calc(48px + var(--safe-b)); }
 @media (hover: none) {
   html.ph .card:hover .card__media > img:first-child, html.ph .cat:hover .cat__media img, html.ph .home:hover .home__media img { transform: none; }
 }
-html.ph .pj__aside, html.ph .pj__main { width: 100%; }
 
 /* project page v2 on phones */
 html.ph .pj { padding-top: 0; }
@@ -271,7 +258,7 @@ html.ph .pj__titleSide, html.ph .pj__from { align-items: flex-start; }
 html.ph .pj__from b { font-size: 30px; line-height: 34px; }
 html.ph .pj__actions { flex-wrap: wrap; width: 100%; }
 html.ph .pj__actions .hp__btn { flex: 1 1 100%; justify-content: center; }
-html.ph .pj__quick { gap: 18px; flex-wrap: wrap; }
+
 html.ph .pj__strip { grid-template-columns: 1fr 1fr; margin: 0 var(--pad); }
 html.ph .pj__strip > div, html.ph .pj__strip > div:first-child { padding: 18px 0; border-left: 0; }
 html.ph .pj__strip > div:nth-child(even) { padding-left: 16px; border-left: 1px solid #e6ddd4; }
@@ -324,15 +311,14 @@ html.ph .sf__div { margin: 0 -18px; width: 34px; }
 html.ph .sf-menu { left: 0 !important; right: 0; min-width: 0; max-height: 50svh; border-radius: 14px; }
 html.ph .sf-opt { height: 44px; font-size: 15px; }
 
-/* v1.9.3 — Advanced filters as a bottom sheet on phones */
+/* Advanced filters as a bottom sheet on phones */
 html.ph .sf-adv { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 88svh; border-radius: 22px 22px 0 0; border-bottom: 0; z-index: 1000; box-shadow: 0 -20px 60px rgba(0,0,0,.5); translate: 0 40px; scale: 1; }
 html.ph .sf-adv.is-open { translate: 0 0; }
 html.ph .sf-adv__head { padding: 18px 16px 4px 20px; }
 html.ph .sf-adv__close { width: 40px; height: 40px; }
-html.ph .sf-adv__body { padding: 4px 20px 20px; }
+
 html.ph .sf-adv__grid { grid-template-columns: 1fr; }
-html.ph .sf-adv__group { margin-top: 18px; }
-html.ph .sf-chip { height: 36px; padding: 0 14px; font-size: 13px; }
+
 html.ph .sf-adv__foot { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
 html.ph .sf-adv__acts { justify-content: space-between; }
 html.ph .sf-adv__go { display: inline-block; flex: 1; }
@@ -342,12 +328,12 @@ html.ph .sf-adv__group[data-k="type"] { order: 1; } html.ph .sf-adv__group[data-
 html.ph .sf-adv__group[data-k="price"] { order: 3; } html.ph .sf-adv__group[data-k="handover"] { order: 4; }
 html.ph .sf-adv__group[data-k="must"] { order: 5; }
 
-/* v1.9.6 — Advanced filters on phones: smaller pills, more space */
+/* Advanced filters on phones: smaller pills, more space */
 html.ph .sf-adv__body { padding: 4px 20px 28px; }
 html.ph .sf-adv__group { margin-top: 28px; }
 html.ph .sf-chip { height: 30px; padding: 0 13px; font-size: 12.5px; }
 
-/* v1.10.0 — property search page on phones */
+/* property search page on phones */
 html.ph body.sr-page { padding-top: 56px; }
 html.ph .sr { width: 100%; padding: 0 18px; }
 html.ph .sr__head { padding-top: 22px; }
@@ -373,7 +359,7 @@ html.ph .sr__map svg { height: 360px; object-fit: cover; }
 html.ph .sf-adv.sr-adv { left: 0; right: 0; top: auto; bottom: 0; width: auto; translate: 0 40px; zoom: 1 !important; max-height: 88svh; }
 html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }
 
-/* v1.11.0 — home intro on phones: a smaller logo */
+/* home intro on phones: a smaller logo */
 html.ph .intro__logo { width: 230px; height: 50px; }
 html.ph .about__stat { width: auto; }
 html.ph .about__stat-label { right: 20px; }
@@ -382,21 +368,21 @@ html.ph .about__stat-label { top: calc(100% - 78px); bottom: auto; }
 html.ph .about__stat-label { left: 20px; padding: 0; }
 html.ph .about__prog { left: 20px; right: 20px; top: auto; bottom: 30px; gap: 8px; }
 
-/* ============ v1.13.0 — new home sections on phones ============ */
+/* ============ new home sections on phones ============ */
 html.ph .card { flex: 0 0 82%; }
 html.ph .card__media { aspect-ratio: 771 / 711; }
 html.ph .card__label { margin-top: 16px; gap: 12px; white-space: normal; }
 html.ph .card__icon { height: 34px; }
 html.ph .slides, html.ph .slide { height: 78svh; min-height: 520px; }
-html.ph .slides__info { left: var(--pad); right: var(--pad); bottom: 28px; flex-direction: column; gap: 18px; }
+
 html.ph .slides__logo { align-self: flex-start; width: 104px; height: auto; margin: 0; }
-html.ph .slides__cols { flex: none; gap: 20px; }
+
 html.ph .slides__col--name { padding-top: 18px; gap: 18px; }
 html.ph .slides__col--price { flex: 0 0 44%; padding-top: 16px; gap: 14px; }
 html.ph .slides__col--name .slides__name { font-size: 26px; margin-top: -8px; }
 html.ph .slides__col--price .slides__price { font-size: 20px; margin-top: -4px; }
 html.ph .slides__ctas { gap: 18px; }
-html.ph section.slides > .wlh--slide { left: auto; right: var(--pad); top: 76px; bottom: auto; }
+
 html.ph .burj__copy { top: auto; }
 
 html.ph .gallery { height: auto; padding: 64px var(--pad) 56px; }
@@ -431,7 +417,7 @@ html.ph .post__img { height: auto; aspect-ratio: 456 / 256; }
 html.ph .post__title { width: auto; }
 html.ph .journal__progress { position: relative; left: auto; top: auto; margin: 28px var(--pad) 0; width: auto; transform: none; }
 
-html.ph .scene.book { height: auto; padding: 150px var(--pad) 48px; background: #1e1a16; }
+html.ph .scene.book { height: auto; padding: 150px var(--pad) 48px; }
 html.ph .scene.book .scene__img { top: 0; height: 100%; object-fit: cover; object-position: 50% 96%; }
 html.ph .book__copy { position: relative; left: auto; top: auto; width: auto; height: auto; }
 html.ph .book__title { width: auto; font-size: 40px; line-height: 42px; }
@@ -464,18 +450,18 @@ html.ph .foot__legal a { font-size: 12px; }
 html.ph .scene.book { padding-top: 190px; background: linear-gradient(180deg, #fff 0, #b49a85 40px, #5a4334 110px, #241e19 170px, #1e1a16 100%); }
 html.ph .scene.book .scene__img { display: none; }
 
-/* v1.13.2 — possibilities arrows and the Venice slider wrapper on phones */
+/* possibilities arrows and the Venice slider wrapper on phones */
 html.ph .slides-pin > section { width: 100%; zoom: 1 !important; }
 html.ph .poss__arrows { position: static; justify-content: flex-end; gap: 10px; margin: 16px var(--pad) 0; }
 html.ph .poss__arrow { width: 44px; height: 44px; }
 
-/* v1.14.0 — Venice banner info row on phones */
-html.ph .slides__info { left: var(--pad); right: var(--pad); top: auto; bottom: 28px; width: auto; height: auto; display: flex; flex-direction: column; gap: 18px; }
+/* Venice banner info row on phones */
+html.ph .slides__info { left: var(--pad); right: var(--pad); top: auto; bottom: 28px; width: auto; height: auto; display: flex; }
 html.ph .slides__info .slides__logo, html.ph .slides__info .slides__col { position: static; }
 html.ph .slides__info .slides__logo { width: 104px; height: auto; }
 html.ph .slides__vline { display: none; }
 html.ph .slides__info .slides__col--name, html.ph .slides__info .slides__col--price { width: auto; }
-html.ph .slides__info .slides__col--name .slides__name { font-size: 26px; line-height: 32px; }
+
 html.ph .slides__info .slides__col--price .slides__price { font-size: 20px; line-height: 24px; }
 html.ph .slides__info .slides__handover, html.ph .slides__info .slides__col--price .slides__cta { margin-top: 14px; }
 html.ph section.slides > .wlh--slide { left: auto; right: var(--pad); top: 76px; bottom: auto; }
@@ -483,17 +469,17 @@ html.ph .slides__info { flex-direction: row; align-items: flex-end; justify-cont
 html.ph .slides__info .slides__logo { display: none; }
 html.ph .slides__info .slides__col--name .slides__name { font-size: 24px; line-height: 28px; }
 html.ph .slides__info .slides__col--name .slides__cta { margin-top: 14px; }
-html.ph .location__arrow { opacity: .55; transform: none; width: 18px; height: 18px; } /* v1.15.2: phones have no hover, so the arrow always shows */
+html.ph .location__arrow { opacity: .55; transform: none; width: 18px; height: 18px; } /* phones have no hover, so the arrow always shows */
 
-/* v1.15.4: landmark row under the communities */
+/* landmark row under the communities */
 html.ph .location__list li.location__landmark { margin-top: 8px; padding-top: 18px; }
 html.ph .location__list li.location__landmark::before { font-size: 12px; margin-bottom: 8px; }
 
-/* v1.15.6: categories end card on phones */
+/* categories end card on phones */
 html.ph .cat-pin > section { width: 100%; zoom: 1 !important; }
 html.ph .cat__cta { height: auto; aspect-ratio: 456 / 573; gap: 22px; padding: 0 12px; }
 html.ph .cat__cta-title { font-size: 32px; line-height: 36px; }
 
-/* v1.17.2: Venice-slider logo slot (Venice logo or Azizi wordmark) on phones */
+/* Venice-slider logo slot (Venice logo or Azizi wordmark) on phones */
 html.ph .slides__logos { position: relative; left: auto; top: auto; width: 104px; height: 77px; flex: none; }
 html.ph .slides__info .slides__logos .slides__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
