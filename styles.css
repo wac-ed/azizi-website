@@ -946,3 +946,19 @@ section.slides > .wlh--slide { display: none; }   /* the Figma panel has no hear
 .foot__legal a { font-size: 12.5px; color: rgba(0,0,0,.6); }
 .foot__legal a:hover { color: #000; }
 html.ph .book__title { white-space: normal; }
+
+/* ---------- Figma 238:2609 update (v1.21.0): square buttons, fields and cards; footer columns; booking column ---------- */
+.hero .search { width: 1242px; box-sizing: border-box; border-radius: 0; }
+.hero .search__swap { flex: 1 1 auto; width: auto; min-width: 0; }
+.hero .btn-search, .hero .modepill, .hero .modepill::before, .hero .modepill__opt { border-radius: 0; }
+.page .btn-pill, .burj__rotate, .book__card, .book__tabs, .book__tab, .book__go, .foot__btn, .foot__row { border-radius: 0; }
+.book__copy { top: 457px; }
+.book__wa { margin-top: 0; position: absolute; top: 184px; left: 0; }
+.book__contact { top: 795px; }
+.foot__btns { left: 1222px; width: 518px; }
+.foot__btn { width: auto; flex: 1; }
+.foot__cols { width: 988px; }
+.foot__col { width: auto; flex: 1; }
+.foot__news { left: 1221px; width: 519px; }
+.foot__social { left: 1221px; }
+.foot__top { display: none; }   /* hidden in the design (opacity 0); the code stays */

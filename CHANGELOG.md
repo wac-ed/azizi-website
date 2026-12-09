@@ -2,6 +2,20 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.21.0 — 2026-12-09 (latest Figma update of the home page)
+- Square corners throughout, as in the updated Figma: the hero search bar and its AI / Search switch,
+  Rotate 360°, View all properties, View full gallery, Chat on WhatsApp, Register interest, the booking
+  card, its tabs and Request a call back, the footer buttons and the newsletter field. Round avatars,
+  social icons and the newsletter arrow stay round.
+- Hero search bar is wider (1242 px), as in Figma.
+- Book a visit: the left column is re-spaced (heading lower, contact details closer under it).
+- Footer: new columns — Explore (Communities, Properties, Retail, Best seller, New launches, Virtual tour),
+  Services (Handover procedure, Online payment, Invest with Azizi, Book appointment, Broker academy,
+  Partner registration) and Company (About, Delivered projects, Media, Careers, Leadership, Site map);
+  newsletter text "Announce launches and release dates early."; shorter legal link names.
+  Move Top is hidden, as it is in the design (its code is kept).
+- Everything else on the page already matched the latest Figma.
+
 ## v1.20.0 — 2026-12-09 (home page updated to the latest Figma design)
 Design only: links, search, filters, sliders, wishlist, Ask Azizi and the booking confirmation work as before.
 - Hero: new photo and title "Where Dubai's Future Meets the Sky"; New Launches added to the menu.
