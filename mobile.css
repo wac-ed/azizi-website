@@ -75,7 +75,6 @@ html.ph .progress__thumb { width: 64px; }
 html.ph .slides { height: 78svh; min-height: 520px; }
 html.ph .slide { flex: 0 0 100%; height: 100%; }
 html.ph .slides__track { scroll-behavior: auto; }
-html.ph .slides__divider { display: none; }
 html.ph .slides__loc  { left: var(--pad); top: auto; bottom: 122px; width: auto; }
 html.ph .slides__name { left: var(--pad); top: auto; bottom: 76px; width: auto; font-size: 34px; line-height: 36px; }
 html.ph .slides__from { left: auto; right: var(--pad); top: auto; bottom: 122px; width: auto; text-align: right; }
@@ -84,11 +83,6 @@ html.ph .slides__cta { left: var(--pad); top: auto; bottom: 30px; }
 
 /* ---------- 4b. Burj Azizi ---------- */
 html.ph .burj { height: auto; padding: 64px var(--pad); }
-html.ph .burj__bar { display: none; }
-html.ph .burj__media { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 620 / 801; }
-html.ph .burj__logo { left: 29.4%; top: 9.9%; width: 45.3%; height: auto; }
-html.ph .burj__line-accent { left: 20px; top: auto; bottom: 30px; width: 48px; }
-html.ph .burj__line { left: 80px; right: 20px; top: auto; bottom: 30px; width: auto; }
 html.ph .burj__copy { margin-top: 40px; gap: 28px; }
 
 /* ---------- 5. Location ---------- */
@@ -370,85 +364,20 @@ html.ph .about__prog { left: 20px; right: 20px; top: auto; bottom: 30px; gap: 8p
 
 /* ============ new home sections on phones ============ */
 html.ph .card { flex: 0 0 82%; }
-html.ph .card__media { aspect-ratio: 771 / 711; }
-html.ph .card__label { margin-top: 16px; gap: 12px; white-space: normal; }
-html.ph .card__icon { height: 34px; }
+html.ph .card__media { aspect-ratio: 613 / 711; }
+html.ph .card__label { margin-top: 16px; white-space: normal; }
+html.ph .card__mark { left: 20px; bottom: 20px; height: 40px; }
 html.ph .slides, html.ph .slide { height: 78svh; min-height: 520px; }
 
-html.ph .slides__logo { align-self: flex-start; width: 104px; height: auto; margin: 0; }
 
-html.ph .slides__col--name { padding-top: 18px; gap: 18px; }
-html.ph .slides__col--price { flex: 0 0 44%; padding-top: 16px; gap: 14px; }
-html.ph .slides__col--name .slides__name { font-size: 26px; margin-top: -8px; }
-html.ph .slides__col--price .slides__price { font-size: 20px; margin-top: -4px; }
-html.ph .slides__ctas { gap: 18px; }
 
 html.ph .burj__copy { top: auto; }
 
-html.ph .gallery { height: auto; padding: 64px var(--pad) 56px; }
-html.ph .gallery__copy { position: static; width: auto; gap: 24px; }
-html.ph .gallery__heading .h-display { width: auto; }
-html.ph .gallery__body .body { width: auto; }
-html.ph .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-html.ph .gallery__copy { grid-column: 1 / -1; margin-bottom: 28px; }
-html.ph .gal { position: relative; left: auto !important; top: auto !important; width: auto; height: auto; aspect-ratio: 480 / 309; }
-html.ph .gal--blank { display: none; }
-html.ph .gal--5 { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 
-html.ph .words { height: auto; padding: 64px var(--pad); }
-html.ph .words__top { width: auto; flex-direction: column; align-items: stretch; gap: 36px; }
-html.ph .words__copy, html.ph .words__quote { width: auto; }
-html.ph .words__quote { font-size: 30px; line-height: 35px; }
-html.ph .words__img { width: 100%; height: auto; aspect-ratio: 774 / 432; }
-html.ph .awards { margin-top: 64px; width: auto; }
-html.ph .awards__head { flex-direction: column; align-items: flex-start; gap: 14px; }
-html.ph .awards__title { font-size: 30px; }
-html.ph .awards__list { margin: 24px calc(var(--pad) * -1) 0; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; }
-html.ph .awards__list::-webkit-scrollbar { display: none; }
-html.ph .award { flex: 0 0 62%; width: auto; scroll-snap-align: start; }
-html.ph .award__img { height: auto; aspect-ratio: 299 / 131; margin-bottom: 18px; }
 
-html.ph .journal { height: auto; padding: 64px 0 56px; }
-html.ph .journal__head { position: static; width: auto; padding: 0 var(--pad); flex-direction: column; align-items: flex-start; gap: 20px; }
-html.ph .journal__heading .h-display, html.ph .journal__heading .body { width: auto; }
-html.ph .journal__list { position: static; margin-top: 32px; padding: 0 var(--pad); scroll-padding: 0 var(--pad); scroll-snap-type: x mandatory; gap: 12px; }
-html.ph .post { flex: 0 0 82%; scroll-snap-align: start; }
-html.ph .post__img { height: auto; aspect-ratio: 456 / 256; }
-html.ph .post__title { width: auto; }
-html.ph .journal__progress { position: relative; left: auto; top: auto; margin: 28px var(--pad) 0; width: auto; transform: none; }
 
-html.ph .scene.book { height: auto; padding: 150px var(--pad) 48px; }
-html.ph .scene.book .scene__img { top: 0; height: 100%; object-fit: cover; object-position: 50% 96%; }
-html.ph .book__copy { position: relative; left: auto; top: auto; width: auto; height: auto; }
-html.ph .book__title { width: auto; font-size: 40px; line-height: 42px; }
-html.ph .book__reg { position: static; margin-top: 10px; }
-html.ph .book__card { position: relative; left: auto; top: auto; width: auto; margin-top: 32px; padding: 20px; gap: 22px; }
-html.ph .book__tab { padding: 12px 6px; font-size: 13px; }
-html.ph .book__fields { grid-template-columns: 1fr; gap: 4px; padding: 0 4px; }
-html.ph .book__f input, html.ph .book__f select { padding: 16px 0; font-size: 16px; }
-html.ph .book__contact { position: relative; left: auto; top: auto; margin-top: 40px; }
-html.ph .book__clock { position: relative; left: auto; top: auto; margin-top: 28px; }
-html.ph .book__clock b { font-size: 36px; }
 
-html.ph .skyline { height: 56svh; }
 
-html.ph .foot { width: 100%; height: auto; padding: 56px var(--pad) 28px; display: flex; flex-direction: column; gap: 36px; box-sizing: border-box; }
-html.ph .foot__word, html.ph .foot__btns, html.ph .foot__cols, html.ph .foot__news, html.ph .foot__social, html.ph .foot__legal { position: static; }
-html.ph .foot__word { font-size: 72px; }
-html.ph .foot__btns { gap: 10px; }
-html.ph .foot__btn { width: auto; flex: 1; height: 50px; }
-html.ph .foot__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
-html.ph .foot__col { width: auto; gap: 12px; }
-html.ph .foot__col .foot__h { margin-bottom: 8px; }
-html.ph .foot__news { width: auto; }
-html.ph .foot__row { margin-top: 20px; }
-html.ph .foot__row input { font-size: 14px; }
-html.ph .foot__social { justify-content: flex-start; }
-html.ph .foot__legal { flex-direction: column; align-items: flex-start; gap: 14px; }
-html.ph .foot__legal nav { flex-wrap: wrap; gap: 10px 16px; }
-html.ph .foot__legal a { font-size: 12px; }
-html.ph .scene.book { padding-top: 190px; background: linear-gradient(180deg, #fff 0, #b49a85 40px, #5a4334 110px, #241e19 170px, #1e1a16 100%); }
-html.ph .scene.book .scene__img { display: none; }
 
 /* possibilities arrows and the Venice slider wrapper on phones */
 html.ph .slides-pin > section { width: 100%; zoom: 1 !important; }
@@ -457,18 +386,8 @@ html.ph .poss__arrow { width: 44px; height: 44px; }
 
 /* Venice banner info row on phones */
 html.ph .slides__info { left: var(--pad); right: var(--pad); top: auto; bottom: 28px; width: auto; height: auto; display: flex; }
-html.ph .slides__info .slides__logo, html.ph .slides__info .slides__col { position: static; }
-html.ph .slides__info .slides__logo { width: 104px; height: auto; }
-html.ph .slides__vline { display: none; }
-html.ph .slides__info .slides__col--name, html.ph .slides__info .slides__col--price { width: auto; }
 
-html.ph .slides__info .slides__col--price .slides__price { font-size: 20px; line-height: 24px; }
-html.ph .slides__info .slides__handover, html.ph .slides__info .slides__col--price .slides__cta { margin-top: 14px; }
-html.ph section.slides > .wlh--slide { left: auto; right: var(--pad); top: 76px; bottom: auto; }
 html.ph .slides__info { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
-html.ph .slides__info .slides__logo { display: none; }
-html.ph .slides__info .slides__col--name .slides__name { font-size: 24px; line-height: 28px; }
-html.ph .slides__info .slides__col--name .slides__cta { margin-top: 14px; }
 html.ph .location__arrow { opacity: .55; transform: none; width: 18px; height: 18px; } /* phones have no hover, so the arrow always shows */
 
 /* landmark row under the communities */
@@ -481,5 +400,86 @@ html.ph .cat__cta { height: auto; aspect-ratio: 456 / 573; gap: 22px; padding: 0
 html.ph .cat__cta-title { font-size: 32px; line-height: 36px; }
 
 /* Venice-slider logo slot (Venice logo or Azizi wordmark) on phones */
-html.ph .slides__logos { position: relative; left: auto; top: auto; width: 104px; height: 77px; flex: none; }
-html.ph .slides__info .slides__logos .slides__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+
+/* Venice slider (Figma layout) on phones: centred panel, arrows beside it */
+html.ph .slides__info { left: var(--pad); right: var(--pad); bottom: 32px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; }
+html.ph .slides__info .slides__name { margin-top: -8px; font-size: 26px; line-height: 30px; }
+html.ph .slides__info .slides__fromline .slides__price { font-size: 18px; line-height: 22px; }
+html.ph .slides > .slides__arrow { top: 50%; translate: 0 -50%; width: 32px; height: 32px; }
+html.ph .slides > .slides__arrow img { width: 28px; height: 28px; }
+html.ph .slides__arrow--prev { left: 8px; }
+html.ph .slides__arrow--next { left: auto; right: 8px; }
+
+/* Burj Azizi on phones: photo on top, copy under it */
+html.ph .burj { height: auto; padding: 0 var(--pad) 64px; }
+html.ph .burj__bg { position: relative; inset: auto; display: block; width: calc(100% + 2 * var(--pad)); height: auto; aspect-ratio: 1024 / 572; margin: 0 calc(-1 * var(--pad)); }
+html.ph .burj__mist { bottom: auto; height: calc((100vw) * 572 / 1024); background: linear-gradient(180deg, rgba(255,255,255,0) 55%, #fff 100%); }
+html.ph .burj__rotate { left: 50%; top: calc(100vw * 572 / 1024 - 64px); width: auto; padding: 0 22px; height: 42px; translate: -50% 0; }
+html.ph .burj .burj__copy { position: relative; left: auto; top: auto; width: auto; margin-top: 36px; gap: 32px; }
+html.ph .burj__copy > .burj__heading { margin-bottom: -8px; }
+html.ph .burj__heading .h-display { white-space: normal; }
+html.ph .burj__body .body { width: auto; }
+
+/* ---------- Figma home lower half (v1.20.0) on phones ---------- */
+html.ph .gallery { height: auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+html.ph .gtile { aspect-ratio: 640 / 903; }
+html.ph .gtile--copy { grid-column: 1 / -1; aspect-ratio: auto; padding: 64px var(--pad) 40px; }
+html.ph .gallery__copy, html.ph .gallery__heading .h-display, html.ph .gallery__body .body { width: auto; }
+html.ph .gtile--cap > img { opacity: 1; transform: none; }
+html.ph .gtile figcaption { inset: auto 0 0 0; width: auto; place-content: end start; padding: 12px; text-align: left; font-size: 12px; line-height: 16px; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+
+html.ph .proof { height: auto; padding: 64px 0 56px; }
+html.ph .proof__head { position: relative; top: auto; padding: 0 var(--pad); }
+html.ph .proof__head .h-display { white-space: normal; }
+html.ph .proof__cols { position: relative; left: auto; top: auto; width: auto; margin-top: 40px; flex-direction: column; gap: 48px; padding: 0 var(--pad); }
+html.ph .proof__h { font-size: 20px; }
+html.ph .tcard, html.ph .rstack { flex: 0 0 88%; }
+html.ph .tcard { height: auto; min-height: 300px; gap: 24px; padding: 24px; }
+html.ph .tcard__quote { width: auto; font-size: 20px; }
+html.ph .rcard { height: auto; padding: 20px; }
+html.ph .rcard__img { width: 96px; height: 72px; }
+html.ph .proof__note { position: static; margin: 24px var(--pad) 0; }
+
+html.ph .journal { height: auto; padding: 64px var(--pad) 56px; }
+html.ph .journal__head { position: static; width: auto; flex-direction: column; align-items: flex-start; gap: 20px; }
+html.ph .journal__heading .h-display { width: auto; }
+html.ph .post--lead { position: static; width: auto; margin-top: 32px; }
+html.ph .post--lead .post__img { height: auto; aspect-ratio: 611 / 380; }
+html.ph .post__meta { margin-top: 18px; }
+html.ph .post__title { padding-right: 0; font-size: 18px; }
+html.ph .journal__side { position: static; width: auto; height: auto; margin-top: 40px; gap: 24px; }
+html.ph .journal__list .post { flex: 0 0 82%; }
+html.ph .journal__list .post__img { height: auto; aspect-ratio: 457 / 244; }
+
+html.ph .scene.book { height: auto; padding: 190px var(--pad) 48px; background: linear-gradient(180deg, #fff 0, #b49a85 40px, #5a4334 110px, #241e19 170px, #1e1a16 100%); }
+html.ph .scene.book .scene__img { display: none; }
+html.ph .book__copy { position: relative; left: auto; top: auto; width: auto; }
+html.ph .book__title { width: auto; font-size: 40px; line-height: 42px; }
+html.ph .book__wa { margin-top: 10px; }
+html.ph .book__card { position: relative; left: auto; top: auto; width: auto; margin-top: 32px; padding: 20px; gap: 22px; }
+html.ph .book__tab { padding: 12px 6px; font-size: 13px; }
+html.ph .book__fields { padding: 0 4px; gap: 4px; }
+html.ph .book__f input, html.ph .book__f select { padding: 16px 0; font-size: 16px; }
+html.ph .book__cc select { padding: 0 26px 0 0; }
+html.ph .book__ok { margin-top: 18px; white-space: normal; }
+html.ph .book__contact { position: relative; left: auto; top: auto; margin-top: 40px; }
+html.ph .book__mail { font-size: 11px; }
+
+html.ph .clouds { height: 78svh; min-height: 520px; }
+html.ph .clouds__copy { left: var(--pad); right: var(--pad); top: 50%; width: auto; translate: 0 -50%; }
+html.ph .clouds__title { font-size: 40px; line-height: 44px; }
+
+html.ph .foot { width: 100%; height: auto; padding: 56px var(--pad) 28px; display: flex; flex-direction: column; gap: 36px; box-sizing: border-box; }
+html.ph .foot__logo, html.ph .foot__btns, html.ph .foot__cols, html.ph .foot__news, html.ph .foot__social, html.ph .foot__top, html.ph .foot__legal { position: static; }
+html.ph .foot__logo { width: 180px; height: auto; }
+html.ph .foot__btns { gap: 10px; }
+html.ph .foot__btn { width: auto; flex: 1; height: 50px; }
+html.ph .foot__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+html.ph .foot__col { width: auto; gap: 12px; }
+html.ph .foot__news { width: auto; position: relative; left: auto; top: auto; }
+html.ph .foot__row { margin-top: 20px; padding-left: 20px; }
+html.ph .foot__msg { position: static; margin-top: 8px; }
+html.ph .foot__top { align-self: flex-start; margin-top: -20px; }
+html.ph .foot__legal { height: auto; flex-direction: column; align-items: flex-start; gap: 14px; }
+html.ph .foot__legal nav { flex-wrap: wrap; gap: 10px 16px; }
+html.ph .foot__legal a { font-size: 12px; }

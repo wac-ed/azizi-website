@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="37.0833" height="37.0833" viewBox="0 0 37.0833 37.0833" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Vector 74" d="M12.9792 29.6667L24.1042 18.5417L12.9792 7.41666" stroke-width="2.78125" stroke="url(#paint0_linear_0_74)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_74" x1="14.1118" y1="18.5308" x2="25.2368" y2="18.5308" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.413462" stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

@@ -479,11 +479,9 @@
     const fill = id => {
       const AZ = window.AZ, p = AZ && AZ.byId[id];
       if (!p || !info) return;
-      q('.slides__loc').textContent = p.area;
+      q('.slides__loc').textContent = p.area.replace(/\s–\s*Azizi .*$/, '');   // 'Dubai South – Azizi Venice' → 'Dubai South'
       q('.slides__name').textContent = p.name;
-      q('.slides__from').textContent = `${p.type}s from`;
       q('.slides__price').textContent = AZ.aed(p.from);
-      q('.slides__handover').textContent = p.handover === 'Ready' ? 'Ready to move in' : `Handover ${p.handover}`;
       info.dataset.pj = id;
       pin.querySelectorAll('.wlh--slide').forEach(h => h.classList.toggle('is-off', h.dataset.wl !== id));
       pin.querySelector('.slides').dataset.pj = id;
@@ -589,6 +587,18 @@
       step(next, pageYFor(next * PER), 900);
     }, { passive: false });
 
+    // prev / next arrows: one slide per click (held: glide to that slide's place; phones: scroll the track)
+    pin.querySelectorAll('.slides__arrow').forEach(b => b.addEventListener('click', () => {
+      const d = +b.dataset.dir, kids = track.children.length;
+      if (on) {
+        const at = cur < 0 ? 0 : cur, next = (at + d + kids) % kids;
+        show(next); glide(pageYFor(next * PER), 900);
+      } else {
+        const w = track.clientWidth || 1, i = Math.round(track.scrollLeft / w);
+        track.scrollTo({ left: ((i + d + kids) % kids) * w, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }));
+
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
     layout();
@@ -672,7 +682,7 @@
   /* Big headings fade out as they slide up under the navbar, so a stop part-way through a section
      shows a soft fade rather than letters cut off by the bar */
   (() => {
-    const heads = [...document.querySelectorAll('.page .h-display, .poss__line, .awards__title')];
+    const heads = [...document.querySelectorAll('.page .h-display, .poss__line, .clouds__title')];
     const nav = document.getElementById('nav');
     if (!heads.length || !nav || reduce) return;
     let raf = 0;
@@ -742,21 +752,21 @@
   // Text blocks rise in, staggered within each section
   document.querySelectorAll('.page > section:not(.hero), .page > .cat-pin > section, .page > footer').forEach(sec => {
     sec.querySelectorAll(
-      '.about__heading, .about__body, .poss__line, .poss__body, .slides__logo, .slides__loc, .slides__name, .slides__from, .slides__price, .slides__ctas, ' +
-      '.gallery__heading, .gallery__body, .words__copy, .awards__head, .journal__head, .book__copy, .book__card, .book__contact, .book__clock, .foot__word, .foot__btns, .foot__cols, .foot__news, ' +
-      '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__heading, .burj__body'
+      '.about__heading, .about__body, .poss__line, .poss__body, .slides__loc, .slides__name, .slides__fromline, .slides__cta, ' +
+      '.gallery__heading, .gallery__body, .proof__head, .proof__col, .journal__head, .book__copy, .book__card, .book__contact, .clouds__copy, .foot__logo, .foot__btns, .foot__cols, .foot__news, ' +
+      '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__wordmark, .burj__heading, .burj__body'
     ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${i * 120}ms`); });
   });
   mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', 150);
-  mark('.about__media, .location__tower, .burj__media, .lifestyle__img, .words__img', 'reveal');
-  mark('.gal:not(.gal--blank)', 'reveal-fade', 120, 160);
-  mark('.about__media, .location__tower, .burj__media', 'reveal-media');
-  document.querySelectorAll('.cards, .categories__list, .awards__list, .journal__list').forEach(row =>
-    row.querySelectorAll('.card, .cat, .award, .post').forEach((el, i) => {
+  mark('.about__media, .location__tower', 'reveal');
+  mark('.gtile:not(.gtile--copy), .post--lead', 'reveal-fade', 120, 160);
+  mark('.about__media, .location__tower', 'reveal-media');
+  document.querySelectorAll('.cards, .categories__list, .journal__list').forEach(row =>
+    row.querySelectorAll('.card, .cat, .post').forEach((el, i) => {
       el.classList.add('reveal', 'reveal-media');
       el.style.setProperty('--d', `${i * 140}ms`);
     }));
-  mark('.slides__divider, .progress, .about__line, .about__line-accent, .burj__line, .burj__line-accent', 'grow', 120, 200);
+  mark('.progress, .about__line, .about__line-accent', 'grow', 120, 200);
 
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -913,7 +923,7 @@
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
 })();
 
-/* ---------- Home (Figma 238:2609): Venice banner links, booking form, Dubai clock, newsletter, footer ---------- */
+/* ---------- Home (Figma 238:2609): Venice banner links, booking form, sliders, newsletter, footer ---------- */
 (() => {
   const AZ = () => window.AZ;
   const slideId = () => { const i = document.querySelector('.slides__info'); return (i && i.dataset.pj) || 'venice'; };   // the project on the slide in view
@@ -929,56 +939,75 @@
     else if (AZ()) AZ().registerInterest(AZ().byId[slideId()] || AZ().byId.venice, 0);
   }));
 
-  /* booking: Site visit / Video call / Phone call, then date, time, name, phone (prototype: nothing is sent) */
+  /* booking: Site visit / Video call / Phone call, then project, name, phone, email (optional), date, time and consent
+     (prototype: nothing is sent) */
   const form = document.getElementById('bookForm');
   if (form) {
     const tabs = [...form.querySelectorAll('.book__tab')], go = form.querySelector('.book__go'), err = form.querySelector('.book__err'), done = form.querySelector('.book__done');
     let kind = 'Site visit';
-    const paintKind = () => { tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.kind === kind))); go.textContent = `Confirm ${kind.toLowerCase()}`; };
+    const paintKind = () => { tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.kind === kind))); go.textContent = 'Request a call back'; };
     tabs.forEach(t => t.addEventListener('click', () => { kind = t.dataset.kind; paintKind(); }));
-    const date = form.elements.date, time = form.elements.time;
+    const el = form.elements, date = el.date, time = el.time, proj = el.project;
+    const fillProjects = () => { if (proj && AZ() && proj.options.length < 2) AZ().PROJECTS.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = `${p.name} · ${p.area}`; proj.append(o); }); };
+    if (AZ()) fillProjects(); else document.addEventListener('DOMContentLoaded', fillProjects);   // shared.js loads after this file
     const today = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     date.min = iso(today);
     ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'].forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; time.append(o); });
-    // show "dd/mm/yyyy" until a date is picked, as in the design
-    date.type = 'text'; date.placeholder = 'dd/mm/yyyy';
+    // show "Select date" until a date is picked, as in the design
+    date.type = 'text'; date.placeholder = 'Select date';
     date.addEventListener('focus', () => { date.type = 'date'; try { date.showPicker && date.showPicker(); } catch (e) { /* ignore */ } });
     date.addEventListener('blur', () => { if (!date.value) date.type = 'text'; });
+    // selects look like placeholders until something is chosen
+    form.querySelectorAll('select').forEach(sel => { const paint = () => sel.classList.toggle('is-empty', !sel.value); sel.addEventListener('change', paint); paint(); });
     const fmt = v => { const [y, m, d] = v.split('-'); return new Date(+y, +m - 1, +d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }); };
     form.addEventListener('submit', e => {
       e.preventDefault();
-      form.querySelectorAll('.book__f').forEach(f => f.classList.remove('is-bad'));
+      form.querySelectorAll('.book__f, .book__ok').forEach(f => f.classList.remove('is-bad'));
       const bad = [];
+      if (el.name.value.trim().length < 2) bad.push([el.name, 'your name']);
+      if (el.phone.value.replace(/\D/g, '').length < 7) bad.push([el.phone, 'a phone number']);
+      if (el.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) bad.push([el.email, 'a valid email (or leave it empty)']);
       if (!date.value || date.value < date.min) bad.push([date, 'a date from today']);
       if (!time.value) bad.push([time, 'a time']);
-      if (form.elements.name.value.trim().length < 2) bad.push([form.elements.name, 'your name']);
-      if (form.elements.phone.value.replace(/\D/g, '').length < 7) bad.push([form.elements.phone, 'a phone number']);
+      if (!el.consent.checked) bad.push([el.consent, 'your consent to be contacted']);
       if (bad.length) {
-        bad.forEach(([f]) => f.closest('.book__f').classList.add('is-bad'));
+        bad.forEach(([f]) => f.closest('.book__f, .book__ok').classList.add('is-bad'));
         err.textContent = `Please add ${bad.map(b => b[1]).join(', ')}.`;
         bad[0][0].focus();
         return;
       }
       err.textContent = '';
-      const name = form.elements.name.value.trim().split(' ')[0];
+      const name = el.name.value.trim().split(' ')[0];
+      const pj = proj && proj.value && AZ() && AZ().byId[proj.value];
       done.innerHTML = '';
       const p = document.createElement('p');
-      p.append(`Thanks, ${name}. Your `, Object.assign(document.createElement('b'), { textContent: kind.toLowerCase() }), ` is booked for `,
-        Object.assign(document.createElement('b'), { textContent: `${fmt(date.value)} at ${time.value}` }), `. An advisor will call ${form.elements.phone.value.trim()} to confirm.`);
+      p.append(`Thanks, ${name}. Your `, Object.assign(document.createElement('b'), { textContent: kind.toLowerCase() }), pj ? ` for ${pj.name}` : '', ` is booked for `,
+        Object.assign(document.createElement('b'), { textContent: `${fmt(date.value)} at ${time.value}` }), `. An advisor will call ${el.cc.value} ${el.phone.value.trim()} to confirm.`);
       done.append(p); done.hidden = false;
       go.textContent = 'Booked ✓';
       setTimeout(paintKind, 2600);
     });
-    document.querySelectorAll('[data-book="register"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.elements.name.focus({ preventScroll: true }), 600); }));
+    document.querySelectorAll('[data-book="register"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.name.focus({ preventScroll: true }), 600); }));
     paintKind();
   }
 
-  /* Dubai time (GST) */
-  const clock = document.getElementById('dxbTime');
-  if (clock) {
-    const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Dubai' }).format(new Date()); };
-    tick(); setInterval(tick, 15000);
-  }
+  /* sliders in Trust and recognition and the journal: prev / next arrows move one card, faded at either end */
+  document.querySelectorAll('.sl-arrows').forEach(box => {
+    const btns = [...box.querySelectorAll('.sl-arrow')], track = btns[0] && document.getElementById(btns[0].dataset.for);
+    if (!track) return;
+    const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width / (track.getBoundingClientRect().width / track.clientWidth || 1) + (parseFloat(getComputedStyle(track).columnGap) || 0) : 400; };
+    const paint = () => { const max = track.scrollWidth - track.clientWidth - 2; btns.forEach(b => { b.disabled = +b.dataset.dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; }); };
+    btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+    track.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  });
+
+  /* footer: Move top */
+  document.querySelectorAll('.foot__top').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
 
   /* newsletter */
   const news = document.getElementById('newsForm');

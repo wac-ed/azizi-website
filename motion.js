@@ -15,8 +15,8 @@
     ['.about__media', 40],
     ['.slides__info', 30],
     ['div.location__tower', 40],
-    ['.burj__media', 40],
-    ['.gal--1', 22], ['.gal--3', 40], ['.gal--5', 28], ['.gal--6', 36],
+    ['.burj__bg', 30, true],
+    ['.clouds__bg', 30, true],
   ];
   const PHONE_ONLY = ['.hero__bg'];              // phones keep only a light drift on the hero photo
   const PHONE_SCALE = 0.5;

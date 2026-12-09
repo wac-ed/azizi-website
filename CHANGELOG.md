@@ -2,6 +2,35 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.20.0 — 2026-12-09 (home page updated to the latest Figma design)
+Design only: links, search, filters, sliders, wishlist, Ask Azizi and the booking confirmation work as before.
+- Hero: new photo and title "Where Dubai's Future Meets the Sky"; New Launches added to the menu.
+- About: new copy (since 2007, Al Furjan, family values); heading set on three lines.
+- Possibilities: new copy, "Explore Communities" link, four cards with new photos, the line icon now
+  sits on the photo and the label under it.
+- Venice slider: centred panel (community, name, "Starting from" price, Explore) with left / right
+  arrows, new photos, a shade per photo. Logo, Register and the heart are gone from the panel. The wipe,
+  one slide per scroll and the panel swap are unchanged; the arrows move one slide (and wrap round).
+- Burj Azizi: full-width misty photo, Burj Azizi wordmark, "The World's Second Tallest Tower",
+  new copy, "Discover Burj Azizi" and a "Rotate 360°" pill.
+- Communities (was Location): eyebrow and three-line heading; the default photo is the new interior.
+  The community list and the hover photos are unchanged.
+- Categories: eyebrow "Discover", "View all properties" link, six new photos.
+- Investment: eyebrow "Investment Opportunities".
+- Gallery is now "Life at Azizi": 3 × 2 tiles; caption tiles show their photo on hover.
+- "In their words" and the awards are now "Trust and Recognition / Proof in every handover":
+  dark resident testimonial cards and Industry Recognition cards, each row with arrows and a progress line.
+- Journal ("Insights"): one large article and a row of smaller ones with arrows and a progress line.
+- Book a visit: Figma fields (project of interest, full name, country code and phone, optional email,
+  date, time, consent), "Request a call back", "Chat on WhatsApp", the advisor photos. The confirmation
+  message is the same, now naming the project when one is chosen. The Dubai clock is gone (not in the design).
+- The dark skyline is replaced by "Your Place Above the Clouds Awaits" with a Register Interest button
+  (it takes you to the booking form, as Register interest did before).
+- Footer: logo, rounded buttons, rounded newsletter field with an arrow button, Move Top, new legal labels.
+- Phone layouts for all of the above.
+- Removed 19 picture files nothing uses any more (old awards, old gallery, old card icons, skyline,
+  Venice logo) and the CSS and JavaScript for the parts that were replaced.
+
 ## v1.19.0 — 2026-12-08
 - About: the photo now changes with the key figure, one photo per figure (sample photos for now):
   45,000 homes handed over (the About tower), 150,000 units under construction (a sample building),
