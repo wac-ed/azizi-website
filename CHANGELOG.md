@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.28.2 — 2026-12-10 (Possibilities cards: no tilt)
+- Removed the tilt on the Possibilities card row: the pictures no longer lean (skew) with the row's speed
+  while it is dragged or scrolled sideways. The lean code is removed from motion.js and motion.css;
+  the photos' slow depth drift while the page scrolls is unchanged.
+
 ## v1.28.1 — 2026-12-10 (Venice slider: no flicker on arrival)
 - Fixed: the first picture flickered while the page settled onto the slider. Every slide photo was kept on its
   own graphics layer all the time, and while the page scrolled that layer could lag behind its frame for a

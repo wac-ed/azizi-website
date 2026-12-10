@@ -1,5 +1,3 @@
 /* Motion add-on (v1.16.0): see motion.js. Remove both lines from index.html to take it out. */
 .mx .mx-depth { transform: translate3d(0, var(--mx-y, 0px), 0); will-change: transform; }
 .mx .mx-bg { transform: translate3d(0, var(--mx-y, 0px), 0) scale(1.07); will-change: transform; }   /* a little larger so its edges never show while it drifts */
-.mx .mx-lean { transform: skewX(var(--mx-lean, 0deg)) scaleY(var(--mx-stretch, 1)); transform-origin: 50% 100%; will-change: transform; }
-html.ph.mx .mx-lean { transform: none; }

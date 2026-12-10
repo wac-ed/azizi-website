@@ -1,4 +1,4 @@
-/* Motion add-on (v1.16.0): depth while scrolling (parallax) and cards in the Possibilities strip that lean with scroll speed.
+/* Motion add-on (v1.16.0): depth while scrolling (parallax).
    Self-contained: remove the motion.js and motion.css lines from index.html to take it out.
    Add ?motion=off to the address to compare without it. Off for people who ask for reduced motion. */
 (() => {
@@ -46,32 +46,4 @@
   window.addEventListener('resize', ask);
   window.addEventListener('load', ask);
   ask();
-
-  /* ---------- 6. Lean: pictures in a moving row tilt a little with its speed, then ease back ---------- */
-  const MAX = 3;          // degrees at full speed
-  const PER = 0.9;        // degrees per (px per ms) of row speed
-  const rows = [...document.querySelectorAll('.possibilities .cards')].map(row => ({
-    row, media: [...row.querySelectorAll('.card__media')], last: row.scrollLeft, t: performance.now(), want: 0, now: 0,
-  }));
-  rows.forEach(r => r.media.forEach(m => m.classList.add('mx-lean')));
-  let spin = 0;
-  const lean = () => {
-    spin = 0;
-    let moving = false;
-    const t = performance.now();
-    rows.forEach(r => {
-      const dt = Math.max(8, t - r.t), dx = r.row.scrollLeft - r.last;
-      r.last = r.row.scrollLeft; r.t = t;
-      const v = dx / dt;                                        // px per ms; + when the cards travel left
-      r.want = phone() ? 0 : Math.max(-MAX, Math.min(MAX, v * PER * 10));
-      r.now += (r.want - r.now) * (Math.abs(r.want) > Math.abs(r.now) ? 0.25 : 0.1);   // lean in quickly, settle slowly
-      if (Math.abs(r.now) < 0.02 && !r.want) r.now = 0;
-      r.row.style.setProperty('--mx-lean', `${r.now.toFixed(3)}deg`);
-      r.row.style.setProperty('--mx-stretch', (1 + Math.abs(r.now) / MAX * 0.015).toFixed(4));
-      if (r.now || r.want) moving = true;
-    });
-    if (moving) spin = requestAnimationFrame(lean);
-  };
-  const go = () => { if (!spin) spin = requestAnimationFrame(lean); };
-  rows.forEach(r => r.row.addEventListener('scroll', go, { passive: true }));
 })();
