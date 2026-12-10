@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.28.1 — 2026-12-10 (Venice slider: no flicker on arrival)
+- Fixed: the first picture flickered while the page settled onto the slider. Every slide photo was kept on its
+  own graphics layer all the time, and while the page scrolled that layer could lag behind its frame for a
+  moment (and dropped frames). Photos are now layered only while a change is running; scrolling is back to a
+  steady 60 frames a second.
+- Fixed: the first arrival of the slider now slides the project details in from the right as intended
+  (the first slide set-up was cancelling it).
+
 ## v1.28.0 — 2026-12-10 (Venice slider: new right-to-left reveal)
 - The old slide change is removed: the whole slide no longer pushes in from the right, and the project
   details no longer rise from below.

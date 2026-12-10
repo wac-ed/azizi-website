@@ -494,7 +494,7 @@
     const lines = () => (info ? [...info.querySelectorAll('.slides__loc, .slides__name, .slides__fromline, .slides__cta')] : []);
     const SHUT = d => (d > 0 ? 'inset(-30% 100% -30% 0)' : 'inset(-30% 0 -30% 100%)');   // hidden past its right (d > 0) or left edge
     const OPEN = 'inset(-30% 0 -30% 0)';
-    let txt = [], txtT = 0;
+    let txt = [], txtT = 0, firstIn = null;
     const lineIn = (d, delay) => lines().map((e, i) => e.animate(
       [{ transform: `translateX(${d * 100}%)`, clipPath: SHUT(d) }, { transform: 'translateX(0)', clipPath: OPEN }],
       { duration: IN, delay: delay + i * GAP, easing: EASE, fill: 'both' }));
@@ -504,8 +504,8 @@
       if (!id || !info) return;
       clearTimeout(txtT);
       const from = lines().map(e => { const cs = getComputedStyle(e); return { transform: cs.transform === 'none' ? 'translateX(0)' : cs.transform, clipPath: cs.clipPath === 'none' ? OPEN : cs.clipPath }; });
+      if (!animate || reduce) { if (txt !== firstIn) { txt.forEach(a => a.cancel()); txt = []; } fill(id); return; }   // keeps the first arrival waiting
       txt.forEach(a => a.cancel()); txt = [];
-      if (!animate || reduce) { fill(id); return; }
       // out through the edge it is heading to, from wherever it is now
       txt = lines().map((e, i) => e.animate([from[i], { transform: `translateX(${-d * 100}%)`, clipPath: SHUT(-d) }], { duration: OUT, easing: EASE, fill: 'forwards' }));
       txtT = setTimeout(() => {
@@ -517,7 +517,7 @@
     };
     // first arrival: the details come in from the right once the slider is in view
     if (info && !reduce && 'IntersectionObserver' in window) {
-      const first = lineIn(1, 0); first.forEach(a => a.pause()); txt = first;
+      const first = lineIn(1, 0); first.forEach(a => a.pause()); txt = firstIn = first;
       const seen = new IntersectionObserver(es => es.forEach(e => {
         if (!e.isIntersecting) return;
         seen.disconnect();
