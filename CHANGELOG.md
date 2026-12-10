@@ -2,6 +2,18 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.23.0 — 2026-12-10 (map view from Figma 841:10025)
+- One map view for the listing page and Ask Azizi results: the 3D render of the Dubai coast from the
+  design, a glassy pin for each home (the chosen one in copper) and a card beside it with community,
+  name, "Apartments from AED …", Register interest · Explore and the photo with its heart.
+  On the listing page the map runs edge to edge, as in the design.
+- Click a pin to show its home; the card flips to the other side near the edges, and on phones it sits
+  under the map. Explore opens the project page; the name and photo open the project page on the listing
+  and the home's detail panel in Ask Azizi, as before.
+- Ask Azizi's map card had "See details" and "Show in list"; it now has the design's Register interest and
+  Explore (the name and photo still open the details).
+- Built once in shared.js (AZ.mapView), styled in card.css; the old drawn map and its CSS are removed.
+
 ## v1.22.0 — 2026-12-10 (property listing page and one property card, from Figma 841:9222)
 - New Launches in the menu now opens the listing page (search.html?c=launch). It is a plain link on every
   page (home, listing, Ask Azizi, project) and in the phone menu.

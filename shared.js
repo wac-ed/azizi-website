@@ -244,5 +244,60 @@ window.AZ = (() => {
     return a;
   }
 
-  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest, homeCard, shortArea };
+  /* ---------- the map view (Figma 841:10025 · PROJECT LIST MAP): the Dubai coast render, a pin for each home
+     (the chosen one in copper) and a card beside it: community, name, price, Register interest · Explore, photo.
+     Positions are on a 1920 × 1080 view of the render; approximate, not to scale.
+     o: { price(p), lead(p), open(p), explore(p), register(p) } ---------- */
+  const MAP_SPOTS = {
+    'Dubai Islands': [1560, 70], 'Al Jaddaf & DHCC': [1800, 230], 'Meydan – Riviera': [1720, 430], 'Sheikh Zayed Road': [1166, 462],
+    'Palm Jumeirah': [700, 470], 'Jumeirah Village Circle': [1300, 760], 'Al Furjan': [1010, 860], 'Dubai Sports City': [1240, 930],
+    'Studio City': [1500, 900], 'Azizi Milan': [1720, 860], 'Um Fanain': [1600, 1010], 'Jebel Ali': [820, 990], 'Dubai South – Azizi Venice': [1070, 1040],
+  };
+  function mapView(list, o = {}) {
+    const box = el('div', 'mv');
+    const stage = el('div', 'mv__stage');
+    const bg = el('img', 'mv__bg'); bg.src = 'assets/map-dubai.webp'; bg.alt = 'Map of the Dubai coast from Palm Jumeirah to Jebel Ali'; bg.decoding = 'async';
+    stage.append(bg);
+    const pop = el('div', 'mv__pop'); pop.hidden = true;
+    const pins = [], seen = {};
+    const at = (x, y) => [`${(x / 1920) * 100}%`, `${(y / 1080) * 100}%`];
+    const show = (p, x, y) => {
+      pins.forEach(b => b.classList.toggle('is-on', b.dataset.id === p.id));
+      const txt = el('div', 'mv__txt');
+      const nm = el('p', 'mv__name', p.name);
+      if (o.open) { nm.classList.add('is-clickable'); nm.addEventListener('click', () => o.open(p)); }
+      const pr = el('p', 'mv__price', `${o.lead ? o.lead(p) : `${p.type}s from`} ${aed(o.price ? o.price(p) : p.from)}`);
+      const links = el('div', 'mv__links');
+      const reg = el('button', 'mv__link', 'Register interest'); reg.type = 'button';
+      reg.addEventListener('click', () => (o.register ? o.register(p) : registerInterest(p, 0)));
+      const ex = el('button', 'mv__link', 'Explore'); ex.type = 'button';
+      if (o.explore) ex.addEventListener('click', () => o.explore(p));
+      links.append(reg, ex);
+      txt.append(el('p', 'mv__area', shortArea(p.area)), nm, pr, links);
+      const th = el('div', 'mv__thumb'); th.dataset.id = p.id;
+      const im = el('img'); im.src = p.img; im.alt = ''; th.append(im, el('span', 'pc__shade'));
+      if (o.open) { th.classList.add('is-clickable'); th.addEventListener('click', e => { if (!e.target.closest('.wlh')) o.open(p); }); }
+      pop.replaceChildren(txt, th);
+      const [l, t] = at(x, y); pop.style.left = l; pop.style.top = t;
+      pop.classList.toggle('is-right', x < 640); pop.classList.toggle('is-below', y < 260);
+      pop.hidden = false;
+    };
+    list.forEach(p => {
+      const s = MAP_SPOTS[p.area]; if (!s) return;
+      const k = seen[p.area] = (seen[p.area] || 0) + 1, x = s[0] + (k - 1) * 40, y = s[1] - (k - 1) * 30;
+      const b = el('button', 'mv__pin'); b.type = 'button'; b.dataset.id = p.id; b.title = p.name;
+      b.setAttribute('aria-label', `${p.name}, ${shortArea(p.area)}, from ${aed(o.price ? o.price(p) : p.from)}`);
+      b.append(el('i'));
+      const [l, t] = at(x, y); b.style.left = l; b.style.top = t;
+      b.addEventListener('click', () => show(p, x, y));
+      pins.push(b); stage.append(b);
+    });
+    stage.append(pop);
+    box.append(stage, el('p', 'mv__note', 'Map not to scale. Locations are approximate.'));
+    const first = list.find(p => MAP_SPOTS[p.area]);
+    if (first) { const s = MAP_SPOTS[first.area]; show(first, s[0], s[1]); }
+    return box;
+  }
+
+  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest, homeCard, shortArea, mapView };
 })();

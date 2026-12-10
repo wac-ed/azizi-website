@@ -178,43 +178,14 @@
     else renderMap(list);
   }
 
-  /* ---------- map (same simplified map as the Ask Azizi results) ---------- */
-  const SPOTS = {   // every reference community, roughly where it sits (not to scale)
-    'Dubai Islands': [880, 110], 'Al Jaddaf & DHCC': [880, 205], 'Sheikh Zayed Road': [650, 232], 'Meydan – Riviera': [830, 320],
-    'Palm Jumeirah': [420, 250], 'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455],
-    'Azizi Milan': [720, 470], 'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South – Azizi Venice': [214, 590],
-  };
-  const NS = 'http://www.w3.org/2000/svg';
-  const sv = (tag, at) => { const n = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+  /* ---------- map (AZ.mapView, Figma 841:10025; shared with Ask Azizi) ---------- */
   function renderMap(list) {
-    const svg = sv('svg', { viewBox: '0 0 1054 660', preserveAspectRatio: 'xMidYMid slice', role: 'img', 'aria-label': 'Simplified map of Dubai with matching homes' });
-    svg.append(sv('rect', { x: 0, y: 0, width: 1054, height: 660, fill: '#efe7de' }),
-      sv('path', { d: 'M0 0 H1054 V0 L1054 0 L960 40 C880 70 800 110 700 160 C560 230 450 270 338 318 C240 360 120 420 0 470 Z', fill: '#dfe6ea' }),
-      sv('path', { d: 'M140 600 C230 520 300 450 380 400 C520 330 660 290 760 262 C830 240 880 200 930 150', fill: 'none', stroke: '#b39b85', 'stroke-width': 2, 'stroke-dasharray': '6 6' }));
-    const lab = (x, y, t, c) => { const n = sv('text', { x, y, class: c }); n.textContent = t; return n; };
-    svg.append(lab(150, 120, 'Arabian Gulf', 'map__sea'));
-    Object.entries(SPOTS).forEach(([n, [x, y]]) => svg.append(lab(x + 16, y + 30, n, 'map__area')));
-    const pop = el('div', 'map__pop'); pop.hidden = true; const seen = {};
-    const show = p => {
-      const im = el('img'); im.src = p.img; im.alt = '';
-      const t = el('div'); t.append(el('p', 'home__area', `${p.area} · ${p.status}`), el('p', 'map__name', p.name), el('p', 'home__facts', `From ${aed(shownPrice(p))} · ${bedsText(p.beds)} · ${p.left} units left`));
-      const v = el('button', 'link-cta link-cta--brown', 'View project'); v.type = 'button'; v.addEventListener('click', () => goProject(p.id, unitIdx(p)));
-      t.append(v); pop.replaceChildren(im, t); pop.hidden = false;
-      svg.querySelectorAll('.map__pin').forEach(g => g.classList.toggle('is-on', g.dataset.id === p.id));
-    };
-    list.forEach(p => {
-      const s = SPOTS[p.area]; if (!s) return;
-      const k = seen[p.area] = (seen[p.area] || 0) + 1, x = s[0] + (k - 1) * 30, y = s[1] - (k - 1) * 22;
-      const g = sv('g', { class: 'map__pin', tabindex: 0, role: 'button', 'aria-label': `${p.name}, from ${aed(shownPrice(p))}` }); g.dataset.id = p.id;
-      g.append(sv('circle', { cx: x, cy: y, r: 22, class: 'map__halo' }), sv('circle', { cx: x, cy: y, r: 9, class: 'map__dot' }));
-      const txt = aed(shownPrice(p)).replace('AED ', ''), w = 12 + txt.length * 8.5, tg = sv('g', { class: 'map__tag' });
-      tg.append(sv('rect', { x: x - w / 2, y: y - 50, width: w, height: 26, rx: 3 })); const tt = sv('text', { x, y: y - 32, 'text-anchor': 'middle' }); tt.textContent = txt; tg.append(tt);
-      g.append(tg); g.addEventListener('click', () => show(p)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p); } });
-      svg.append(g);
-    });
-    mapBox.replaceChildren(svg, pop, el('p', 'map__note', 'Simplified map, not to scale. Locations are approximate.'));
-    show(list[0]);
+    mapBox.replaceChildren(AZ.mapView(list, {
+      price: shownPrice, lead: p => fv.beds != null ? `${unitsFor(p)[unitIdx(p)].label} from` : `${p.type}s from`,
+      open: p => goProject(p.id, unitIdx(p)), explore: p => goProject(p.id, unitIdx(p)), register: p => AZ.registerInterest(p, unitIdx(p)),
+    }));
   }
+
 
   const MAX_CMP = 3;   // compare up to three homes; a fourth gets a polite message
   const compareFull = () => window.AZCompareFull ? window.AZCompareFull() : alert('Sorry, you can compare up to 3 homes at a time. Remove one to add another.');

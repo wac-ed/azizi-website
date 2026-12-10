@@ -73,4 +73,3 @@ button:focus-visible, .sr a:focus-visible { outline: 1px solid #5d432e; outline-
 .sf-adv.sr-adv { position: fixed; left: 50%; top: 50%; bottom: auto; right: auto; width: 1188px; zoom: var(--zoom); translate: -50% calc(-50% + 14px); z-index: 71; max-height: 86vh; }
 .sf-adv.sr-adv.is-open { translate: -50% -50%; }
 .sr-adv .sr-adv__go { display: inline-flex; align-items: center; }
-.sr__map svg { height: 680px; }

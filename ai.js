@@ -245,62 +245,14 @@
   };
 
   /* ---------- simplified map (not to scale) ---------- */
-  const SPOTS = {   // every reference community, roughly where it sits (not to scale)
-    'Dubai Islands': [880, 110], 'Al Jaddaf & DHCC': [880, 205], 'Sheikh Zayed Road': [650, 232], 'Meydan – Riviera': [830, 320],
-    'Palm Jumeirah': [420, 250], 'Jumeirah Village Circle': [470, 385], 'Dubai Sports City': [430, 440], 'Studio City': [580, 455],
-    'Azizi Milan': [720, 470], 'Um Fanain': [660, 545], 'Al Furjan': [318, 452], 'Jebel Ali': [200, 470], 'Dubai South – Azizi Venice': [214, 590],
-  };
-  const NS = 'http://www.w3.org/2000/svg';
-  const sv = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
-  const renderMap = turn => {
-    const box = turn.node.querySelector('.map');
-    box.replaceChildren();
-    const svg = sv('svg', { viewBox: '0 0 1054 660', role: 'img', 'aria-label': 'Simplified map of Dubai with matching homes' });
-    svg.append(
-      sv('rect', { x: 0, y: 0, width: 1054, height: 660, fill: '#efe7de' }),
-      sv('path', { d: 'M0 0 H1054 V0 L1054 0 L960 40 C880 70 800 110 700 160 C560 230 450 270 338 318 C240 360 120 420 0 470 Z', fill: '#dfe6ea' }),
-      sv('path', { d: 'M560 214 C600 200 640 175 620 150 C600 128 560 150 548 170 C540 186 548 205 560 214 Z', fill: '#dfe6ea' }),
-      sv('path', { d: 'M868 72 C890 120 880 170 930 210 C960 236 990 250 1054 262', fill: 'none', stroke: '#dfe6ea', 'stroke-width': 18, 'stroke-linecap': 'round' }),
-      sv('path', { d: 'M140 600 C230 520 300 450 380 400 C520 330 660 290 760 262 C830 240 880 200 930 150', fill: 'none', stroke: '#b39b85', 'stroke-width': 2, 'stroke-dasharray': '6 6' }),
-    );
-    const lab = (x, y, t, cls) => { const n = sv('text', { x, y, class: cls }); n.textContent = t; return n; };
-    svg.append(lab(150, 120, 'Arabian Gulf', 'map__sea'), lab(150, 618, 'Metro (indicative)', 'map__metro'));
-    Object.entries(SPOTS).forEach(([name, [x, y]]) => svg.append(lab(x + 16, y + 30, name, 'map__area')));
-    const pop = el('div', 'map__pop'); pop.hidden = true;
-    const seen = {};
-    const showPop = p => {
-      pop.replaceChildren();
-      const im = el('img'); im.src = p.img; im.alt = '';
-      const t = el('div');
-      t.append(el('p', 'home__area', p.area), el('p', 'map__name', p.name), el('p', 'home__facts', `From ${aed(p.from)} · ${bedsText(p.beds)} · ${p.metro} min to metro`));
-      const v = el('button', 'link-cta link-cta--brown', 'Show in list'); v.type = 'button';
-      v.addEventListener('click', () => { setView(turn, 'list'); const c = turn.node.querySelector(`.home[data-id="${p.id}"]`); c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); c.classList.add('is-flash'); setTimeout(() => c.classList.remove('is-flash'), 1400); });
-      const d = el('button', 'link-cta link-cta--brown', 'See details'); d.type = 'button';
-      d.addEventListener('click', () => openDetail(turn, p.id, 'overview'));
-      const row = el('div', 'map__links'); row.append(d, v);
-      t.append(row);
-      pop.append(im, t); pop.hidden = false;
-      svg.querySelectorAll('.map__pin').forEach(g => g.classList.toggle('is-on', g.dataset.id === p.id));
-    };
-    ranked(turn.list, turn.filters, turn.sort).forEach((p, i) => {
-      const [bx, by] = SPOTS[p.area]; const k = seen[p.area] = (seen[p.area] || 0) + 1;
-      const x = bx + (k - 1) * 30, y = by - (k - 1) * 22;
-      const g = sv('g', { class: 'map__pin', tabindex: 0, role: 'button', 'aria-label': `${p.name}, from ${aed(p.from)}` });
-      g.dataset.id = p.id;
-      g.append(sv('circle', { cx: x, cy: y, r: 22, class: 'map__halo' }), sv('circle', { cx: x, cy: y, r: 9, class: 'map__dot' }));
-      const tag = sv('g', { class: 'map__tag' });
-      const txt = `${i === 0 && turn.sort === 'best' ? '★ ' : ''}${aed(p.from).replace('AED ', '')}`;
-      const w = 12 + txt.length * 8.5;
-      tag.append(sv('rect', { x: x - w / 2, y: y - 50, width: w, height: 26, rx: 3 }));
-      const tt = sv('text', { x, y: y - 32, 'text-anchor': 'middle' }); tt.textContent = txt; tag.append(tt);
-      g.append(tag);
-      g.addEventListener('click', () => showPop(p));
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPop(p); } });
-      svg.append(g);
-    });
-    box.append(svg, pop, el('p', 'map__note', 'Simplified map, not to scale. Locations are approximate.'));
-    const firstP = ranked(turn.list, turn.filters, turn.sort)[0];
-    if (firstP) showPop(firstP);
+  const renderMap = turn => {   // AZ.mapView (Figma 841:10025), shared with the listing page
+    const box = turn.node.querySelector('.map'), f = turn.filters;
+    const unit = p => f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0;
+    const fit = p => f.beds != null && f.beds >= p.beds[0] && f.beds <= p.beds[1];
+    box.replaceChildren(window.AZ.mapView(ranked(turn.list, f, turn.sort), {
+      price: p => fit(p) ? priceFor(p, f.beds) : p.from, lead: p => fit(p) ? `${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from` : `${p.type}s from`,
+      open: p => openDetail(turn, p.id, 'overview'), explore: p => goProject(p.id, unit(p)), register: p => window.AZ.registerInterest(p, unit(p)),
+    }));
   };
   function setView(turn, v) {
     if (!turn.list) return;

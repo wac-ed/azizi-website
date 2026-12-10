@@ -75,3 +75,67 @@ html.ph .pj__rcard, html.ph .pj__related > .pc { flex: 0 0 84%; scroll-snap-alig
   .pc__acts { margin-top: 24px; gap: 8px; grid-template-columns: 1.25fr 1fr; }
   .pc__btn { height: 48px; padding: 0 8px; font-size: 10px; letter-spacing: 1.3px; }
 }
+
+/* ---------- the map view (Figma 841:10025 · PROJECT LIST MAP), built by AZ.mapView in shared.js ---------- */
+.mv { position: relative; container-type: inline-size; }
+.mv__stage { position: relative; aspect-ratio: 1920 / 1080; overflow: hidden; background: #a9a9a9; }
+.mv__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.mv__note { margin-top: 10px; font-size: 12px; color: #8e8176; }
+
+/* pins: small glassy squircles with a square in the middle; the chosen one is copper */
+.mv__pin { position: absolute; z-index: 1; width: 28px; height: 28px; translate: -50% -50%; padding: 0; display: grid; place-items: center; border-radius: 13.4px;
+  background: linear-gradient(180deg, #fff 0%, #7d7d7d 100%); -webkit-backdrop-filter: blur(40px); backdrop-filter: blur(40px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.28); cursor: pointer; transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease; }
+.mv__pin i { width: 6.2px; height: 6.2px; border: 1.3px solid #000; box-sizing: border-box; }
+.mv__pin:hover, .mv__pin:focus-visible { transform: scale(1.18); outline: none; box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 6px 16px rgba(0,0,0,.3); }
+.mv__pin.is-on { z-index: 2; background: linear-gradient(-24.1deg, #ecb588 33.4%, #844b1e 88.2%); }
+
+/* the card beside the chosen pin: above and to the left of it, or flipped near the edges */
+.mv__pop { position: absolute; z-index: 3; width: 455px; box-sizing: border-box; padding: 20px 30px; display: flex; justify-content: space-between; gap: 20px;
+  translate: calc(-100% - 54px) calc(-100% - 14px); background: rgba(241,241,241,.92); -webkit-backdrop-filter: blur(60px); backdrop-filter: blur(60px);
+  border-bottom: 1px solid rgba(0,0,0,.14); animation: mvIn .35s cubic-bezier(.22, 1, .36, 1); }
+.mv__pop.is-right { translate: 54px calc(-100% - 14px); }
+.mv__pop.is-below { translate: calc(-100% - 54px) 14px; }
+.mv__pop.is-right.is-below { translate: 54px 14px; }
+.mv__pop[hidden] { display: none; }
+@keyframes mvIn { from { opacity: 0; } to { opacity: 1; } }
+.mv__txt { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.mv__area { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #000; }
+.mv__name { margin-top: 8px; font-size: 20px; line-height: normal; font-weight: 500; color: #000; }
+.mv__name.is-clickable { cursor: pointer; }
+.mv__name.is-clickable:hover { color: #5d432e; }
+.mv__price { margin-top: 14px; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: rgba(4,4,4,.63); }
+.mv__links { margin-top: auto; padding-top: 36px; display: flex; gap: 24px; }
+.mv__link { padding-bottom: 6px; border-bottom: 1px solid #000; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; color: #000; white-space: nowrap; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.mv__link:hover { color: #5d432e; border-color: #5d432e; }
+.mv__thumb { position: relative; flex: none; width: 143px; height: 131px; overflow: hidden; background: #ddd; }
+.mv__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.mv__thumb.is-clickable { cursor: pointer; }
+.mv__thumb.is-clickable:hover img { transform: scale(1.05); }
+.mv__thumb .wlh--card { position: absolute; right: 4px; top: 4px; left: auto; width: 28px; height: 28px; border-radius: 0; background: none; box-shadow: none; }
+.mv__thumb .wlh--card svg { width: 14px; height: 14px; stroke: #fff; }
+.mv__thumb .wlh--card.is-on svg { fill: #fff; stroke: #fff; }
+
+/* the listing page map runs edge to edge, like the design */
+.sr__map { margin: 36px -179px 0; }
+.sr__map .mv__note { padding: 0 179px; }
+
+/* a narrower map (Ask Azizi results column, phones): a smaller card */
+@container (max-width: 1100px) {
+  .mv__pop { width: 360px; padding: 14px 18px; gap: 14px; translate: calc(-100% - 40px) calc(-100% - 10px); }
+  .mv__pop.is-right { translate: 40px calc(-100% - 10px); }
+  .mv__pop.is-below { translate: calc(-100% - 40px) 10px; }
+  .mv__pop.is-right.is-below { translate: 40px 10px; }
+  .mv__name { font-size: 17px; }
+  .mv__links { padding-top: 22px; gap: 18px; }
+  .mv__thumb { width: 112px; height: 104px; }
+  .mv__pin { width: 24px; height: 24px; border-radius: 11px; }
+}
+/* phones: the card sits under the map */
+html.ph .mv__stage { overflow: visible; margin-bottom: 150px; }
+html.ph .mv__pop, html.ph .mv__pop.is-right, html.ph .mv__pop.is-below, html.ph .mv__pop.is-right.is-below { left: 0 !important; right: 0; top: calc(100% + 10px) !important; width: auto; translate: none; padding: 14px 18px; }
+html.ph .mv__thumb { width: 96px; height: 96px; }
+html.ph .mv__links { padding-top: 16px; }
+html.ph .mv__pin { width: 24px; height: 24px; border-radius: 11px; }
+html.ph .sr__map { margin: 22px -18px 0; }
+html.ph .sr__map .mv__note { padding: 0 18px; }

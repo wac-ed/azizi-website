@@ -111,6 +111,8 @@
       const card = m.closest('.home');
       m.append(heart(card.dataset.id, () => +card.dataset.unit || 0, 'wlh--card'));
     });
+    // map view card photo (AZ.mapView)
+    document.querySelectorAll('.mv__thumb[data-id]').forEach(t => { if (!t.querySelector('.wlh')) t.append(heart(t.dataset.id, () => 0, 'wlh--card')); });
     // home detail panel header, next to close
     const dp = document.getElementById('detail');
     const top = dp && dp.querySelector('.hp__top');

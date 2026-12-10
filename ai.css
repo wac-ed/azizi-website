@@ -168,24 +168,6 @@
 
 /* map */
 .map { position: relative; margin-top: 24px; }
-.map svg { display: block; width: 100%; height: auto; border-radius: 6px; }
-.map__sea { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; fill: #8fa3ad; }
-.map__metro { font-size: 12px; fill: #8e8176; }
-.map__area { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; fill: #8e8176; }
-.map__pin { cursor: pointer; outline: none; }
-.map__halo { fill: rgba(93,67,46,.14); transition: r .3s ease; }
-.map__dot { fill: #5d432e; stroke: #fff; stroke-width: 3; }
-.map__tag rect { fill: #fff; stroke: #e3d8cd; }
-.map__tag text { font-size: 13px; font-weight: 500; fill: #2a211b; }
-.map__pin:hover .map__halo, .map__pin:focus-visible .map__halo, .map__pin.is-on .map__halo { r: 30; fill: rgba(93,67,46,.22); }
-.map__pin.is-on .map__tag rect { fill: #2a211b; stroke: #2a211b; }
-.map__pin.is-on .map__tag text { fill: #f3ece5; }
-.map__pop { position: absolute; left: 20px; bottom: 52px; width: 420px; display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px; border-radius: 6px; background: #fff; box-shadow: 0 12px 40px rgba(30,20,10,.14); animation: rise .35s cubic-bezier(.2,.7,.2,1); }
-.map__pop[hidden] { display: none; }
-.map__pop img { width: 140px; height: 120px; object-fit: cover; border-radius: 3px; }
-.map__pop > div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.map__name { font-size: 18px; line-height: 22px; color: #2a211b; }
-.map__note { margin-top: 10px; font-size: 12px; color: #8e8176; }
 .turn__main { scroll-margin-top: 100px; }
 .turn__side { max-height: calc(100vh / var(--zoom) - 92px - var(--dock-h, 110px) - 16px); overflow-y: auto; scrollbar-width: thin; padding-right: 8px; }
 .turn.is-updating .turn__main, .turn.is-updating .answer-slot { opacity: .35; transition: opacity .3s ease; }
@@ -276,7 +258,6 @@
 /* ---------- Home detail panel ---------- */
 .is-clickable { cursor: pointer; }
 .home__links button { background: none; }
-.map__links { display: flex; gap: 20px; }
 .hp-dim { position: fixed; inset: 0; z-index: 60; background: rgba(20,16,13,.45); opacity: 0; }
 .hp-dim.is-open { opacity: 1; }
 .hp { position: fixed; top: 0; right: 0; bottom: 0; width: 860px; zoom: var(--zoom); z-index: 61; display: flex; flex-direction: column; background: #fbf8f5; color: #2a211b; box-shadow: -30px 0 80px rgba(20,16,13,.25); transform: translateX(100%); }

@@ -142,9 +142,6 @@ html.ph .home__links { gap: 20px; flex-wrap: wrap; }
 html.ph .clarify { padding: 24px 20px; }
 html.ph .clarify__q { font-size: 21px; line-height: 30px; }
 html.ph .sk--media { height: auto; aspect-ratio: 16 / 11; }
-html.ph .map__pop { left: 10px; right: 10px; bottom: 10px; width: auto; grid-template-columns: 96px 1fr; gap: 12px; }
-html.ph .map__pop img { width: 96px; height: 96px; }
-html.ph .map__links { gap: 14px; flex-wrap: wrap; }
 
 /* guides: payment plans + investor guide */
 html.ph .extra__head { flex-wrap: wrap; }
@@ -346,7 +343,6 @@ html.ph .sr__view button { width: 34px; }
 html.ph .sr__grid { margin-top: 22px; grid-template-columns: 1fr; gap: 56px; }
 html.ph .sr__more { margin-top: 56px; }
 html.ph .sr__note { margin: 36px 0 56px; }
-html.ph .sr__map svg { height: 360px; object-fit: cover; }
 html.ph .sf-adv.sr-adv { left: 0; right: 0; top: auto; bottom: 0; width: auto; translate: 0 40px; zoom: 1 !important; max-height: 88svh; }
 html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }
 
