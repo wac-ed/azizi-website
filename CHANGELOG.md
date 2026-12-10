@@ -2,6 +2,27 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.25.0 — 2026-12-10 (luxe motion layer: smooth scroll, text and picture reveals, page changes)
+- A motion layer over the existing pages. No design, content, colour, type, spacing or behaviour changes:
+  it animates only transform, opacity and clip-path, and every heading keeps its exact place.
+- Smooth scroll (Lenis 1.3.30, lerp 0.1, driven by GSAP's frame ticker) on all four pages. The Venice slider
+  still moves one slide per scroll, the categories row still holds and slides, and panels, menus, the
+  wishlist and the assistant still scroll on their own.
+- Home: section headings rise line by line inside masks (GSAP SplitText, 760ms, 55ms apart; gradients kept
+  across lines, screen readers get the whole heading); the hero headline plays as the logo intro hands over,
+  then the search bar and scroll cue; the hero photo settles from 1.1 to 1 over 2s.
+- Home: paragraphs, labels, links, stats, list items and cards fade and rise 32px as they come into view
+  (0.9s, staggered); large photos drift with depth (About, Possibilities cards, Communities, Investment,
+  Clouds; spring-smoothed, whole pixels); the Burj Azizi photo widens from 90% to full width as it reaches
+  the middle of the screen (wide screens only); gallery, category, journal and award pictures open with a
+  curtain wipe (1.2s, staggered).
+- Page changes: clicking a link to another page drops a dark panel with the Azizi logo (900ms); the next
+  page waits for its pictures on screen, then the panel carries on down (700ms). Back/forward is never left covered.
+- Replaces the older motion.js (depth, card lean), smooth.js and the main.js scroll reveals while it is loaded.
+- Off for people who ask for reduced motion (everything shows at once), and with ?luxe=off.
+  Removable: delete the luxe.css, luxe.js and vendor/ lines from the four pages; the older add-ons come back.
+- New files: luxe.js, luxe.css, vendor/ (gsap 3.15.1 with SplitText and CustomEase, lenis 1.3.30).
+
 ## v1.24.0 — 2026-12-10 (More Filters panel on the listing page, from Figma 841:9879)
 - The listing page's Filters button now opens the design's More Filters panel: it slides in from the right
   over a dark, blurred page. Sections: Community (six first, Show more), Property type (Apartments,

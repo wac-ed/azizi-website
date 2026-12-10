@@ -6,6 +6,7 @@
    need it; this add-on steps aside whenever something else is moving the page. */
 (() => {
   const root = document.documentElement;
+  if (root.classList.contains('lx')) return;   // the luxe motion layer (luxe.js) replaces this add-on while it is loaded
   if (/[?&]smooth=off\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const EASE = 110;          // ms: how long the glide takes to close most of the distance (higher = floatier)
   let target = window.scrollY, current = window.scrollY, last = window.scrollY, raf = 0, prevT = 0;

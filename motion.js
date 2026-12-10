@@ -3,6 +3,7 @@
    Add ?motion=off to the address to compare without it. Off for people who ask for reduced motion. */
 (() => {
   const root = document.documentElement;
+  if (root.classList.contains('lx')) return;   // the luxe motion layer (luxe.js) replaces this add-on while it is loaded
   if (/[?&]motion=off\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('mx');
   const phone = () => root.classList.contains('ph');
