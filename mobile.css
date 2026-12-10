@@ -343,8 +343,6 @@ html.ph .sr__view button { width: 34px; }
 html.ph .sr__grid { margin-top: 22px; grid-template-columns: 1fr; gap: 56px; }
 html.ph .sr__more { margin-top: 56px; }
 html.ph .sr__note { margin: 36px 0 56px; }
-html.ph .sf-adv.sr-adv { left: 0; right: 0; top: auto; bottom: 0; width: auto; translate: 0 40px; zoom: 1 !important; max-height: 88svh; }
-html.ph .sf-adv.sr-adv.is-open { translate: 0 0; }
 
 /* home intro on phones: a smaller logo */
 html.ph .intro__logo { width: 230px; height: 50px; }
@@ -485,3 +483,15 @@ html.ph .foot__cols, html.ph .foot__news { width: auto; left: auto; }
 html.ph .foot__btns { width: auto; left: auto; }
 html.ph .foot__social { left: auto; }
 html.ph .foot__cols { grid-template-columns: 1fr 1fr; }
+
+/* More Filters on phones: full width */
+html.ph .flt { width: 100%; zoom: 1; height: 100svh; }
+html.ph .flt__head { padding: 18px 18px 10px; }
+html.ph .flt__body { padding: 0 18px 18px; }
+html.ph .flt__sec { padding: 20px 0; }
+html.ph .flt__tiles { grid-template-columns: 1fr 1fr; }
+html.ph .flt__two { grid-template-columns: 1fr; }
+html.ph .flt__pills { gap: 10px; }
+html.ph .flt__pill { min-height: 42px; padding: 0 16px; font-size: 14px; }
+html.ph .flt__segbtn { font-size: 13px; }
+html.ph .flt__foot { padding: 12px 18px calc(12px + var(--safe-b, 0px)); }

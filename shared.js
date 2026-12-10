@@ -22,7 +22,9 @@ window.AZ = (() => {
     cloud:   { status: 'Best seller', left: 6, size: [760, 1900], plan: '100% on transfer', best: true },
     spire:   { status: 'New launch', left: 96, size: [1120, 2450], plan: '60/40', launch: true, offer: '4% DLD paid by Azizi' },
   };
-  PROJECTS.forEach(p => Object.assign(p, LISTING[p.id] || {}));
+  /* views and buying extras for the listing page's More Filters (sample data); every project is a Dubai freehold */
+  const EXTRAS = { venice: { park: true }, furjan: { park: true }, skyline: { golf: true, park: true }, twin: { park: true }, spire: { golf: true } };
+  PROJECTS.forEach(p => Object.assign(p, { emirate: 'Dubai', freehold: true, golf: false, park: false }, LISTING[p.id] || {}, EXTRAS[p.id] || {}));
   /* the reference list of communities (the home page's Location section, plus the Burj Azizi landmark on Sheikh Zayed Road),
      used by every filter, search and map */
   const COMMUNITIES = ['Al Furjan', 'Um Fanain', 'Jebel Ali', 'Palm Jumeirah', 'Meydan – Riviera', 'Jumeirah Village Circle', 'Azizi Milan',

@@ -2,6 +2,22 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.24.0 — 2026-12-10 (More Filters panel on the listing page, from Figma 841:9879)
+- The listing page's Filters button now opens the design's More Filters panel: it slides in from the right
+  over a dark, blurred page. Sections: Community (six first, Show more), Property type (Apartments,
+  Villas and townhouses, Mansions, Commercial), Price (minimum and maximum in AED; type 900K, 1.5M or a
+  number), Bedrooms, Status (Any · Ready to move in · Off-plan), Handover and Payment plan, Emirate,
+  and two folding groups: Views and nearby (Waterfront, Golf facing, Park facing, Metro nearby,
+  Schools nearby) and Buying options (Limited units left, Freehold).
+- Every choice applies at once; the black button shows the count ("Show 2 projects") and closes the
+  panel; Clear all resets. Close with the cross, Esc or a click on the page behind.
+- The chips under the bar, the page title line and the address all follow the new filters, so a filtered
+  list can still be shared. Older addresses from the home search (?price=1.5M, ?handover=ready) still work.
+- Sample data added for the new filters: every project is a Dubai freehold; golf and park views on a few
+  sample projects; "Schools nearby" uses the existing family-friendly flag, "Limited units left" means
+  fewer than 20 units. There are no Sharjah, mansion or commercial listings yet, so those show 0.
+- The home page search bar and its own filter panel are unchanged.
+
 ## v1.23.0 — 2026-12-10 (map view from Figma 841:10025)
 - One map view for the listing page and Ask Azizi results: the 3D render of the Dubai coast from the
   design, a glassy pin for each home (the chosen one in copper) and a card beside it with community,
