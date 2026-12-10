@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.29.4 — 2026-12-10 (typo)
+- Fixed a stray full stop in the sample question "Find me a 2 bedroom near the metro under AED 1.5M"
+  (it read "under. AED 1.5M") in the hero's typing prompt and Ask Azizi's default question.
+
 ## v1.29.3 — 2026-12-10 (Venice slider: every scroll moves on; slower, softer ease)
 - Fixed: with a mouse wheel, scrolling steadily on the slider counted as one long scroll, so the slide moved
   once and then stayed put until you paused. Each wheel notch now counts as a new scroll once the current

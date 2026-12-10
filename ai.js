@@ -912,6 +912,6 @@
       else { const lastNode = thread.lastElementChild; if (lastNode && asked.length > 1) lastNode.scrollIntoView({ block: 'start' }); }
       return;
     }
-    ask(first || 'Find me a 2 bedroom near the metro under. AED 1.5M');
+    ask(first || 'Find me a 2 bedroom near the metro under AED 1.5M');
   })();
 }

@@ -36,7 +36,7 @@
   const AI_PROMPTS = [
     'Which community suits a family with school-age children?',
     'Show ready to move apartments in Dubai',
-    'Find me a 2 bedroom near the metro under. AED 1.5M',
+    'Find me a 2 bedroom near the metro under AED 1.5M',
     'A waterfront villa handed over in 2028',
   ];
   const POPULAR = ['Azizi Venice', 'Dubai South', 'Ready to move', 'Apartments'];
