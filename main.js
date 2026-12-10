@@ -443,9 +443,8 @@
     }
   })();
 
-  /* Venice slider: on desktop the banner holds on screen and each scroll moves one slide on. The next
-     picture is uncovered right to left (left to right going back) and its details slide in after it.
-     A Skip link jumps to the next section. */
+  /* Venice slider: on desktop the banner holds on screen and each scroll moves one slide on; the pictures
+     simply slide sideways. A Skip link jumps to the next section. */
   const slidesPinned = () => root.classList.contains('slides-pinned');
   (() => {
     const pin = document.getElementById('slidesPin');
@@ -472,12 +471,10 @@
       root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
       update();
     };
-    /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top.
-       A change uncovers the next picture through a mask that runs right to left (left to right going
-       back) while its photo settles inside; the picture underneath drifts the other way and dims, with a
-       soft shadow on the moving edge. The details leave through their own masks and the new ones slide in
-       after them, the same way. A change of mind half-way plays the same movement backwards from where it is. */
-    const EASE = 'cubic-bezier(.65, 0, .35, 1)', PIC = 1000, OUT = 380, IN = 700, IN_AT = 480, GAP = 80;
+    /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top;
+       a change slides the new picture in and the old one out together (back: the other way), and the
+       details switch to the new project. Changing direction half-way runs the slide back from where it is. */
+    const EASE = 'cubic-bezier(.65, 0, .35, 1)', PIC = 800;
     const info = pin.querySelector('.slides__info');
     const q = c => info && info.querySelector(c);
     const fill = id => {
@@ -490,74 +487,30 @@
       pin.querySelectorAll('.wlh--slide').forEach(h => h.classList.toggle('is-off', h.dataset.wl !== id));
       pin.querySelector('.slides').dataset.pj = id;
     };
-    // the details: each line moves through a mask the size of itself (the clip moves against the line)
-    const lines = () => (info ? [...info.querySelectorAll('.slides__loc, .slides__name, .slides__fromline, .slides__cta')] : []);
-    const SHUT = d => (d > 0 ? 'inset(-30% 100% -30% 0)' : 'inset(-30% 0 -30% 100%)');   // hidden past its right (d > 0) or left edge
-    const OPEN = 'inset(-30% 0 -30% 0)';
-    let txt = [], txtT = 0, firstIn = null;
-    const lineIn = (d, delay) => lines().map((e, i) => e.animate(
-      [{ transform: `translateX(${d * 100}%)`, clipPath: SHUT(d) }, { transform: 'translateX(0)', clipPath: OPEN }],
-      { duration: IN, delay: delay + i * GAP, easing: EASE, fill: 'both' }));
-    const settle = list => list.forEach(a => a.finished.then(() => a.cancel(), () => {}));
-    const swapInfo = (slide, animate, d = 1) => {
-      const id = slide && slide.dataset.pj;
-      if (!id || !info) return;
-      clearTimeout(txtT);
-      const from = lines().map(e => { const cs = getComputedStyle(e); return { transform: cs.transform === 'none' ? 'translateX(0)' : cs.transform, clipPath: cs.clipPath === 'none' ? OPEN : cs.clipPath }; });
-      if (!animate || reduce) { if (txt !== firstIn) { txt.forEach(a => a.cancel()); txt = []; } fill(id); return; }   // keeps the first arrival waiting
-      txt.forEach(a => a.cancel()); txt = [];
-      // out through the edge it is heading to, from wherever it is now
-      txt = lines().map((e, i) => e.animate([from[i], { transform: `translateX(${-d * 100}%)`, clipPath: SHUT(-d) }], { duration: OUT, easing: EASE, fill: 'forwards' }));
-      txtT = setTimeout(() => {
-        fill(id);
-        const ins = lineIn(d, IN_AT - OUT);
-        txt.forEach(a => a.cancel());
-        txt = ins; settle(ins);
-      }, OUT);
-    };
-    // first arrival: the details come in from the right once the slider is in view
-    if (info && !reduce && 'IntersectionObserver' in window) {
-      const first = lineIn(1, 0); first.forEach(a => a.pause()); txt = firstIn = first;
-      const seen = new IntersectionObserver(es => es.forEach(e => {
-        if (!e.isIntersecting) return;
-        seen.disconnect();
-        if (txt === first) { first.forEach(a => a.play()); settle(first); }
-      }), { threshold: 0.35 });
-      seen.observe(pin.querySelector('.slides'));
-    }
-    // the picture: mask on the incoming slide, drift and dim on the one underneath, a shadow on the edge
+    const swapInfo = slide => { if (slide && slide.dataset.pj) fill(slide.dataset.pj); };
     const kids = () => [...track.children];
-    const part = (s, cls) => s.querySelector(`.${cls}`) || s.appendChild(Object.assign(document.createElement('span'), { className: cls }));
-    let zTop = 1, pic = null;   // pic: the change on screen { from, to, anims }
+    let zTop = 1, pic = null;   // pic: the slide on screen { from, to, anims }
     const stopPic = () => { if (pic) { pic.anims.forEach(a => a.cancel()); pic = null; } };
     const landed = (p, top) => { if (pic !== p) return; kids()[top].style.zIndex = ++zTop; p.anims.forEach(a => a.cancel()); pic = null; };
     const show = idx => {
       if (idx === cur) return;
       const ks = kids(), prev = cur, d = idx > prev ? 1 : -1;
       cur = idx;
-      if (prev < 0 || reduce || !ks[prev]) { stopPic(); ks[idx].style.zIndex = ++zTop; swapInfo(ks[idx], false); return; }
-      swapInfo(ks[idx], true, d);
-      // a change of mind while the last change is still running: run it backwards from where it is
-      if (pic && pic.from === idx && pic.to === prev) {
+      swapInfo(ks[idx]);
+      if (prev < 0 || reduce || !ks[prev]) { stopPic(); ks[idx].style.zIndex = ++zTop; return; }
+      if (pic && pic.from === idx && pic.to === prev) {   // back the way it came, from where it is
         const p = { from: prev, to: idx, anims: pic.anims };
         pic = p;
         p.anims.forEach(a => a.reverse());
         Promise.all(p.anims.map(a => a.finished)).then(() => landed(p, idx), () => {});
         return;
       }
-      stopPic();   // a new change while another is running: the last one lands at once (its slide is already on top)
-      const inc = ks[idx], out = ks[prev], w = out.offsetWidth || 1920;
+      stopPic();
+      const inc = ks[idx], out = ks[prev], o = { duration: PIC, easing: EASE, fill: 'both' };
       inc.style.zIndex = ++zTop;
-      const edge = part(out, 'slide__edge');
-      edge.classList.toggle('is-back', d < 0);
-      const o = { duration: PIC, easing: EASE, fill: 'both' };
       const anims = [
-        inc.animate([{ clipPath: d > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o),
-        inc.querySelector('img').animate([{ transform: `translateX(${d * 6}%) scale(1.12)` }, { transform: 'translateX(0) scale(1)' }], o),
-        out.querySelector('img').animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-d * 6}%)` }], o),
-        part(out, 'slide__dim').animate([{ opacity: 0 }, { opacity: 0.35 }], o),
-        edge.animate(d > 0 ? [{ transform: `translateX(${w - 240}px)` }, { transform: 'translateX(-240px)' }] : [{ transform: 'translateX(0)' }, { transform: `translateX(${w}px)` }], o),
-        edge.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], { duration: PIC, fill: 'both' }),
+        inc.animate([{ transform: `translateX(${d * 100}%)` }, { transform: 'translateX(0)' }], o),
+        out.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-d * 100}%)` }], o),
       ];
       const p = { from: prev, to: idx, anims };
       pic = p;
@@ -570,7 +523,7 @@
       if (anim) return;                                       // a wheel step or Skip is gliding: it set the slide itself
       const want = Math.min(n - 1, Math.max(0, Math.floor(y / PER + 0.65)));
       show(cur < 0 ? want : cur + Math.sign(want - cur));   // never two slides at once; a third of a screen into the next step changes the slide
-      if (want !== cur) { clearTimeout(update._t); update._t = setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 1050); }   // scrollbar or keys: next slide after this one has played
+      if (want !== cur) { clearTimeout(update._t); update._t = setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 850); }   // scrollbar or keys: next slide after this one has played
       if (skip) skip.classList.toggle('is-on', y >= PER * 0.4 && y < D - PER * 0.4); // hidden on the first slide, fades in with the second, gone on the last
     };
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
@@ -607,7 +560,7 @@
       clearTimeout(tT);
       tT = setTimeout(() => {
         const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
-        if (i !== cur && track.children[i]) { swapInfo(track.children[i], cur >= 0, i > cur ? 1 : -1); cur = i; }
+        if (i !== cur && track.children[i]) { swapInfo(track.children[i]); cur = i; }
       }, 140);
     }, { passive: true });
     /* One slide per scroll: inside the held slider the wheel moves exactly one slide per gesture and glides
@@ -635,7 +588,7 @@
       e.preventDefault();
       if (now < lock || gestureUsed) return;                          // the rest of this flick, or a move still running
       const next = Math.max(0, Math.min(n - 1, at + d));
-      step(next, pageYFor(next * PER), 1000);
+      step(next, pageYFor(next * PER), 800);
     }, { passive: false });
 
     // prev / next arrows: one slide per click (held: glide to that slide's place; phones: scroll the track)
@@ -643,7 +596,7 @@
       const d = +b.dataset.dir, kids = track.children.length;
       if (on) {
         const at = cur < 0 ? 0 : cur, next = (at + d + kids) % kids;
-        show(next); glide(pageYFor(next * PER), 1000);
+        show(next); glide(pageYFor(next * PER), 800);
       } else {
         const w = track.clientWidth || 1, i = Math.round(track.scrollLeft / w);
         track.scrollTo({ left: ((i + d + kids) % kids) * w, behavior: reduce ? 'auto' : 'smooth' });

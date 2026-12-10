@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.29.0 — 2026-12-10 (Venice slider: plain slide)
+- All the slider's effects are removed: no mask reveal, no photo zoom or drift, no dimming or edge shadow,
+  and no text sliding through masks. Each scroll now simply slides the pictures sideways (the new one in, the
+  old one out together, 0.8s); the details switch to the new project at once.
+- Still one picture per scroll, both ways; changing direction half-way slides back from where it is.
+  The wait between steps is shorter (0.8s instead of 1s), so moving through the slider is quicker.
+- Removed the code for the old effects.
+
 ## v1.28.2 — 2026-12-10 (Possibilities cards: no tilt)
 - Removed the tilt on the Possibilities card row: the pictures no longer lean (skew) with the row's speed
   while it is dragged or scrolled sideways. The lean code is removed from motion.js and motion.css;

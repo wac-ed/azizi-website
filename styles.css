@@ -686,13 +686,9 @@ html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }
 html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
 
 /* Venice slider (desktop, while held): the slides sit on top of each other, the one in view on top;
-   main.js uncovers the next picture through a moving mask and moves the details through their own masks */
+   main.js slides the new picture in and the old one out */
 html.slides-pinned .slides__track { display: block; overflow: hidden; isolation: isolate; }
-html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; }
-.slide__dim, .slide__edge { position: absolute; top: 0; bottom: 0; z-index: 2; opacity: 0; pointer-events: none; }
-.slide__dim { left: 0; right: 0; background: #000; }
-.slide__edge { left: 0; width: 240px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.38)); }
-.slide__edge.is-back { background: linear-gradient(270deg, rgba(0,0,0,0), rgba(0,0,0,.38)); }
+html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; backface-visibility: hidden; }
 .slides .wlh--slide { transition: opacity .3s ease; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }
 
