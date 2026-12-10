@@ -535,7 +535,7 @@
       if (reduce) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
       const t0 = performance.now();
       const step = now => {
-        const t = Math.min(1, (now - t0) / ms);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));   // the first frame can be stamped just before the glide began
         window.scrollTo({ top: from + dist * easeIO(t), behavior: 'instant' });
         anim = t < 1 ? requestAnimationFrame(step) : 0;
       };
@@ -655,7 +655,7 @@
       stop();
       const t0 = performance.now(), ms = 1100, ease = t => 1 - Math.pow(1 - t, 3);
       const step = now => {
-        const t = Math.min(1, (now - t0) / ms);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));   // the first frame can be stamped just before the glide began
         window.scrollTo({ top: from + dist * ease(t), behavior: 'instant' });
         anim = t < 1 ? requestAnimationFrame(step) : 0;
       };
@@ -864,7 +864,7 @@
     canvas.classList.add('is-on');
     const t0 = performance.now(); let half = false;
     const tick = now => {
-      const t = Math.min(1, (now - t0) / TDUR);
+      const t = Math.max(0, Math.min(1, (now - t0) / TDUR));
       draw(t);
       if (!half && t >= 0.72) { half = true; done(); }       // the figure may come in as the photo lands
       if (t < 1) return requestAnimationFrame(tick);

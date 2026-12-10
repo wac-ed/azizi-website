@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.29.1 — 2026-12-10 (Venice slider: no wiggle, next scroll moves on)
+- Fixed the wiggle on Azizi Venice and the next scroll seeming blocked. The page glides that move the slider
+  one step (and land the page on the slider) took their timing from the browser's frame clock, and the first
+  frame can be stamped just before the glide started; that gave a small negative step, so the page jumped back
+  a few pixels before moving forward each time. The glides now never step backwards.
+- The same fix is applied to the categories Skip glide and the About photo change, which used the same timing.
+
 ## v1.29.0 — 2026-12-10 (Venice slider: plain slide)
 - All the slider's effects are removed: no mask reveal, no photo zoom or drift, no dimming or edge shadow,
   and no text sliding through masks. Each scroll now simply slides the pictures sideways (the new one in, the
