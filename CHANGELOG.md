@@ -2,6 +2,23 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.22.0 — 2026-12-10 (property listing page and one property card, from Figma 841:9222)
+- New Launches in the menu now opens the listing page (search.html?c=launch). It is a plain link on every
+  page (home, listing, Ask Azizi, project) and in the phone menu.
+- Listing page follows the Figma PROJECT LIST design: white page, "Latest Azizi projects" title and line,
+  collection tabs (Communities, Best Sellers, New Launches, Ready to Move In, Investor Opportunities,
+  More ▾ with Limited-time offers and All homes) with an underline on the open one, a Recommended ▾ sort
+  menu, grid / map switch, three cards a row, Load more (nine at a time), and the home page footer.
+  Filters, filter chips, sort, map, compare and the wishlist work as before; the filter button sits next
+  to Recommended, and the chips show under the bar only while filters are on.
+- One property card everywhere homes are listed: the listing page, Ask Azizi results and Similar homes on
+  the project page. Photo with Compare (top left) and the heart (top right), shown on hover and kept once
+  ticked or saved; a tag such as Just launched, Best seller or Best match (bottom right); community,
+  name and "Apartments from AED …" (or the chosen bedroom price); Register interest and Explore.
+  Explore opens the project page; the photo and the name do what they did before.
+- The facts line and reason chips under each card are gone (not in the design).
+- New card.css; the card is built once, in shared.js (AZ.homeCard).
+
 ## v1.21.0 — 2026-12-09 (latest Figma update of the home page)
 - Square corners throughout, as in the updated Figma: the hero search bar and its AI / Search switch,
   Rotate 360°, View all properties, View full gallery, Chat on WhatsApp, Register interest, the booking

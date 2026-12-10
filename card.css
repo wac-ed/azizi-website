@@ -1,0 +1,77 @@
+/* The property card (Figma 841:9256), used on the listing page, Ask Azizi results and the project page.
+   Photo with Compare (top left), heart (top right) and a tag (bottom right); community, name and price;
+   Register interest + Explore. Built by AZ.homeCard in shared.js. */
+.home.pc { display: flex; flex-direction: column; gap: 0; color: #000; }
+
+/* photo */
+.pc .home__media { position: relative; height: auto; aspect-ratio: 490 / 450; overflow: hidden; background: #e9e1d9; border-radius: 0; }
+.pc .home__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
+.pc:hover .home__media img { transform: scale(1.03); }
+.pc__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.2) 8.3%, rgba(0,0,0,0) 31.9%); }
+
+/* Compare (top left) and the heart (top right) show on hover, and stay once ticked or saved */
+.pc .home__pick { position: absolute; left: 24px; top: 24px; right: auto; bottom: auto; z-index: 2; height: 37px; padding: 0 12px 0 9px; display: flex; align-items: center; gap: 8px;
+  border: 1px solid #fff; border-radius: 34px; background: rgba(208,205,202,.04); backdrop-filter: none; -webkit-backdrop-filter: none;
+  font-size: 12px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; color: #fff; cursor: pointer;
+  opacity: 0; transition: opacity .3s ease, background .25s ease, color .25s ease; }
+.pc .home__pick span { width: 11px; height: 11px; border: 1.5px solid #fff; border-radius: 0; display: grid; place-items: center; font-size: 9px; line-height: 1; }
+.pc .home__pick:hover { background: rgba(255,255,255,.14); }
+.pc .home__pick[aria-pressed="true"] { background: #fff; color: #1e1e1e; opacity: 1; }
+.pc .home__pick[aria-pressed="true"] span { border-color: #1e1e1e; background: #1e1e1e; color: #fff; }
+.pc .wlh--card { position: absolute; left: auto; right: 22px; top: 24px; z-index: 2; width: 37px; height: 37px; border-radius: 0; background: none; box-shadow: none; opacity: 0; transition: opacity .3s ease, transform .25s ease; }
+.pc .wlh--card svg { width: 20px; height: 20px; stroke: #fff; }
+.pc .wlh--card.is-on { opacity: 1; }
+.pc .wlh--card.is-on svg { fill: #fff; stroke: #fff; }
+.pc .wlh--card:hover { transform: scale(1.08); background: none; }
+.pc:hover .home__pick, .pc:hover .wlh--card, .pc:focus-within .home__pick, .pc:focus-within .wlh--card { opacity: 1; }
+@media (hover: none) { .pc .home__pick, .pc .wlh--card { opacity: 1; } }
+
+/* tag (bottom right), e.g. Just launched */
+.pc__tag { position: absolute; right: 24px; bottom: 26px; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 2px;
+  background: rgba(10,10,10,.77); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 11px; line-height: 15px; letter-spacing: 2px; text-transform: uppercase; color: #f8f8f8; pointer-events: none; }
+.pc__tag i { width: 6px; height: 6px; border-radius: 3px; background: rgba(248,248,248,.7); }
+
+/* community, name, price */
+.pc__body { margin-top: 30px; padding: 0 16px; display: flex; flex-direction: column; }
+.pc .home__area { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #000; }
+.pc .home__name { margin-top: 8px; min-height: 53px; font-size: 32px; line-height: normal; font-weight: 400; color: #000; background: none; -webkit-text-fill-color: currentColor; }
+.pc .home__name.is-clickable { cursor: pointer; }
+.pc .home__name.is-clickable:hover { color: #5d432e; }
+.pc .home__price { margin-top: 12px; font-size: 14px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: rgba(4,4,4,.63); }
+.pc .home__price b { font-weight: 500; }
+
+/* Register interest + Explore */
+.pc__acts { margin-top: 36px; display: grid; grid-template-columns: 273fr 200fr; gap: 16px; }
+.pc__btn { height: 56px; padding: 0 16px; display: grid; place-items: center; border: 1px solid #000; background: rgba(208,205,202,.04); font-size: 12px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; color: #1e1e1e; white-space: nowrap; cursor: pointer; transition: background .25s ease, color .25s ease; }
+.pc__btn:hover { background: #1e1e1e; color: #fff; }
+.pc__btn--solid { background: #000; color: #fff; }
+.pc__btn--solid:hover { background: #5d432e; border-color: #5d432e; }
+.pc__btn:focus-visible, .pc .home__pick:focus-visible { outline: 1px solid #5d432e; outline-offset: 3px; }
+
+/* where the card sits */
+.pj__related { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; }
+
+/* phones */
+html.ph .pc .home__media { aspect-ratio: 490 / 450; }
+html.ph .pc .home__pick { left: 14px; top: 14px; height: 32px; font-size: 11px; }
+html.ph .pc .wlh--card { right: 10px; top: 12px; width: 36px; height: 36px; }
+html.ph .pc__tag { right: 14px; bottom: 14px; }
+html.ph .pc__body { margin-top: 20px; padding: 0 4px; }
+html.ph .pc .home__name { min-height: 0; font-size: 26px; }
+html.ph .pc__acts { margin-top: 22px; gap: 10px; }
+html.ph .pc__btn { height: 50px; padding: 0 10px; font-size: 11px; letter-spacing: 1.4px; }
+html.ph .pj__rcard, html.ph .pj__related > .pc { flex: 0 0 84%; scroll-snap-align: start; }
+
+/* narrower cards (Ask Azizi results, three to a row in the results column; phones) */
+.home.pc { container-type: inline-size; }
+@container (max-width: 440px) {
+  .pc .home__pick { left: 16px; top: 16px; height: 32px; padding: 0 10px 0 8px; font-size: 11px; letter-spacing: 1.4px; }
+  .pc .wlh--card { right: 12px; top: 14px; }
+  .pc__tag { right: 16px; bottom: 16px; padding: 6px 10px; font-size: 10px; letter-spacing: 1.6px; }
+  .pc__body { margin-top: 22px; padding: 0 8px; }
+  .pc .home__name { min-height: 0; font-size: 24px; }
+  .pc .home__price { font-size: 12px; letter-spacing: 1.4px; }
+  .pc__acts { margin-top: 24px; gap: 8px; grid-template-columns: 1.25fr 1fr; }
+  .pc__btn { height: 48px; padding: 0 8px; font-size: 10px; letter-spacing: 1.3px; }
+}

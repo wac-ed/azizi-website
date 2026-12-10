@@ -57,11 +57,21 @@
     try { history.replaceState(null, '', `${location.pathname}${u.toString() ? `?${u}` : ''}`); } catch (e) { /* file:// */ }
   }
 
-  /* ---------- header: title, summary, collections ---------- */
+  /* ---------- header: title, summary, collections (Figma 841:9459, 841:9463) ---------- */
   const titleEl = document.getElementById('srTitle'), subEl = document.getElementById('srSub'), colsEl = document.getElementById('srCols');
+  const HEAD = {   // title and line under it for each collection
+    all: ['All Azizi projects', 'Every Azizi community in Dubai, with homes from studios to penthouses.'],
+    launch: ['Latest Azizi projects', 'Discover Azizi’s Dubai properties with innovative design and prime locations.'],
+    best: ['Best-selling Azizi projects', 'The Azizi addresses buyers are choosing most right now.'],
+    ready: ['Ready to move in', 'Finished Azizi homes you can move into or rent out today.'],
+    investor: ['Investor opportunities', 'Azizi projects picked for rental yield, payment plans and growth.'],
+    offer: ['Limited-time offers', 'Azizi projects with a current offer or a special payment plan.'],
+  };
+  const TABS = [['all', 'Communities'], ['best', 'Best Sellers'], ['launch', 'New Launches'], ['ready', 'Ready to Move In'], ['investor', 'Investor Opportunities']];
+  const MORE = [['offer', 'Limited-time offers']];
+  const CHEV = '<svg class="sr__chev" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg>';
   function renderHead(list) {
-    const units = list.reduce((n, p) => n + p.left, 0), comms = new Set(list.map(p => p.area)).size;
-    titleEl.textContent = list.length ? `${units} units across ${comms} ${comms > 1 ? 'communities' : 'community'}.` : 'No homes match yet.';
+    titleEl.textContent = HEAD[col][0];
     const bits = [];
     if (fv.type) bits.push(fv.type === 'villa' ? 'Villas & townhouses' : 'Apartments');
     if (fv.beds != null) bits.push(fv.beds === 0 ? 'Studios' : fv.beds === 4 ? '4+ bedrooms' : `${fv.beds} bedroom${fv.beds > 1 ? 's' : ''}`);
@@ -69,23 +79,43 @@
     if (fv.price) bits.push(`Under AED ${fv.price}`);
     if (fv.handover) bits.push(label('handover', fv.handover));
     if (fv.waterfront) bits.push('Waterfront'); if (fv.metro) bits.push('Near the metro');
-    if (col !== 'all') bits.unshift(COLS.find(c => c[0] === col)[1]);
-    subEl.textContent = bits.length ? bits.join(' · ') : 'All Azizi homes in Dubai';
-    colsEl.replaceChildren(...COLS.map(([id, name, test]) => {
-      const n = PROJECTS.filter(p => fits(p) && test(p)).length;
-      const b = el('button', 'sr__col'); b.type = 'button'; b.setAttribute('role', 'tab');
+    subEl.textContent = bits.length ? `${list.length} project${list.length === 1 ? '' : 's'} · ${bits.join(' · ')}` : HEAD[col][1];
+    const tab = (id, name) => {
+      const b = el('button', 'sr__col', name); b.type = 'button'; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(col === id));
-      b.append(name, el('span', null, String(n)));
       b.addEventListener('click', () => { col = id; render(); });
       return b;
-    }));
+    };
+    const more = el('div', 'sr__dd sr__dd--more');
+    const mb = el('button', 'sr__col'); mb.type = 'button'; mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false');
+    const inMore = MORE.find(m => m[0] === col);
+    mb.setAttribute('aria-selected', String(!!inMore));
+    mb.innerHTML = `<span></span>${CHEV}`; mb.firstChild.textContent = inMore ? inMore[1] : 'More';
+    const menu = el('div', 'sr__menu'); menu.hidden = true;
+    MORE.forEach(([id, name]) => { const o = tab(id, name); o.setAttribute('role', 'menuitem'); menu.append(o); });
+    menu.append(tab('all', 'All homes'));
+    mb.addEventListener('click', () => toggleMenu(more));
+    more.append(mb, menu);
+    colsEl.replaceChildren(...TABS.map(([id, name]) => tab(id, name)), more);
   }
+  /* small drop-down menus: Recommended (sort) and More (collections) */
+  function toggleMenu(dd, force) {
+    const menu = dd.querySelector('.sr__menu'), btn = dd.querySelector('[aria-expanded]');
+    const open = force != null ? force : menu.hidden;
+    document.querySelectorAll('.sr__dd').forEach(d => { if (d !== dd) { d.querySelector('.sr__menu').hidden = true; d.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false'); } });
+    menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('.sr__dd')) document.querySelectorAll('.sr__dd').forEach(d => toggleMenu(d, false)); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sr__dd').forEach(d => toggleMenu(d, false)); });
+  const sortWrap = document.getElementById('srSortWrap');
+  document.getElementById('srSortBtn').addEventListener('click', () => toggleMenu(sortWrap));
 
   /* ---------- toolbar: active filters, sort, view ---------- */
   const chipsEl = document.getElementById('srChips'), allText = document.getElementById('srAllText');
   function renderBar() {
     const keys = activeKeys();
-    allText.textContent = keys.length ? `All filters · ${keys.length}` : 'All filters';
+    allText.textContent = keys.length ? `Filters · ${keys.length}` : 'Filters';
+    document.getElementById('srActive').hidden = !keys.length;
     document.getElementById('srAll').classList.toggle('is-on', keys.length > 0);
     chipsEl.replaceChildren(...keys.map(k => {
       const c = el('span', 'sr__chip', label(k, fv[k]));
@@ -98,7 +128,8 @@
   document.getElementById('srClear').addEventListener('click', () => { reset(); col = 'all'; render(); });
   const reset = () => Object.keys(fv).forEach(k => { fv[k] = k === 'waterfront' || k === 'metro' ? false : null; });
   document.querySelectorAll('#srSort button').forEach(b => b.addEventListener('click', () => {
-    sort = b.dataset.sort; document.querySelectorAll('#srSort button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderList();
+    sort = b.dataset.sort; document.querySelectorAll('#srSort button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('srSortText').textContent = b.textContent; toggleMenu(sortWrap, false); renderList();
   }));
   document.querySelectorAll('#srView button').forEach(b => b.addEventListener('click', () => {
     view = b.dataset.view; document.querySelectorAll('#srView button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderList();
@@ -112,43 +143,27 @@
     try { sessionStorage.setItem('azizi.project', JSON.stringify(data)); } catch (e) { /* ignore */ }
     location.href = 'project.html';
   };
-    /* the same home card as the Ask Azizi results */
+  /* the property card (shared with Ask Azizi and the project page: AZ.homeCard) */
   function card(p, i) {
-    const a = el('article', 'home rise'); a.dataset.id = p.id; a.dataset.unit = String(unitIdx(p)); a.style.setProperty('--d', `${Math.min(i, 6) * 90}ms`);
-    const m = el('div', 'home__media is-clickable');
-    const img = el('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy'; m.append(img);
-    m.append(el('span', `home__badge${p.status === 'New launch' || p.best ? ' home__badge--top' : ''}`, p.status));
-    const pick = el('button', 'home__pick'); pick.type = 'button';
-    pick.append(el('span'), document.createTextNode('Compare'));
-    pick.setAttribute('aria-pressed', String(picked.includes(p.id))); pick.setAttribute('aria-label', `Compare ${p.name}`);
-    pick.addEventListener('click', () => togglePick(p.id));
-    m.append(pick);
-    m.addEventListener('click', e => { if (!e.target.closest('.home__pick, .wlh')) goProject(p.id, unitIdx(p)); });
-    a.append(m);
-    const body = el('div');
-    body.append(el('p', 'home__area', p.area));
-    const nm = el('h3', 'home__name grad-text grad-cat is-clickable', p.name); nm.addEventListener('click', () => goProject(p.id, unitIdx(p)));
-    body.append(nm);
-    const price = el('p', 'home__price'), u = unitsFor(p)[unitIdx(p)];
-    if (fv.beds != null) price.append(`${u.label} from `, el('b', null, aed(shownPrice(p))), el('span', 'home__price-sub', ` · starts at ${aed(p.from)}`));
-    else price.append('From ', el('b', null, aed(p.from)));
-    body.append(price);
-    body.append(el('p', 'home__facts', `${bedsText(p.beds)} · ${p.handover === 'Ready' ? 'Ready to move' : `Handover ${p.handover}`} · ${p.type}s`));
-    const w = el('div', 'home__why');
-    [p.offer, `${p.left < 20 ? 'Only ' : ''}${p.left} units left`, `${p.plan} plan`].filter(Boolean).forEach(r => w.append(el('span', r === p.offer ? 'is-offer' : null, r)));
-    body.append(w);
-    const links = el('div', 'home__links');
-    const v = el('button', 'link-cta link-cta--brown', 'View details'); v.type = 'button'; v.addEventListener('click', () => goProject(p.id, unitIdx(p)));
-    const reg = el('button', 'link-cta link-cta--brown', 'Register interest'); reg.type = 'button'; reg.addEventListener('click', () => AZ.registerInterest(p, unitIdx(p)));
-    links.append(v, reg); body.append(links);
-    a.append(body);
-    return a;
+    const u = unitsFor(p)[unitIdx(p)];
+    return AZ.homeCard(p, {
+      unit: unitIdx(p), delay: Math.min(i % PAGE, 6) * 90,
+      lead: fv.beds != null ? `${u.label} from` : null, price: shownPrice(p),
+      pick: { on: picked.includes(p.id), toggle: togglePick },
+      open: () => goProject(p.id, unitIdx(p)), explore: () => goProject(p.id, unitIdx(p)),
+    });
   }
+  const PAGE = 9;   // cards per page; Load more adds the next nine
+  let shown = PAGE;
+  const moreBtn = document.getElementById('srMore');
+  moreBtn.addEventListener('click', () => { shown += PAGE; renderList(true); });
   const featured = (a, b) => (b.status === 'New launch') - (a.status === 'New launch') || (!!b.best - !!a.best) || a.from - b.from;
   const sorted = list => list.slice().sort(sort === 'asc' ? (a, b) => shownPrice(a) - shownPrice(b) : sort === 'desc' ? (a, b) => shownPrice(b) - shownPrice(a) : featured);
   let current = [];
-  function renderList() {
+  function renderList(more) {
+    if (!more) shown = PAGE;
     const list = sorted(current);
+    moreBtn.hidden = view !== 'grid' || list.length <= shown;
     grid.hidden = view !== 'grid' || !list.length; mapBox.hidden = view !== 'map' || !list.length; empty.hidden = !!list.length;
     if (!list.length) {
       empty.replaceChildren(el('p', 'sr__emptyT', 'Nothing matches all of that yet.'), el('p', null, 'Try removing a filter, or ask Azizi for something similar.'));
@@ -156,7 +171,10 @@
       empty.append(btn);
       return;
     }
-    if (view === 'grid') grid.replaceChildren(...list.map(card));
+    if (view === 'grid') {
+      if (more) grid.append(...list.slice(grid.children.length, shown).map((p, i) => card(p, i)));
+      else grid.replaceChildren(...list.slice(0, shown).map(card));
+    }
     else renderMap(list);
   }
 
@@ -274,6 +292,16 @@
   document.getElementById('srAll').addEventListener('click', openAdv);
   dim.addEventListener('click', closeAdv);
   adv.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdv(); });
+
+  /* ---------- footer (same as the home page): newsletter, Ask AI ---------- */
+  const news = document.getElementById('newsForm');
+  if (news) news.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = news.elements.email.value.trim(), msg = news.querySelector('.foot__msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Please enter a valid email address.'; news.elements.email.focus(); return; }
+    msg.textContent = 'Thanks, you’re on the list for launch announcements.'; news.reset();
+  });
+  document.querySelectorAll('[data-ask-open]').forEach(b => b.addEventListener('click', () => { if (window.AZAsk && window.AZAsk.open) window.AZAsk.open(); }));
 
   /* ---------- render ---------- */
   function render(keepAdv) {

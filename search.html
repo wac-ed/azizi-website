@@ -3,26 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="scale.js?v=1.21.0"></script>
-  <script src="wishlist.js?v=1.21.0" defer></script>
-  <script src="mnav.js?v=1.21.0" defer></script>
-  <title>Property search · Azizi</title>
+  <script src="scale.js?v=1.22.0"></script>
+  <script src="wishlist.js?v=1.22.0" defer></script>
+  <script src="mnav.js?v=1.22.0" defer></script>
+  <title>Azizi projects · Azizi</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.21.0">
-  <link rel="stylesheet" href="ai.css?v=1.21.0">
-  <link rel="stylesheet" href="wishlist.css?v=1.21.0">
-  <link rel="stylesheet" href="assistant.css?v=1.21.0">
-  <link rel="stylesheet" href="search.css?v=1.21.0">
-  <link rel="stylesheet" href="mobile.css?v=1.21.0">
+  <link rel="stylesheet" href="styles.css?v=1.22.0">
+  <link rel="stylesheet" href="ai.css?v=1.22.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.22.0">
+  <link rel="stylesheet" href="assistant.css?v=1.22.0">
+  <link rel="stylesheet" href="search.css?v=1.22.0">
+  <link rel="stylesheet" href="card.css?v=1.22.0">
+  <link rel="stylesheet" href="mobile.css?v=1.22.0">
 </head>
 <body class="ai-page sr-page">
   <header class="nav is-light" id="nav">
     <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
     <div class="nav__row">
       <nav class="nav__left" aria-label="Primary">
+        <a class="nav__link" href="search.html?c=launch">New Launches</a>
         <button class="nav__link has-caret" type="button">Property<span class="chev"></span></button>
         <button class="nav__link has-caret" type="button">Communities<span class="chev"></span></button>
         <button class="nav__link nav__link--medium has-caret" type="button">Retail<span class="chev"></span></button>
@@ -48,39 +50,72 @@
 
   <main class="page sr" id="top">
     <section class="sr__head">
-      <nav class="sr__crumbs" aria-label="Breadcrumb"><a href="index.html">← Home</a><span>/</span><span>Communities</span><span>/</span><span aria-current="page">Search results</span></nav>
-      <p class="sr__eyebrow">Property search</p>
-      <h1 class="sr__title grad-text grad-cat" id="srTitle">Homes</h1>
+      <h1 class="sr__title" id="srTitle">Latest Azizi projects</h1>
       <p class="sr__sub" id="srSub"></p>
-      <div class="sr__cols" id="srCols" role="tablist" aria-label="Collections"></div>
     </section>
     <section class="sr__body">
       <div class="sr__bar">
-        <div class="sr__filters">
-          <button type="button" class="sr__all" id="srAll"><img src="assets/sf-filters.svg" alt="" aria-hidden="true"><span id="srAllText">All filters</span></button>
-          <div class="sr__chips" id="srChips"></div>
-          <button type="button" class="sr__clear" id="srClear">Clear all</button>
-        </div>
+        <div class="sr__cols" id="srCols" role="tablist" aria-label="Collections"></div>
         <div class="sr__tools">
-          <span class="sr__lab">Sort</span>
-          <div class="sr__sort" id="srSort">
-            <button type="button" data-sort="featured" aria-pressed="true">Featured</button>
-            <button type="button" data-sort="asc" aria-pressed="false">Price ↑</button>
-            <button type="button" data-sort="desc" aria-pressed="false">Price ↓</button>
+          <button type="button" class="sr__box sr__all" id="srAll"><img src="assets/sf-filters.svg" alt="" aria-hidden="true"><span id="srAllText">Filters</span></button>
+          <div class="sr__dd" id="srSortWrap">
+            <button type="button" class="sr__box" id="srSortBtn" aria-haspopup="listbox" aria-expanded="false"><span id="srSortText">Recommended</span><svg class="sr__chev" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg></button>
+            <div class="sr__menu" id="srSort" role="listbox" aria-label="Sort" hidden>
+              <button type="button" role="option" data-sort="featured" aria-pressed="true">Recommended</button>
+              <button type="button" role="option" data-sort="asc" aria-pressed="false">Price: low to high</button>
+              <button type="button" role="option" data-sort="desc" aria-pressed="false">Price: high to low</button>
+            </div>
           </div>
-          <div class="sr__view" id="srView">
-            <button type="button" data-view="grid" aria-pressed="true">Grid</button>
-            <button type="button" data-view="map" aria-pressed="false">Map</button>
+          <div class="sr__view" id="srView" role="group" aria-label="View">
+            <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.5.5h6v6h-6zM.5 9.5h6v6h-6zM9.5 9.5h6v6h-6zM9.5.5h6v6h-6z"/></svg></button>
+            <button type="button" data-view="map" aria-pressed="false" aria-label="Map"><svg viewBox="0 0 17.5 15" aria-hidden="true"><path d="M11.42 2.14 6.08.75.75 2.14v12.13l5.33-1.4m0-12.12v12.12m5.34-10.73 5.33-1.39v12.12l-5.33 1.4-5.34-1.4m5.34-10.73v12.13"/></svg></button>
           </div>
         </div>
+      </div>
+      <div class="sr__active" id="srActive">
+        <div class="sr__chips" id="srChips"></div>
+        <button type="button" class="sr__clear" id="srClear">Clear all</button>
       </div>
       <div class="grid sr__grid" id="srGrid"></div>
       <div class="map sr__map" id="srMap" hidden></div>
       <div class="sr__empty" id="srEmpty" hidden></div>
+      <div class="sr__more"><button type="button" class="sr__load" id="srMore" hidden>Load more</button></div>
       <p class="sr__note">Sample listings for this prototype. Prices, sizes and availability are indicative.</p>
     </section>
-    <div class="sr__spacer"></div>
   </main>
+
+  <!-- footer, as on the home page -->
+    <footer class="foot">
+      <img class="foot__logo" src="assets/logo-foot.svg" alt="Azizi">
+      <div class="foot__btns">
+        <a class="foot__btn foot__btn--solid" href="index.html#book">Get in touch</a>
+        <button type="button" class="foot__btn" data-ask-open>Ask AI</button>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div class="foot__col"><p class="foot__h">Explore</p><a href="search.html">Communities</a><a href="search.html">Properties</a><a href="#">Retail</a><a href="search.html?c=best">Best seller</a><a href="search.html?c=launch">New launches</a><a href="#">Virtual tour</a></div>
+        <div class="foot__col"><p class="foot__h">Services</p><a href="#">Handover procedure</a><a href="#">Online payment</a><a href="#">Invest with Azizi</a><a href="index.html#book">Book appointment</a><a href="#">Broker academy</a><a href="#">Partner registration</a></div>
+        <div class="foot__col"><p class="foot__h">Company</p><a href="index.html#about">About</a><a href="search.html?c=ready">Delivered projects</a><a href="#">Media</a><a href="#">Careers</a><a href="#">Leadership</a><a href="#">Site map</a></div>
+      </nav>
+      <form class="foot__news" id="newsForm" novalidate>
+        <p class="foot__h">Newsletter</p>
+        <div class="foot__row">
+          <input type="email" name="email" placeholder="Announce launches and release dates early." aria-label="Email for launch announcements" required>
+          <button type="submit" class="foot__sub" aria-label="Subscribe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 16l6-6-6-6"/></svg></button>
+        </div>
+        <p class="foot__msg" role="status"></p>
+      </form>
+      <div class="foot__social">
+        <a href="#" aria-label="X"><img src="assets/soc-x.svg" alt=""></a>
+        <a href="#" aria-label="YouTube"><img src="assets/soc-yt.svg" alt=""></a>
+        <a href="#" aria-label="Instagram"><img src="assets/soc-ig.svg" alt=""></a>
+        <a href="#" aria-label="LinkedIn"><img src="assets/soc-in.svg" alt=""></a>
+      </div>
+      <a class="foot__top" href="#top">Move top<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></a>
+      <div class="foot__legal">
+        <p>© 2026 Azizi Properties</p>
+        <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Asset Usage Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Country and Language</a><a href="#">Sitemap</a><a href="#">Cookie preferences</a></nav>
+      </div>
+    </footer>
 
   <div class="dock" id="dock">
     <div class="compare" id="compare" hidden>
@@ -102,8 +137,8 @@
     <div class="cmp__body" id="cmpBody"></div>
   </dialog>
 
-  <script src="shared.js?v=1.21.0"></script>
-  <script src="assistant.js?v=1.21.0"></script>
-  <script src="search.js?v=1.21.0"></script>
+  <script src="shared.js?v=1.22.0"></script>
+  <script src="assistant.js?v=1.22.0"></script>
+  <script src="search.js?v=1.22.0"></script>
 </body>
 </html>

@@ -190,43 +190,15 @@
     if (note) box.append(el('span', 'understood__note', note));
   };
 
-  const card = (p, f, i, best) => {
-    const a = el('article', 'home rise'); a.dataset.id = p.id; a.style.setProperty('--d', `${i * 90}ms`);
-    a.dataset.unit = String(f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0); // read by the wishlist
-    const m = el('div', 'home__media');
-    const img = el('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy';
-    m.append(img);
-    if (best) m.append(el('span', 'home__badge home__badge--top', 'Best match'));
-    else if (!p.real) m.append(el('span', 'home__badge', 'Sample listing'));
-    const pick = el('button', 'home__pick'); pick.type = 'button';
-    pick.append(el('span'), document.createTextNode('Compare'));
-    pick.setAttribute('aria-pressed', String(picked.includes(p.id)));
-    pick.setAttribute('aria-label', `Compare ${p.name}`);
-    pick.addEventListener('click', () => togglePick(p.id));
-    m.append(pick);
-    a.append(m);
-    const body = el('div');
-    body.append(el('p', 'home__area', p.area));
-    const nm = el('h3', 'home__name grad-text grad-cat', p.name); nm.classList.add('is-clickable');
-    nm.addEventListener('click', () => openDetail(currentTurnOf(a), p.id, 'overview'));
-    body.append(nm);
-    const price = el('p', 'home__price');
-    if (f.beds != null && f.beds >= p.beds[0] && f.beds <= p.beds[1]) price.append(`${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from `, el('b', null, aed(priceFor(p, f.beds))), el('span', 'home__price-sub', ` · starts at ${aed(p.from)}`));
-    else price.append('From ', el('b', null, aed(p.from)));
-    body.append(price);
-    body.append(el('p', 'home__facts', `${bedsText(p.beds)} · ${p.handover === 'Ready' ? 'Ready to move' : `Handover ${p.handover}`} · ${p.type}s`));
-    const w = el('div', 'home__why'); reasons(p, f).forEach(r => w.append(el('span', null, r)));
-    body.append(w);
-    const links = el('div', 'home__links');
-    const v = el('button', 'link-cta link-cta--brown', 'View details'); v.type = 'button';
-    v.addEventListener('click', () => goProject(p.id, f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0));
-    const reg = el('button', 'link-cta link-cta--brown', 'Register interest'); reg.type = 'button';
-    reg.addEventListener('click', () => window.AZ.registerInterest(p, f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0));
-    links.append(v, reg);
-    m.classList.add('is-clickable');
-    m.addEventListener('click', e => { if (!e.target.closest('.home__pick')) openDetail(currentTurnOf(a), p.id, 'overview'); });
-    body.append(links);
-    a.append(body);
+  const card = (p, f, i, best) => {   // the shared property card (AZ.homeCard, Figma 841:9256)
+    const unit = f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0;
+    const bedsFit = f.beds != null && f.beds >= p.beds[0] && f.beds <= p.beds[1];
+    const a = window.AZ.homeCard(p, {
+      unit, delay: i * 90, tag: best ? 'Best match' : undefined,
+      lead: bedsFit ? `${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from` : null, price: bedsFit ? priceFor(p, f.beds) : p.from,
+      pick: { on: picked.includes(p.id), toggle: togglePick },
+      open: () => openDetail(currentTurnOf(a), p.id, 'overview'), explore: () => goProject(p.id, unit),
+    });
     return a;
   };
 

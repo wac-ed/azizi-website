@@ -207,5 +207,42 @@ window.AZ = (() => {
     name.focus();
   }
 
-  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest };
+  /* ---------- the property card (Figma 841:9256): photo with Compare, heart and a tag; community, name,
+     price; Register interest + Explore. One builder for the listing page, Ask Azizi and the project page.
+     o: { tag, lead, price, unit, delay, pick: { on, toggle } | null, open, explore, register } ---------- */
+  const TAGS = { 'New launch': 'Just launched' };
+  const shortArea = a => a.replace(/\s–\s*Azizi .*$/, '');   // 'Dubai South – Azizi Venice' → 'Dubai South'
+  function homeCard(p, o = {}) {
+    const a = el('article', 'home pc rise'); a.dataset.id = p.id; a.dataset.unit = String(o.unit || 0);
+    if (o.delay != null) a.style.setProperty('--d', `${o.delay}ms`);
+    const m = el('div', 'home__media is-clickable');
+    const img = el('img'); img.src = p.img; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
+    m.append(img, el('span', 'pc__shade'));
+    if (o.pick) {
+      const pick = el('button', 'home__pick'); pick.type = 'button';
+      pick.append(el('span'), document.createTextNode('Compare'));
+      pick.setAttribute('aria-pressed', String(!!o.pick.on)); pick.setAttribute('aria-label', `Compare ${p.name}`);
+      pick.addEventListener('click', () => o.pick.toggle(p.id));
+      m.append(pick);
+    }
+    const tag = o.tag === undefined ? (TAGS[p.status] || p.status) : o.tag;
+    if (tag) { const t = el('span', 'pc__tag'); t.append(el('i'), document.createTextNode(tag)); m.append(t); }
+    if (o.open) m.addEventListener('click', e => { if (!e.target.closest('.home__pick, .wlh')) o.open(); });
+    const body = el('div', 'pc__body');
+    const nm = el('h3', 'home__name', p.name);
+    if (o.open) { nm.classList.add('is-clickable'); nm.addEventListener('click', o.open); }
+    const price = el('p', 'home__price');
+    price.append(`${o.lead || `${p.type}s from`} `, el('b', null, aed(o.price != null ? o.price : p.from)));
+    body.append(el('p', 'home__area', shortArea(p.area)), nm, price);
+    const acts = el('div', 'pc__acts');
+    const reg = el('button', 'pc__btn', 'Register interest'); reg.type = 'button';
+    reg.addEventListener('click', () => (o.register || (() => registerInterest(p, o.unit || 0)))());
+    const ex = el('button', 'pc__btn pc__btn--solid', 'Explore'); ex.type = 'button';
+    if (o.explore) ex.addEventListener('click', o.explore);
+    acts.append(reg, ex);
+    a.append(m, body, acts);
+    return a;
+  }
+
+  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest, homeCard, shortArea };
 })();

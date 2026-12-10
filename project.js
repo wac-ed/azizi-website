@@ -171,16 +171,7 @@
   rel.append(head('You may also like', 'Similar homes'));
   const rg = el('div', 'pj__related');
   PROJECTS.filter(x => x.id !== p.id).sort((a, b) => (b.area === p.area) - (a.area === p.area) || Math.abs(a.from - p.from) - Math.abs(b.from - p.from)).slice(0, 3)
-    .forEach(x => {
-      const c = el('article', 'pj__rcard');
-      const m = el('div', 'pj__rmedia'); const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; m.append(im);
-      const pr = el('p', 'pj__rprice'); pr.append('From ', el('b', null, aed(x.from)));
-      const l = el('div', 'pj__rlinks');
-      l.append(btn('hp__link', 'View details', () => goProject(x.id)), btn('hp__link', 'Register interest', () => registerInterest(x, 0)));
-      c.append(m, el('p', 'eyebrow eyebrow--brown', x.area), el('h3', 'pj__rname', x.name), pr, el('p', 'pj__rfacts', `${bedsText(x.beds)} · ${x.handover === 'Ready' ? 'Ready to move' : `Handover ${x.handover}`}`), l);
-      m.addEventListener('click', () => goProject(x.id));
-      rg.append(c);
-    });
+    .forEach((x, i) => rg.append(window.AZ.homeCard(x, { delay: i * 90, open: () => goProject(x.id), explore: () => goProject(x.id), register: () => registerInterest(x, 0) })));
   rel.append(rg);
 
   /* 10 · summary bar, fixed to the bottom once the title has scrolled away */
