@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.29.3 — 2026-12-10 (Venice slider: every scroll moves on; slower, softer ease)
+- Fixed: with a mouse wheel, scrolling steadily on the slider counted as one long scroll, so the slide moved
+  once and then stayed put until you paused. Each wheel notch now counts as a new scroll once the current
+  slide has finished; the fading tail of a trackpad flick still doesn't count, so nothing is skipped.
+- Slower: each picture now takes 1.5s (was 1.1s); landing on Azizi Venice takes 0.8s.
+- Softer: the picture and the page both use a stronger ease in and out (quint, cubic-bezier(.83, 0, .17, 1)).
+
 ## v1.29.2 — 2026-12-10 (Venice slider: lands, then one picture per scroll, slower, eased)
 - Arriving on the slider, the page lands softly on Azizi Venice (0.65s, easing out) and stays there; the
   rest of that scroll can no longer restart the landing (that caused a 1px jitter). The next scroll moves
