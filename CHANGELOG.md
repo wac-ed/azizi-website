@@ -2,6 +2,22 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.28.0 — 2026-12-10 (Venice slider: new right-to-left reveal)
+- The old slide change is removed: the whole slide no longer pushes in from the right, and the project
+  details no longer rise from below.
+- New picture change: the next picture is uncovered through a mask running right to left, while its photo
+  settles inside (from a little zoomed and to the right); the picture underneath drifts the other way and
+  dims, with a soft shadow on the moving edge. 1 second, ease cubic-bezier(.65, 0, .35, 1).
+- New details change: location, name, price and Explore each leave through their own mask toward the left,
+  then the new ones slide in from the right through the same masks, one line after another.
+- Going back up mirrors it (left to right), and changing direction half-way plays the movement backwards
+  from where it is, so going back and forth stays smooth. When the slider first comes into view its details
+  slide in from the right.
+- Phones: the photos still swipe sideways; the details follow with the same masked slide in the swipe's
+  direction. Reduced motion: the slide just changes.
+- Removed unused code: the old wipe and its edge class, the rise-in keyframes and their swap classes, and
+  the switched-off slow-zoom on the active slide.
+
 ## v1.27.0 — 2026-12-10 (phone Filters sheet, from Figma 964:6071)
 - On phones, the listing page's Filters button opens the design's bottom sheet: Filters title with a close
   button, Project category (All, Communities, Best Sellers, New Launches, Ready to Move In, Investor

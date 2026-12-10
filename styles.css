@@ -235,8 +235,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes heroSettle { from { scale: 1.07; opacity: .6; } to { scale: 1; opacity: 1; } }
 .hero__orb { animation: orbBreath 6s ease-in-out infinite; }
 @keyframes orbBreath { 50% { opacity: .75; scale: 1.06; } }
-.slide img { transition: scale 6s ease-out; scale: 1.05; }
-.slide.is-active img { scale: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-fade, .grow, .reveal-media img:first-child { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
@@ -633,7 +631,6 @@ html.slides-pinned .slides__skip { display: inline-flex; position: absolute; rig
 .slide { overflow: hidden; }
 
 /* ============ Venice banner (Figma Frame 241): static photos, info row ============ */
-.slide img, .slide.is-active img { scale: none !important; transition: none !important; }
 .slides__info { position: absolute; left: 180px; top: 861px; right: auto; bottom: auto; width: 1560px; height: 131px; display: block; pointer-events: none; }
 .slides__info .slides__loc, .slides__info .slides__from { margin: 0; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; font-weight: 400; color: #fff; }
 .slides__info .slides__cta { pointer-events: auto; gap: 6px; }
@@ -688,30 +685,16 @@ html.cat-pinned .cat__skip.is-on { opacity: 1; pointer-events: auto; }
    past the left edge, and the heading and copy on the left move out with them */
 html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
 
-/* Venice slider (desktop, while held): slides sit on top of each other; the next one wipes in
-   from the right edge over the current one, with a soft shadow on its moving edge */
-/* the wipe is two opposite slides (the slide frame moves in from the right while its picture
-   moves the other way by the same amount, so the picture itself stays still) — moved by the graphics chip,
-   no repainting, smooth everywhere */
-html.slides-pinned .slides__track { display: block; overflow: hidden; }
-html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; transform: translate3d(100%, 0, 0); transition: transform .9s cubic-bezier(.65, 0, .35, 1); will-change: transform; backface-visibility: hidden; }
-html.slides-pinned .slide > img, html.slides-pinned .slide > .slide__shade { transform: translate3d(-100%, 0, 0); transition: transform .9s cubic-bezier(.65, 0, .35, 1) !important; will-change: transform; backface-visibility: hidden; }
-html.slides-pinned .slide:first-child, html.slides-pinned .slide.is-shown,
-html.slides-pinned .slide:first-child > img, html.slides-pinned .slide.is-shown > img,
-html.slides-pinned .slide:first-child > .slide__shade, html.slides-pinned .slide.is-shown > .slide__shade { transform: translate3d(0, 0, 0); }
-html.slides-pinned .slide::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 220px; background: linear-gradient(90deg, rgba(0,0,0,.38), rgba(0,0,0,0)); opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 2; }
-html.slides-pinned .slide.is-wiping::after { opacity: 1; }
-
-/* each Venice-slider slide is its own project. The panel swaps with the picture: the lines fade out
-   upward, then the new ones rise in one after another, in reading order. */
-.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__fromline, .slides__info .slides__cta { transition: opacity .25s ease, translate .25s ease; }
-.slides.is-out .slides__info .slides__loc, .slides.is-out .slides__info .slides__name, .slides.is-out .slides__info .slides__fromline, .slides.is-out .slides__info .slides__cta { opacity: 0; translate: 0 -14px; }
-.slides.is-in .slides__info .slides__loc, .slides.is-in .slides__info .slides__name, .slides.is-in .slides__info .slides__fromline, .slides.is-in .slides__info .slides__cta { animation: slInfoIn .6s cubic-bezier(.2,.7,.2,1) both; }
-.slides.is-in .slides__info .slides__loc { animation-delay: .08s; }
-.slides.is-in .slides__info .slides__name { animation-delay: .14s; }
-.slides.is-in .slides__info .slides__fromline { animation-delay: .2s; }
-.slides.is-in .slides__info .slides__cta { animation-delay: .26s; }
-@keyframes slInfoIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+/* Venice slider (desktop, while held): the slides sit on top of each other, the one in view on top;
+   main.js uncovers the next picture through a moving mask and moves the details through their own masks */
+html.slides-pinned .slides__track { display: block; overflow: hidden; isolation: isolate; }
+html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; }
+.slide > img { will-change: transform; backface-visibility: hidden; }
+.slide__dim, .slide__edge { position: absolute; top: 0; bottom: 0; z-index: 2; opacity: 0; pointer-events: none; }
+.slide__dim { left: 0; right: 0; background: #000; }
+.slide__edge { left: 0; width: 240px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.38)); will-change: transform, opacity; }
+.slide__edge.is-back { background: linear-gradient(270deg, rgba(0,0,0,0), rgba(0,0,0,.38)); }
+.slides__info .slides__loc, .slides__info .slides__name, .slides__info .slides__fromline, .slides__info .slides__cta { will-change: transform, clip-path; }
 .slides .wlh--slide { transition: opacity .3s ease; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }
 
