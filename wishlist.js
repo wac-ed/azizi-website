@@ -155,10 +155,11 @@
     const bar = document.querySelector('.mnav');
     if (!bar || bar.querySelector('.mnav__wl')) return;
     const b = el('button', 'mnav__wl'); b.type = 'button'; b.setAttribute('aria-label', 'Wishlist');
-    b.innerHTML = SVG;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 18C9.53444 15.6187 6 13.5694 6 10.5139C6 8.57318 7.74603 7 9.9 7C10.875 7 11.7477 7.33361 12.5 7.91667C13.2523 7.33361 14.125 7 15.1 7C17.254 7 19 8.57318 19 10.5139C19 13.5694 15.4656 15.6187 12.5 18Z"/></svg>';   // Figma 961:6003 header heart
     const c = el('b', 'wl-count'); c.setAttribute('aria-hidden', 'true'); b.append(c); counts.add(c);
     b.addEventListener('click', open);
-    bar.insertBefore(b, bar.querySelector('.mnav__burger'));
+    const right = bar.querySelector('.mnav__r');
+    if (right) right.append(b); else bar.insertBefore(b, bar.querySelector('.mnav__burger'));
     paintCounts();
   };
   function paintCounts() {

@@ -495,3 +495,67 @@ html.ph .flt__pills { gap: 10px; }
 html.ph .flt__pill { min-height: 42px; padding: 0 16px; font-size: 14px; }
 html.ph .flt__segbtn { font-size: 13px; }
 html.ph .flt__foot { padding: 12px 18px calc(12px + var(--safe-b, 0px)); }
+
+/* ============ Phone listing, cards and footer (Figma 961:6003 · Project list · iPhone 16, v1.26.0) ============ */
+html.ph body.ai-page, html.ph body.sr-page { padding-top: 60px; }
+html.ph .sr { padding: 0 20px; }
+html.ph .sr__head { padding-top: 24px; }
+html.ph .sr__title { font-size: 24px; line-height: 30.78px; font-weight: 300; color: #3e2510; }
+html.ph .sr__sub { margin-top: 9px; font-size: 10.22px; line-height: 14.6px; color: #525252; }
+/* only Filters and the grid / map switch on phones: the tabs and the sort are left out (their choices are in Filters) */
+html.ph .sr__cols, html.ph #srSortWrap { display: none; }
+html.ph .sr__body { margin-top: 22px; }
+html.ph .sr__tools { justify-content: space-between; align-items: flex-start; height: 47px; gap: 12px; }
+html.ph .sr__all { width: 144px; height: 48px; min-height: 48px; margin-top: -0.5px; padding: 0 12px; gap: 8px; justify-content: flex-start; box-sizing: border-box;
+  border: 1px solid #e6ddd4; border-radius: 6px; background: #fff; font-size: 14px; line-height: 19px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #34261c; white-space: nowrap; overflow: hidden; }
+html.ph .sr__all img:not(.sr__all-ph) { display: none; }
+html.ph .sr__all .sr__all-ph { display: block; width: 18px; height: 18px; flex: none; filter: none; }
+html.ph .sr__all.is-on { border-color: #34261c; color: #34261c; }
+html.ph .sr__view { height: 47px; margin-left: auto; }
+html.ph .sr__view button { width: 38px; }
+html.ph .sr__grid { margin-top: 22px; gap: 32px; }
+html.ph .sr__more { margin-top: 22px; }
+html.ph .sr__load { min-height: 44px; box-sizing: border-box; padding-bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-bottom: 0; color: #6f6155; }
+html.ph .sr__load::after { content: ""; display: block; width: 88px; height: 1px; margin: 0 auto; background: #d1c0b0; }
+html.ph .sr__note { margin: 28px 0 36px; }
+
+/* the property card on phones, everywhere it is used */
+html.ph .pc .home__media { height: 270px; aspect-ratio: auto; }
+html.ph .pc__shade { display: none; }
+html.ph .pc .home__pick { left: 12px; top: 12px; height: 40px; padding: 0 12px 0 9px; gap: 8px; background: rgba(25,22,20,.79); font-size: 12px; letter-spacing: 1.92px; opacity: 1; }
+html.ph .pc .home__pick span { width: 11px; height: 11px; }
+html.ph .pc .wlh--card { right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 2px; background: rgba(25,22,20,.77); opacity: 1; }
+html.ph .pc .wlh--card:hover { transform: none; background: rgba(25,22,20,.77); }
+html.ph .pc .wlh--card svg { width: 20px; height: 20px; stroke-width: 1.8; }
+html.ph .pc__tag { right: 12px; bottom: 12px; padding: 7px 12px; font-size: 11px; letter-spacing: 2px; }
+html.ph .pc__body { margin-top: 14px; padding: 0; }
+html.ph .pc .home__area { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; }
+html.ph .pc .home__name { margin-top: 5px; min-height: 0; font-size: 27.2px; line-height: normal; }
+html.ph .pc .home__price { margin-top: 5px; font-size: 14px; line-height: 14px; letter-spacing: 1.92px; }
+html.ph .pc__acts { margin-top: 14px; gap: 8px; grid-template-columns: 1fr 1fr; }
+html.ph .pc__btn { height: 44px; padding: 0 8px; font-size: 12px; letter-spacing: 1.92px; }
+
+/* the footer on phones, every page: logo and buttons, newsletter with the social links, then the three link groups, then the small print */
+html.ph .foot { padding: 30px 20px 28px; gap: 24px; background: #faf8f6; border-top: 1px solid #e9e3dd; }
+html.ph .foot__logo { order: 1; width: 142px; height: 31px; }
+html.ph .foot__btns { order: 2; gap: 8px; margin-top: -8px; }
+html.ph .foot__btn { height: 44px; font-size: 12px; letter-spacing: 1.92px; }
+html.ph .foot__news { order: 3; display: flex; flex-direction: column; gap: 10px; }
+html.ph .foot__news .foot__h { font-size: 12px; line-height: 16.8px; letter-spacing: 2.304px; color: #000; }
+html.ph .foot__row { margin: 0; padding: 4px 4px 4px 12px; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; background: #f4f4f4; border: 0; border-bottom: 1px solid #e3e3e3; border-radius: 0; }
+html.ph .foot__row input { flex: 1; min-width: 0; height: 100%; padding: 0; font-size: 12.74px; line-height: 12.74px; letter-spacing: .91px; background: none; border: 0; }
+html.ph .foot__sub { flex: none; width: 49px; height: 49px; border-radius: 0; background: #fff; }
+html.ph .foot__msg { margin-top: 0; }
+html.ph .foot__social { order: 4; justify-content: center; gap: 8px; margin-top: -12px; }
+html.ph .foot__social a { width: 44px; height: 44px; border-color: rgba(0,0,0,.22); }
+html.ph .foot__cols { order: 5; display: flex; flex-direction: column; gap: 20px; }
+html.ph .foot__col { flex-direction: row; flex-wrap: wrap; gap: 10px 12px; }
+html.ph .foot__col .foot__h { flex: 0 0 100%; margin: 0 0 -4px; font-size: 11.4px; line-height: 15.96px; letter-spacing: 2.1888px; color: #000; }
+html.ph .foot__col a { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; white-space: nowrap; color: #000; }
+html.ph .foot__legal { order: 6; padding-top: 14px; gap: 12px; border-top: 1px solid #e9e3dd; }
+html.ph .foot__legal p { font-size: 11px; line-height: 16.5px; letter-spacing: 2.2px; font-weight: 600; }
+html.ph .foot__legal nav { gap: 8px 12px; }
+html.ph .foot__legal a { font-size: 12.5px; color: rgba(0,0,0,.6); }
+html.ph .foot__top { order: 7; }
+html.ph .pj__related { scroll-padding-inline: var(--pad); }   /* the first Similar home lines up with the page edge instead of snapping to the screen edge */
+@media (min-width: 600px) { html.ph .sr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }   /* large phones and tablets: two cards a row */

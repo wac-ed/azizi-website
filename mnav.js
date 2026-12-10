@@ -17,7 +17,25 @@
   burger.setAttribute('aria-label', 'Open menu');
   burger.setAttribute('aria-expanded', 'false');
   burger.setAttribute('aria-controls', 'mnavSheet');
-  bar.append(home, burger);
+  /* Figma 961:6003: menu + language on the left, logo in the middle, search + wishlist on the right */
+  const left = el('div', 'mnav__l'), right = el('div', 'mnav__r');
+  const pref = nav.querySelector('.nav__pref');
+  if (pref) {
+    const lang = el('button', 'mnav__lang', `<span>${pref.textContent.trim()}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.9764 10.0006L6.85156 5.87577L8.03006 4.69727L13.3334 10.0006L8.03006 15.3038L6.85156 14.1253L10.9764 10.0006Z"/></svg>`);
+    lang.type = 'button';
+    lang.setAttribute('aria-label', `Language: ${pref.textContent.trim()}`);
+    lang.addEventListener('click', () => pref.click());
+    left.append(burger, lang);
+  } else left.append(burger);
+  const find = [...nav.querySelectorAll('.nav__action')].find(a => /search/i.test(a.textContent));
+  if (find) {
+    const s = el('button', 'mnav__find', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8696 14.8696L19 19M15.913 10.9565C15.913 13.6939 13.6939 15.913 10.9565 15.913C8.21911 15.913 6 13.6939 6 10.9565C6 8.21911 8.21911 6 10.9565 6C13.6939 6 15.913 8.21911 15.913 10.9565Z"/></svg>');
+    s.type = 'button';
+    s.setAttribute('aria-label', 'Search');
+    s.addEventListener('click', () => find.click());
+    right.append(s);
+  }
+  bar.append(left, home, right);
 
   const sheet = el('div', 'mnav__sheet');
   sheet.id = 'mnavSheet';

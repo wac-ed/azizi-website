@@ -144,3 +144,4 @@ html.flt-open { overflow: hidden; }
 .flt__go:hover { background: #2a211b; }
 .flt button:focus-visible, .flt summary:focus-visible { outline: 2px solid #5d432e; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .flt, .flt-dim { transition: none; } }
+.sr__all .sr__all-ph { display: none; }   /* the phone Filters icon (Figma 961:6003) */

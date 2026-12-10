@@ -2,6 +2,22 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.26.0 — 2026-12-10 (phone listing, header, cards and footer, from Figma 961:6003)
+- Phone header on every page: menu and EN on the left, the Azizi logo in the middle, search and wishlist on the
+  right, on the design's light frosted bar. The menu, search (goes to the home search) and wishlist still do
+  what they did; over the home photo the header stays white as before.
+- Phone listing page: smaller title and line under it, a rounded Filters box with the design's icon and the
+  grid / map switch beside it. The tabs and the Recommended sort are left out on phones (their choices are in
+  Filters). Cards run full width with 32px between them; Load more has the short beige rule under it.
+  Large phones and tablets (600px and wider) show two cards a row.
+- Property card on phones, everywhere it is used (listing, Ask Azizi results, project page Similar homes):
+  270px photo, Compare as a dark pill and the heart in a dark square, both always shown; tighter type and
+  spacing; two equal buttons. The project page's Similar homes row now lines up with the page edge.
+- Phone footer on every page: logo and buttons, then the newsletter with the social links centred under it,
+  then Explore / Services / Company with their links running on together, then the small print, on the
+  light footer background with a hairline above.
+- Desktop is unchanged.
+
 ## v1.25.1 — 2026-12-10 (undo v1.25.0)
 - The luxe motion layer from v1.25.0 is taken out: luxe.js, luxe.css and vendor/ (GSAP, SplitText, CustomEase,
   Lenis) are removed and the four pages no longer load them. The site is back to v1.24.0, including the
