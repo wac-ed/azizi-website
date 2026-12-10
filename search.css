@@ -145,3 +145,46 @@ html.flt-open { overflow: hidden; }
 .flt button:focus-visible, .flt summary:focus-visible { outline: 2px solid #5d432e; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .flt, .flt-dim { transition: none; } }
 .sr__all .sr__all-ph { display: none; }   /* the phone Filters icon (Figma 961:6003) */
+
+/* ---------- Phones: the Filters sheet (Figma 964:6071 · Project filters · Open menu) ---------- */
+.msf { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; max-height: calc(100svh - 24px); display: flex; flex-direction: column; box-sizing: border-box;
+  background: #fff; border: 1px solid #e6ddd4; border-bottom: 0; border-radius: 18px 18px 0 0; overflow: hidden; color: #34261c;
+  transform: translateY(100%); transition: transform .36s cubic-bezier(.22, 1, .36, 1); }
+.msf.is-open { transform: none; }
+.msf[hidden], .msf-dim[hidden] { display: none; }
+.msf-dim { position: fixed; inset: 0; z-index: 80; background: rgba(20,14,10,.4); opacity: 0; transition: opacity .3s ease; }
+.msf-dim.is-open { opacity: 1; }
+.msf__head { flex: none; padding: 10px 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; touch-action: none; }
+.msf__handle { width: 32px; height: 4px; border-radius: 2px; background: #cdbeb0; }
+.msf__titlerow { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.msf__title { margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; color: #34261c; }
+.msf__close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 22px; background: #f7f3ef; cursor: pointer; }
+.msf__close img { width: 19px; height: 19px; }
+.msf__div { flex: none; height: 1px; background: #e6ddd4; }
+.msf__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 16px; }
+.msf__sec { display: flex; flex-direction: column; gap: 6px; }
+.msf__sec:first-child { gap: 8px; }
+.msf__h { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: #34261c; }
+.msf__list { display: flex; flex-direction: column; border: 1px solid #e6ddd4; border-radius: 8px; overflow: hidden; }
+.msf__opt { min-height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: #fff; text-align: left;
+  font: 400 14px/19px var(--font); color: #34261c; cursor: pointer; }
+.msf__opt + .msf__opt { border-top: 1px solid #e6ddd4; }
+.msf__opt.is-on { background: #f7f3ef; font-weight: 600; }
+.msf__opt img { width: 18px; height: 18px; flex: none; }
+.msf__more img, .msf__morefilters img { width: 16px; height: 16px; transition: transform .25s ease; }
+.msf__more.is-open img { transform: rotate(90deg); }
+.msf__sub { padding-left: 24px; }
+.msf__select { position: relative; display: block; }
+.msf__select select { width: 100%; min-height: 44px; padding: 0 40px 0 12px; border: 1px solid #e6ddd4; border-radius: 8px; background: #fff; -webkit-appearance: none; appearance: none;
+  font: 400 14px/19px var(--font); color: #34261c; cursor: pointer; }
+.msf__select img { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none; }
+.msf__views { display: flex; gap: 8px; }
+.msf__view { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #e6ddd4; border-radius: 8px; background: #fff;
+  font: 400 14px/19px var(--font); color: #34261c; cursor: pointer; }
+.msf__view img { width: 16px; height: 16px; }
+.msf__view.is-on { background: #f7f3ef; border-color: #523a29; font-weight: 500; }
+.msf__foot { flex: none; padding: 12px 20px calc(16px + var(--safe-b, 0px)); display: flex; gap: 10px; }
+.msf__reset { width: 96px; height: 48px; border: 1px solid #e6ddd4; border-radius: 8px; background: #fff; font: 500 14px/19px var(--font); color: #523a29; cursor: pointer; }
+.msf__go { flex: 1; min-height: 48px; border: 0; border-radius: 8px; background: #523a29; font: 600 14px/19px var(--font); color: #fff; cursor: pointer; }
+.msf__opt:focus-visible, .msf__view:focus-visible, .msf__close:focus-visible, .msf__reset:focus-visible, .msf__go:focus-visible, .msf__select select:focus-visible { outline: 2px solid #523a29; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .msf, .msf-dim { transition: none; } }

@@ -2,6 +2,17 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.27.0 — 2026-12-10 (phone Filters sheet, from Figma 964:6071)
+- On phones, the listing page's Filters button opens the design's bottom sheet: Filters title with a close
+  button, Project category (All, Communities, Best Sellers, New Launches, Ready to Move In, Investor
+  Opportunities, and More, which opens Limited-time offers inline), Sort by, and View (Grid or Map).
+- Choices apply together with Show projects; Reset sets them back to All, Recommended and Grid. Close, a tap
+  outside, Esc or a swipe down cancels without changing the list.
+- A "More filters" row in the sheet opens the full filters panel (community, type, price, bedrooms, status,
+  views and nearby), as before.
+- "Communities" in the sheet means every community, the same as All (there is no separate collection for it).
+- Desktop is unchanged: Filters still opens the More Filters panel there.
+
 ## v1.26.0 — 2026-12-10 (phone listing, header, cards and footer, from Figma 961:6003)
 - Phone header on every page: menu and EN on the left, the Azizi logo in the middle, search and wishlist on the
   right, on the design's light frosted bar. The menu, search (goes to the home search) and wishlist still do

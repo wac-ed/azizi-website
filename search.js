@@ -332,7 +332,109 @@
     setTimeout(() => { if (!adv.classList.contains('is-open')) { adv.hidden = true; dim.hidden = true; } }, 300);
     document.getElementById('srAll').focus({ preventScroll: true });
   }
-  document.getElementById('srAll').addEventListener('click', openAdv);
+  document.getElementById('srAll').addEventListener('click', () => (document.documentElement.classList.contains('ph') ? openSheet() : openAdv()));
+
+  /* ---------- phones: the Filters sheet (Figma 964:6071) ----------
+     Project category, Sort by and View, picked freely and applied together with Show projects;
+     close, a tap outside or a swipe down cancels. "More filters" opens the full filters panel. */
+  const hel = (tag, cls, html) => { const n = el(tag, cls); n.innerHTML = html; return n; };   // el() with markup inside
+  const SHEET_CATS = [['all', 'All'], ['all', 'Communities'], ['best', 'Best Sellers'], ['launch', 'New Launches'], ['ready', 'Ready to Move In'], ['investor', 'Investor Opportunities']];
+  const SORTS = [...document.querySelectorAll('#srSort button')].map(b => [b.dataset.sort, b.textContent]);
+  const sheet = el('aside', 'msf'); sheet.hidden = true; sheet.id = 'srSheet';
+  sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'msfTitle');
+  const sheetDim = el('div', 'msf-dim'); sheetDim.hidden = true;
+  document.body.append(sheetDim, sheet);
+  let draft = null, moreOpen = false;
+  function paintSheet() {
+    const d = draft, ico = n => `<img src="assets/msf-${n}.svg" alt="" aria-hidden="true">`;
+    sheet.replaceChildren();
+    const head = el('div', 'msf__head');
+    const handle = el('div', 'msf__handle'); handle.setAttribute('aria-hidden', 'true');
+    const row = el('div', 'msf__titlerow');
+    const x = hel('button', 'msf__close', ico('close')); x.type = 'button'; x.setAttribute('aria-label', 'Close filters');
+    x.addEventListener('click', () => closeSheet());
+    const h = el('h2', 'msf__title', 'Filters'); h.id = 'msfTitle';
+    row.append(h, x); head.append(handle, row);
+    const body = el('div', 'msf__body');
+    const sec = (title, cls) => { const g = el('div', `msf__sec${cls ? ` ${cls}` : ''}`); g.setAttribute('role', 'group'); g.setAttribute('aria-label', title); g.append(el('h3', 'msf__h', title)); body.append(g); return g; };
+    // project category: one list; "Communities" is every community, the same as All
+    const cats = el('div', 'msf__list');
+    const opt = (id, name, first) => {
+      const on = first && d.col === id;
+      const b = hel('button', `msf__opt${on ? ' is-on' : ''}`, `<span></span>${on ? ico('check') : ''}`); b.type = 'button';
+      b.firstChild.textContent = name; b.setAttribute('aria-pressed', String(on));
+      b.addEventListener('click', () => { d.col = id; paintSheet(); });
+      return b;
+    };
+    SHEET_CATS.forEach(([id, name], i) => cats.append(opt(id, name, i !== 1)));
+    const moreSel = MORE.find(m => m[0] === d.col);
+    const mb = hel('button', `msf__opt msf__more${moreOpen ? ' is-open' : ''}`, `<span>More</span>${ico('right')}`); mb.type = 'button';
+    mb.setAttribute('aria-expanded', String(moreOpen || !!moreSel));
+    mb.addEventListener('click', () => { moreOpen = !moreOpen; paintSheet(); });
+    cats.append(mb);
+    if (moreOpen || moreSel) MORE.forEach(([id, name]) => { const o = opt(id, name, true); o.classList.add('msf__sub'); cats.append(o); });
+    sec('Project category').append(cats);
+    // sort
+    const sw = el('label', 'msf__select');
+    const sel = el('select'); sel.setAttribute('aria-label', 'Sort by');
+    SORTS.forEach(([v, t]) => { const o = el('option', null, t); o.value = v; o.selected = d.sort === v; sel.append(o); });
+    sel.addEventListener('change', () => { d.sort = sel.value; });
+    sw.append(sel); sw.insertAdjacentHTML('beforeend', ico('down'));
+    sec('Sort by').append(sw);
+    // view
+    const vw = el('div', 'msf__views');
+    [['grid', 'Grid'], ['map', 'Map']].forEach(([v, t]) => {
+      const b = hel('button', `msf__view${d.view === v ? ' is-on' : ''}`, `${ico(v)}<span>${t}</span>`); b.type = 'button';
+      b.setAttribute('aria-pressed', String(d.view === v));
+      b.addEventListener('click', () => { d.view = v; paintSheet(); });
+      vw.append(b);
+    });
+    sec('View').append(vw);
+    // the detailed filters (community, type, price, bedrooms, status…) live in the full panel
+    const n = activeKeys().length;
+    const mf = hel('button', 'msf__opt msf__morefilters', `<span>More filters${n ? ` · ${n}` : ''}</span>${ico('right')}`); mf.type = 'button';
+    mf.addEventListener('click', () => { closeSheet(); setTimeout(openAdv, 260); });
+    const mfl = el('div', 'msf__list'); mfl.append(mf);
+    sec('Community, type, price and more').append(mfl);
+    const foot = el('div', 'msf__foot');
+    const r = el('button', 'msf__reset', 'Reset'); r.type = 'button';
+    r.addEventListener('click', () => { draft = { col: 'all', sort: 'featured', view: 'grid' }; moreOpen = false; paintSheet(); });
+    const go = el('button', 'msf__go', 'Show projects'); go.type = 'button';
+    go.addEventListener('click', applySheet);
+    foot.append(r, go);
+    sheet.append(head, el('div', 'msf__div'), body, el('div', 'msf__div'), foot);
+    dragToClose(head);
+  }
+  function openSheet() {
+    draft = { col, sort, view }; moreOpen = false;
+    paintSheet();
+    sheet.hidden = false; sheetDim.hidden = false;
+    document.documentElement.classList.add('flt-open');
+    requestAnimationFrame(() => { sheet.classList.add('is-open'); sheetDim.classList.add('is-open'); });
+    setTimeout(() => { const c = sheet.querySelector('.msf__close'); c && c.focus({ preventScroll: true }); }, 50);
+  }
+  function closeSheet(refocus = true) {
+    sheet.classList.remove('is-open'); sheetDim.classList.remove('is-open'); sheet.style.transform = '';
+    if (adv.hidden) document.documentElement.classList.remove('flt-open');
+    setTimeout(() => { if (!sheet.classList.contains('is-open')) { sheet.hidden = true; sheetDim.hidden = true; } }, 320);
+    if (refocus) document.getElementById('srAll').focus({ preventScroll: true });
+  }
+  function applySheet() {
+    const d = draft;
+    if (d.sort !== sort) { const b = document.querySelector(`#srSort button[data-sort="${d.sort}"]`); if (b) b.click(); }
+    if (d.view !== view) { const b = document.querySelector(`#srView button[data-view="${d.view}"]`); if (b) b.click(); }
+    closeSheet();
+    if (d.col !== col) { col = d.col; render(); }
+  }
+  // a swipe down on the sheet's top bar closes it
+  function dragToClose(handleEl) {
+    let y0 = null, dy = 0;
+    handleEl.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }, { passive: true });
+    handleEl.addEventListener('touchmove', e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    handleEl.addEventListener('touchend', () => { sheet.style.transition = ''; if (dy > 90) closeSheet(); else sheet.style.transform = ''; y0 = null; });
+  }
+  sheetDim.addEventListener('click', () => closeSheet());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden && sheet.classList.contains('is-open')) closeSheet(); });
   dim.addEventListener('click', closeAdv);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !adv.hidden && adv.classList.contains('is-open')) closeAdv(); });
 
