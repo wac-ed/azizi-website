@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.25.1 — 2026-12-10 (undo v1.25.0)
+- The luxe motion layer from v1.25.0 is taken out: luxe.js, luxe.css and vendor/ (GSAP, SplitText, CustomEase,
+  Lenis) are removed and the four pages no longer load them. The site is back to v1.24.0, including the
+  earlier smooth scroll (smooth.js), depth motion (motion.js) and scroll reveals.
+
 ## v1.25.0 — 2026-12-10 (luxe motion layer: smooth scroll, text and picture reveals, page changes)
 - A motion layer over the existing pages. No design, content, colour, type, spacing or behaviour changes:
   it animates only transform, opacity and clip-path, and every heading keeps its exact place.
