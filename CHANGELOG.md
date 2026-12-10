@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.29.2 — 2026-12-10 (Venice slider: lands, then one picture per scroll, slower, eased)
+- Arriving on the slider, the page lands softly on Azizi Venice (0.65s, easing out) and stays there; the
+  rest of that scroll can no longer restart the landing (that caused a 1px jitter). The next scroll moves
+  to the next picture.
+- Each picture now slides a little slower (1.1s instead of 0.8s), easing in and out, and the page moves
+  to the slide's place with the same ease-in-out, in step with the picture.
+- Scrolling while a landing or a slide is still running waits for it to finish, so a flick never skips
+  a picture.
+
 ## v1.29.1 — 2026-12-10 (Venice slider: no wiggle, next scroll moves on)
 - Fixed the wiggle on Azizi Venice and the next scroll seeming blocked. The page glides that move the slider
   one step (and land the page on the slider) took their timing from the browser's frame clock, and the first

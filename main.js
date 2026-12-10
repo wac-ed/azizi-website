@@ -455,7 +455,8 @@
     let on = false, raf = 0, n = 0, D = 0, anim = 0;
     let cur = -1;                // slide in view
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const easeIO = t => 1 - Math.pow(1 - t, 3);   // starts at once, lands softly
+    const easeOut = t => 1 - Math.pow(1 - t, 3);                                            // landing on the slider: starts at once, lands softly
+    const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // one slide on: eases in and out
     const slTop = () => parseFloat(root.style.getPropertyValue('--slTop')) || 0;
     const progress = () => slTop() - pin.getBoundingClientRect().top / zoom(); // 0 … D while held
     const pageYFor = y => window.scrollY + pin.getBoundingClientRect().top - (slTop() - y) * zoom();
@@ -474,7 +475,7 @@
     /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top;
        a change slides the new picture in and the old one out together (back: the other way), and the
        details switch to the new project. Changing direction half-way runs the slide back from where it is. */
-    const EASE = 'cubic-bezier(.65, 0, .35, 1)', PIC = 800;
+    const EASE = 'cubic-bezier(.65, 0, .35, 1)', PIC = 1100;   // the picture's slide: eases in and out
     const info = pin.querySelector('.slides__info');
     const q = c => info && info.querySelector(c);
     const fill = id => {
@@ -523,11 +524,11 @@
       if (anim) return;                                       // a wheel step or Skip is gliding: it set the slide itself
       const want = Math.min(n - 1, Math.max(0, Math.floor(y / PER + 0.65)));
       show(cur < 0 ? want : cur + Math.sign(want - cur));   // never two slides at once; a third of a screen into the next step changes the slide
-      if (want !== cur) { clearTimeout(update._t); update._t = setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 850); }   // scrollbar or keys: next slide after this one has played
+      if (want !== cur) { clearTimeout(update._t); update._t = setTimeout(() => { if (!raf) raf = requestAnimationFrame(update); }, 1150); }   // scrollbar or keys: next slide after this one has played
       if (skip) skip.classList.toggle('is-on', y >= PER * 0.4 && y < D - PER * 0.4); // hidden on the first slide, fades in with the second, gone on the last
     };
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; } };
-    const glide = (to, ms) => {
+    const glide = (to, ms, ease = easeInOut) => {
       stop();
       if (window.AZSmooth) window.AZSmooth.cancel();
       const from = window.scrollY, dist = to - from;
@@ -536,7 +537,7 @@
       const t0 = performance.now();
       const step = now => {
         const t = Math.max(0, Math.min(1, (now - t0) / ms));   // the first frame can be stamped just before the glide began
-        window.scrollTo({ top: from + dist * easeIO(t), behavior: 'instant' });
+        window.scrollTo({ top: from + dist * ease(t), behavior: 'instant' });
         anim = t < 1 ? requestAnimationFrame(step) : 0;
       };
       anim = requestAnimationFrame(step);
@@ -564,7 +565,7 @@
       }, 140);
     }, { passive: true });
     /* One slide per scroll: inside the held slider the wheel moves exactly one slide per gesture and glides
-       the page to that slide's place while the wipe plays, so a flick never skips a slide. A flick that
+       the page to that slide's place while the pictures slide, so a flick never skips a slide. A flick that
        would carry the page into the slider stops on its first slide (from above) or last (from below);
        a fresh scroll at either end lets the page carry on. */
     let lock = 0, lastWheel = 0, lastAbs = 0, gestureUsed = false;
@@ -577,10 +578,11 @@
       if (newGesture) gestureUsed = false;
       const d = Math.sign(e.deltaY);
       if (!d) return;
+      if (anim) { e.preventDefault(); return; }   // a landing or a slide is still gliding: let it finish (the rest of the flick can't restart it)
       const sy = window.AZSmooth ? window.AZSmooth.target() : window.scrollY, top = pageYFor(0), bottom = pageYFor(D);   // with smooth scroll on, where the page is heading
-      const step = (idx, to, ms) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms); };
-      if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 380); }
-      if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return step(n - 1, bottom, 380); }
+      const step = (idx, to, ms, ease) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms, ease); };
+      if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 650, easeOut); }   // the first picture lands; the next scroll moves on
+      if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return step(n - 1, bottom, 650, easeOut); }
       const y = progress();
       if (y < -2 || y > D + 2) return;                               // not held
       const at = cur < 0 ? 0 : cur;
@@ -588,7 +590,7 @@
       e.preventDefault();
       if (now < lock || gestureUsed) return;                          // the rest of this flick, or a move still running
       const next = Math.max(0, Math.min(n - 1, at + d));
-      step(next, pageYFor(next * PER), 800);
+      step(next, pageYFor(next * PER), PIC);
     }, { passive: false });
 
     // prev / next arrows: one slide per click (held: glide to that slide's place; phones: scroll the track)
@@ -596,7 +598,7 @@
       const d = +b.dataset.dir, kids = track.children.length;
       if (on) {
         const at = cur < 0 ? 0 : cur, next = (at + d + kids) % kids;
-        show(next); glide(pageYFor(next * PER), 800);
+        show(next); glide(pageYFor(next * PER), PIC);
       } else {
         const w = track.clientWidth || 1, i = Math.round(track.scrollLeft / w);
         track.scrollTo({ left: ((i + d + kids) % kids) * w, behavior: reduce ? 'auto' : 'smooth' });
