@@ -7,21 +7,21 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.37.1"></script>
-  <script src="shared.js?v=1.37.1" defer></script>
-  <script src="wishlist.js?v=1.37.1" defer></script>
-  <script src="assistant.js?v=1.37.1" defer></script>
-  <script src="mnav.js?v=1.37.1" defer></script>
+  <script src="scale.js?v=1.38.0"></script>
+  <script src="shared.js?v=1.38.0" defer></script>
+  <script src="wishlist.js?v=1.38.0" defer></script>
+  <script src="assistant.js?v=1.38.0" defer></script>
+  <script src="mnav.js?v=1.38.0" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.37.1">
-  <link rel="stylesheet" href="wishlist.css?v=1.37.1">
-  <link rel="stylesheet" href="assistant.css?v=1.37.1">
-  <link rel="stylesheet" href="mobile.css?v=1.37.1">
-  <link rel="stylesheet" href="motion.css?v=1.37.1"> <!-- motion add-on: remove this line and motion.js below to take it out -->
+  <link rel="stylesheet" href="styles.css?v=1.38.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.38.0">
+  <link rel="stylesheet" href="assistant.css?v=1.38.0">
+  <link rel="stylesheet" href="mobile.css?v=1.38.0">
+  <link rel="stylesheet" href="motion.css?v=1.38.0"> <!-- motion add-on: remove this line and motion.js below to take it out -->
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -73,7 +73,7 @@
     <div class="stack">
     <!-- 1. Hero -->
     <section class="hero" data-theme="dark">
-      <img class="hero__bg" src="assets/hero.webp" alt="Dubai skyline at sunset" fetchpriority="high">
+      <video class="hero__bg bgvid" src="assets/hero.mp4" poster="assets/hero.webp" autoplay muted loop playsinline preload="auto" aria-label="Dubai skyline at sunset"></video>
       <h1 class="hero__title grad-text grad-hero">Shaping the Future<br>of Extraordinary<br>Living.</h1>
       <p class="hero__scroll">Scroll</p>
       <span class="hero__scroll-line" aria-hidden="true"><span></span></span>
@@ -337,7 +337,7 @@
     <div class="stack">
     <!-- 7. Invest -->
     <section class="invest" data-theme="dark">
-      <img decoding="async" class="invest__bg" src="assets/invest-bg.webp" alt="">
+      <video class="invest__bg bgvid" src="assets/globe.mp4" poster="assets/invest-bg.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       <div class="invest__copy">
       <div class="invest__heading">
         <p class="eyebrow eyebrow--brown">Investment Opportunities</p>
@@ -469,7 +469,7 @@
 
     <!-- 12. Burj Azizi call to action, above the clouds -->
     <section class="clouds" data-theme="dark">
-      <img decoding="async" class="clouds__bg" src="assets/clouds.webp" alt="Burj Azizi above the clouds" loading="lazy">
+      <video class="clouds__bg bgvid" src="assets/clouds.mp4" poster="assets/clouds.webp" autoplay muted loop playsinline preload="metadata" aria-label="Burj Azizi above the clouds"></video>
       <div class="clouds__copy">
         <h2 class="clouds__title">Make your home among Dubai's highest views.</h2>
         <p class="clouds__text">725 metres on Sheikh Zayed Road. Register now for first access to launch details.</p>
@@ -511,10 +511,10 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.37.1"></script>
-  <script src="reveal.js?v=1.37.1"></script>
-  <script src="main.js?v=1.37.1"></script>
-  <script src="motion.js?v=1.37.1"></script> <!-- motion add-on -->
-  <script src="smooth.js?v=1.37.1"></script> <!-- smooth scroll add-on: remove this line to take it out -->
+  <script src="intro.js?v=1.38.0"></script>
+  <script src="reveal.js?v=1.38.0"></script>
+  <script src="main.js?v=1.38.0"></script>
+  <script src="motion.js?v=1.38.0"></script> <!-- motion add-on -->
+  <script src="smooth.js?v=1.38.0"></script> <!-- smooth scroll add-on: remove this line to take it out -->
 </body>
 </html>

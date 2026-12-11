@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.38.0 — 2026-12-11 (Home: background videos)
+- Hero: the skyline photo is replaced by the hero banner video (sunset to night).
+- Invest: the globe photo is replaced by the rotating night globe video.
+- Closing "Make your home among Dubai's highest views.": the clouds photo is replaced by the footage
+  transition video (clouds, Burj Azizi entrance, pool, skyline).
+- All three play muted and loop, at the original upload quality; the former photo shows until each loads.
+  Each video pauses while off screen. With reduced motion turned on, the still shows instead.
+- The hero intro now waits for the video's first frame (at most 1.6s), as it did for the photo.
+
 ## v1.37.1 — 2026-12-11 (Gallery: text leaves when the photo shows)
 - In "Moments from azizi communities", hovering a text tile fades its photo in; the caption now fades out
   at the same time instead of turning white over the photo. Phone layout unchanged.

@@ -28,7 +28,10 @@
     t1 = setTimeout(fly, S + 2050);
   }
   const bg = document.querySelector('.hero__bg');
-  if (bg && !bg.complete) {
+  if (bg && bg.tagName === 'VIDEO') {           // hero video: start once its first frame is ready (the poster shows meanwhile)
+    if (bg.readyState >= 2) begin();
+    else { bg.addEventListener('loadeddata', begin, { once: true }); bg.addEventListener('error', begin, { once: true }); setTimeout(begin, 1600); }
+  } else if (bg && !bg.complete) {
     bg.addEventListener('load', () => (bg.decode ? bg.decode().catch(() => {}) : Promise.resolve()).then(begin), { once: true });
     bg.addEventListener('error', begin, { once: true });
     setTimeout(begin, 1600);

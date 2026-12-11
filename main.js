@@ -1084,3 +1084,14 @@
   /* footer: Ask AI opens the assistant, Get in touch goes to the booking form */
   document.querySelectorAll('[data-ask-open]').forEach(b => b.addEventListener('click', () => { if (window.AZAsk && window.AZAsk.open) window.AZAsk.open(); }));
 })();
+
+/* Background videos (v1.38.0): hero, globe, clouds. Muted, looping; paused while off screen to save the
+   machine, and held on the still for people who ask for reduced motion. */
+(() => {
+  const vids = [...document.querySelectorAll('video.bgvid')];
+  if (!vids.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  const go = v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? go(e.target) : e.target.pause()), { rootMargin: '200px 0px' });
+  vids.forEach(v => io.observe(v));
+})();
