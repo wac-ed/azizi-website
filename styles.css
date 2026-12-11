@@ -838,8 +838,8 @@ section.slides > .wlh--slide { display: none; }   /* the Figma panel has no hear
 .gtile--img:hover > img { transform: scale(1.03); }
 .gtile--cap > img { opacity: 0; transform: scale(1.06); }
 .gtile--cap:hover > img { opacity: 1; transform: scale(1); }
-.gtile figcaption { position: absolute; inset: 0; display: grid; place-content: center; width: 266px; margin: auto; text-align: center; font-size: 14px; line-height: 25px; color: #525252; transition: color .4s ease, text-shadow .4s ease; pointer-events: none; }
-.gtile--cap:hover figcaption { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.gtile figcaption { position: absolute; inset: 0; display: grid; place-content: center; width: 266px; margin: auto; text-align: center; font-size: 14px; line-height: 25px; color: #525252; transition: color .4s ease, text-shadow .4s ease, opacity .4s ease; pointer-events: none; }
+.gtile--cap:hover figcaption { opacity: 0; }   /* the photo replaces the text */
 
 /* Trust and recognition */
 .proof { height: 999px; overflow: hidden; }

@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.37.1 — 2026-12-11 (Gallery: text leaves when the photo shows)
+- In "Moments from azizi communities", hovering a text tile fades its photo in; the caption now fades out
+  at the same time instead of turning white over the photo. Phone layout unchanged.
+
 ## v1.37.0 — 2026-12-11 (Home page design per Figma 1127:19872)
 - Design-only update of the home page; scroll animations, held sections, sliders and forms work as before.
 - Headings change from gradient to solid brown; hero reads "Shaping the Future of Extraordinary Living."
