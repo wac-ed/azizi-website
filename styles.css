@@ -1211,3 +1211,11 @@ html.cat-pinned .categories__list { padding-left: 652px; }
 .location__panel { overflow: hidden; }
 .location__photo { position: absolute; left: -31.5px; top: -270.9px; width: 1041.5px; height: 1563.6px; max-width: none; object-fit: cover; }
 .location__copy { z-index: 2; }
+
+/* ===== Hero search bar per Figma 1127:20473 (v1.39.1), AI state: flat #d0cdca knob 38×40, no ring,
+   11px to a 30px soft divider, 6px to the search icon; the field starts 9px further right ===== */
+.hero .modepill:not(.is-search) { gap: 17px; padding: 3px; }
+.hero .modepill:not(.is-search)::after { opacity: 0; animation: none; }
+.hero .modepill:not(.is-search)::before { background: #d0cdca; top: 3px; left: 3px; height: 40px; }
+.hero .modepill:not(.is-search) .modepill__opt[data-kind="search"]::before { left: -6.5px; width: 1px; height: 30px; margin-top: -15px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.4) 50.6%, rgba(255,255,255,0) 100%); }

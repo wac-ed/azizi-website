@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.39.1 — 2026-12-11 (Hero search bar per Figma 1127:20473)
+- AI mode toggle as in Figma: a flat #d0cdca knob (38×40) in place of the shimmering gradient, no ring
+  border, a soft 30px divider 11px after the knob and the search icon 6px after it. The toggle is 101px
+  wide, so the typing text starts at 142px as in Figma.
+- Search mode, the filters, the typing questions and the Search button are unchanged.
+
 ## v1.39.0 — 2026-12-11 (Communities section per Figma 1345:5343)
 - The right half is now one full-height photo (the sunlit living room), cropped as in Figma.
 - The list of 12 communities and the small photo card that changed with it are removed.
