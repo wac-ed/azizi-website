@@ -1,13 +1,13 @@
-/* Smooth scroll add-on (v1.18.0): the mouse wheel / trackpad moves the page towards where you scrolled and
+/* Smooth scroll add-on (v1.18.0; heavier glide and on every page since v1.31.0): the mouse wheel / trackpad moves the page towards where you scrolled and
    eases into place, so every scroll glides and lands softly instead of jumping.
-   Self-contained: remove the smooth.js line from index.html to take it out; ?smooth=off compares without it.
+   Self-contained: remove the smooth.js line from a page to take it out; ?smooth=off compares without it.
    Off on phones and touch screens (they already glide), and for people who ask for reduced motion.
    Works with the held sections: the Venice slider and the categories row take the wheel first when they
    need it; this add-on steps aside whenever something else is moving the page. */
 (() => {
   const root = document.documentElement;
   if (/[?&]smooth=off\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const EASE = 110;          // ms: how long the glide takes to close most of the distance (higher = floatier)
+  const EASE = 170;          // ms: how long the glide takes to close most of the distance (higher = floatier); settles in about 0.8s
   let target = window.scrollY, current = window.scrollY, last = window.scrollY, raf = 0, prevT = 0;
   const maxY = () => document.documentElement.scrollHeight - window.innerHeight;
   const off = () => root.classList.contains('ph') || root.classList.contains('tmode');
@@ -25,14 +25,27 @@
     raf = current === target ? 0 : requestAnimationFrame(frame);
   };
 
+  // what each element is (scrolls on its own? fixed?), remembered for half a second so a wheel flick doesn't
+  // re-read the styles of every element under the pointer on every event
+  let seen = new WeakMap();
+  const kind = (el, now) => {
+    let k = seen.get(el);
+    if (!k || now - k.t > 500) {
+      const cs = getComputedStyle(el);
+      k = { t: now, scrolls: /(auto|scroll|overlay)/.test(cs.overflowY), fixed: cs.position === 'fixed' };
+      seen.set(el, k);
+    }
+    return k;
+  };
   // let the wheel through where something else should scroll: an open panel or list, a row, a locked page
   const scrollsItself = (el, dy) => {
+    const now = performance.now();
     for (; el && el !== document.body && el !== root; el = el.parentElement) {
-      const cs = getComputedStyle(el);
-      if (/(auto|scroll|overlay)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+      const k = kind(el, now);
+      if (k.scrolls && el.scrollHeight > el.clientHeight + 1) {
         if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
       }
-      if (cs.position === 'fixed') return true;     // drawers, chat, dialogs: never scroll the page behind them
+      if (k.fixed) return true;     // drawers, chat, dialogs: never scroll the page behind them
     }
     return false;
   };
@@ -50,6 +63,6 @@
     if (!raf) raf = requestAnimationFrame(frame);
   }, { passive: false });
 
-  window.addEventListener('resize', () => { target = Math.min(target, maxY()); });
+  window.addEventListener('resize', () => { target = Math.min(target, maxY()); seen = new WeakMap(); });
   ['keydown', 'pointerdown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { if (raf) cancel(); }, { passive: true }));
 })();

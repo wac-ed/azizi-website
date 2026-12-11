@@ -72,7 +72,7 @@
 .pd__row + .pd__row { margin-top: 181px; }
 .pd__row--flip { flex-direction: row-reverse; justify-content: space-between; gap: 0; padding-left: 261px; }
 .pd__rowImg { flex: 0 0 857px; height: 719px; margin: 0; overflow: hidden; }
-.pd__rowImg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.22,1,.36,1); }
+.pd__rowImg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
 .pd__row:hover .pd__rowImg img { transform: scale(1.03); }
 .pd__rowText { width: 456px; display: flex; flex-direction: column; }
 .pd__rowText .pd__h3 { margin-top: 20px; }
@@ -200,7 +200,7 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 .pd__near .pd__center { gap: 24px; }
 .pd__locGrid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 486px); gap: 40px 50px; }
 .pd__locCard figure { height: 244px; margin: 0 0 32px; overflow: hidden; background: #e4e4e4; }
-.pd__locCard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.pd__locCard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .pd__locCard:hover img { transform: scale(1.04); }
 .pd__locCard h3 { font-size: 20px; line-height: 20px; font-weight: 400; color: #3e2510; }
 .pd__locCard p { margin-top: 10px; font-size: 14px; line-height: 20px; color: #525252; }
@@ -211,7 +211,7 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 .pd__moreGrid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 490px); gap: 46px; }
 .pd__mcard { display: flex; flex-direction: column; color: #000; }
 .pd__mcard figure { height: 450px; margin: 0 0 29px; overflow: hidden; background: #eee; }
-.pd__mcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.pd__mcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .pd__mcard:hover img { transform: scale(1.04); }
 .pd__mArea { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; }
 .pd__mName { margin-top: 8px; font-size: 24px; font-weight: 400; }
@@ -221,7 +221,7 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 
 /* 15 · summary bar */
 .pj__bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; zoom: var(--zoom); display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 12px 180px;
-  background: #f8f2ed; -webkit-backdrop-filter: blur(36px); backdrop-filter: blur(36px); border-top: .5px solid #e5e5e5; transform: translateY(110%); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  background: #f8f2ed; -webkit-backdrop-filter: blur(36px); backdrop-filter: blur(36px); border-top: .5px solid #e5e5e5; transform: translateY(110%); transition: transform .5s var(--ease-out); }
 .pj__bar.is-on { transform: none; }
 .pj__barInfo { color: #5d432e; }
 .pj__barName { font-size: 28px; line-height: 40px; color: #5d432e; }

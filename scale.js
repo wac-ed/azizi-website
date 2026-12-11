@@ -28,6 +28,7 @@
     root.classList.toggle('mobile', phone);
     root.style.setProperty('--ok', 1);
     root.style.setProperty('--zoom', s);
+    root.style.setProperty('--vhA', `${Math.round(window.innerHeight / s)}px`);   // window height in artboard px (held sections)
     const t = !phone && s < 0.6;
     root.classList.toggle('tmode', t);
     page = page || document.querySelector('.page');

@@ -15,9 +15,10 @@
      the page (it no longer switches back over dark sections) */
   const nav = document.getElementById('nav');
   const heroSec = document.querySelector('.hero');
+  const afterHero = heroSec && heroSec.nextElementSibling;   // the hero may hold still while this slides over it, so watch its top edge
   const updateNav = () => {
     const probe = nav.getBoundingClientRect().bottom / 2;
-    const overHero = !!heroSec && heroSec.getBoundingClientRect().bottom > probe;
+    const overHero = !!heroSec && (afterHero ? afterHero.getBoundingClientRect().top : heroSec.getBoundingClientRect().bottom) > probe;
     nav.classList.toggle('is-light', !overHero);
   };
   window.addEventListener('scroll', updateNav, { passive: true });
@@ -443,8 +444,10 @@
     }
   })();
 
-  /* Venice slider: on desktop the banner holds on screen and each scroll moves one slide on; the pictures
-     simply slide sideways. A Skip link jumps to the next section. */
+  /* Venice slider: on desktop the banner holds on screen and each scroll moves one slide on. Each new project
+     wipes up from the bottom edge over the last one while its photo settles from a zoom, and its details rise
+     in out of a soft blur (v1.33.0, after the vertical storytelling scroll on joyalukkasdevelopers.com).
+     A Skip link jumps to the next section. Phones keep the sideways swipe. */
   const slidesPinned = () => root.classList.contains('slides-pinned');
   (() => {
     const pin = document.getElementById('slidesPin');
@@ -455,8 +458,9 @@
     let on = false, raf = 0, n = 0, D = 0, anim = 0;
     let cur = -1;                // slide in view
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
-    const easeOut = t => 1 - Math.pow(1 - t, 3);                                            // landing on the slider: starts at once, lands softly
-    const easeInOut = t => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2);   // one slide on: a long, soft ease in and out (quint)
+    const easeInOut = t => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2);   // Skip: a long, soft ease in and out (quint)
+    const outCubic = t => 1 - Math.pow(1 - t, 3);                                         // landing (v1.36.0): arrives like a normal scroll, no pull
+    const soft = t => (t < 0.5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2);          // one slide on (v1.35.0): the page eases off, then settles (cubic in-out; expo out felt snappy)
     const slTop = () => parseFloat(root.style.getPropertyValue('--slTop')) || 0;
     const progress = () => slTop() - pin.getBoundingClientRect().top / zoom(); // 0 … D while held
     const pageYFor = y => window.scrollY + pin.getBoundingClientRect().top - (slTop() - y) * zoom();
@@ -472,10 +476,15 @@
       root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
       update();
     };
-    /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top;
-       a change slides the new picture in and the old one out together (back: the other way), and the
-       details switch to the new project. Changing direction half-way runs the slide back from where it is. */
-    const EASE = 'cubic-bezier(.83, 0, .17, 1)', PIC = 1500;   // the picture's slide: slow, with a long ease in and out (same curve as the page glide)
+    /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top.
+       Forward, the new slide wipes up from the bottom over the old one (clip-path) while its photo settles
+       from 125% (anchored at the bottom); back, the current slide wipes down off the one under it. The
+       details switch to the new project and rise in. Changing direction half-way runs the wipe back. */
+    const EASE = 'cubic-bezier(.16, 1, .3, 1)';      // details: long, soft settle (expo out)
+    const WIPE = 'cubic-bezier(.45, 0, .15, 1)';     // v1.35.0: the wipe gathers pace gently, then a long settle (no jolt on the first frame)
+    const DRIFT = 'cubic-bezier(.3, .1, .2, 1)';      // the photo settling, a touch ahead of the wipe and longer
+    const PIC = 1400, ZOOM = 1900, GLIDE = 1200, LOCK = 1350;   // wipe, photo zoom, page glide; a new scroll counts after LOCK
+    const SHOWN = { clipPath: 'inset(0% 0% 0% 0%)' }, HIDDEN = { clipPath: 'inset(100% 0% 0% 0%)' };
     const info = pin.querySelector('.slides__info');
     const q = c => info && info.querySelector(c);
     const fill = id => {
@@ -489,6 +498,15 @@
       pin.querySelector('.slides').dataset.pj = id;
     };
     const swapInfo = slide => { if (slide && slide.dataset.pj) fill(slide.dataset.pj); };
+    // the details rise in one after another out of a soft blur, a moment after the wipe starts
+    let rise = [];
+    const riseInfo = () => {
+      rise.forEach(a => a.cancel());
+      if (reduce || !info) { rise = []; return; }
+      rise = [...info.children].map((c, i) => c.animate(
+        [{ opacity: 0, translate: '0 24px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }],
+        { duration: 1100, delay: 380 + i * 110, easing: EASE, fill: 'backwards' }));
+    };
     const kids = () => [...track.children];
     let zTop = 1, pic = null;   // pic: the slide on screen { from, to, anims }
     const stopPic = () => { if (pic) { pic.anims.forEach(a => a.cancel()); pic = null; } };
@@ -507,12 +525,13 @@
         return;
       }
       stopPic();
-      const inc = ks[idx], out = ks[prev], o = { duration: PIC, easing: EASE, fill: 'both' };
-      inc.style.zIndex = ++zTop;
-      const anims = [
-        inc.animate([{ transform: `translateX(${d * 100}%)` }, { transform: 'translateX(0)' }], o),
-        out.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-d * 100}%)` }], o),
-      ];
+      riseInfo();
+      const inc = ks[idx], out = ks[prev], fwd = d > 0;
+      const over = fwd ? inc : out, under = fwd ? out : inc;   // forward the new slide wipes up over the old; back the old wipes down off the new
+      under.style.zIndex = ++zTop; over.style.zIndex = ++zTop;
+      const photo = over.querySelector('img');
+      const anims = [over.animate(fwd ? [HIDDEN, SHOWN] : [SHOWN, HIDDEN], { duration: PIC, easing: WIPE, fill: 'both' })];
+      if (photo) anims.push(photo.animate(fwd ? [{ scale: 1.18 }, { scale: 1 }] : [{ scale: 1 }, { scale: 1.18 }], { duration: ZOOM, easing: DRIFT, fill: 'both' }));
       const p = { from: prev, to: idx, anims };
       pic = p;
       Promise.all(anims.map(a => a.finished)).then(() => landed(p, idx), () => {});
@@ -582,9 +601,11 @@
       if (!d) return;
       if (anim) { e.preventDefault(); return; }   // a landing or a slide is still gliding: let it finish (the rest of the flick can't restart it)
       const sy = window.AZSmooth ? window.AZSmooth.target() : window.scrollY, top = pageYFor(0), bottom = pageYFor(D);   // with smooth scroll on, where the page is heading
-      const step = (idx, to, ms, ease) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + ms + 50; show(idx); glide(to, ms, ease); };
-      if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return step(0, top, 800, easeOut); }   // the first picture lands; the next scroll moves on
-      if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return step(n - 1, bottom, 800, easeOut); }
+      const step = (idx, to, ms, ease, hold = LOCK) => { e.preventDefault(); if (window.AZSmooth) window.AZSmooth.cancel(); gestureUsed = true; lock = now + Math.max(ms, hold) + 50; show(idx); glide(to, ms, ease); };
+      // landing: a short ease-out matched to the distance left (one wheel step or less), then the next scroll counts at once
+      const land = (idx, to) => { const ms = Math.round(Math.min(420, Math.max(220, Math.abs(to - window.scrollY) * 1.6))); step(idx, to, ms, outCubic, ms); };
+      if (d > 0 && sy < top - 1 && sy + e.deltaY >= top) { stop(); return land(0, top); }   // the first picture lands; the next scroll moves on
+      if (d < 0 && sy > bottom + 1 && sy + e.deltaY <= bottom) { stop(); return land(n - 1, bottom); }
       const y = progress();
       if (y < -2 || y > D + 2) return;                               // not held
       const at = cur < 0 ? 0 : cur;
@@ -592,7 +613,7 @@
       e.preventDefault();
       if (now < lock || gestureUsed) return;                          // the rest of this flick, or a move still running
       const next = Math.max(0, Math.min(n - 1, at + d));
-      step(next, pageYFor(next * PER), PIC);
+      step(next, pageYFor(next * PER), GLIDE, soft);
     }, { passive: false });
 
     // prev / next arrows: one slide per click (held: glide to that slide's place; phones: scroll the track)
@@ -600,7 +621,7 @@
       const d = +b.dataset.dir, kids = track.children.length;
       if (on) {
         const at = cur < 0 ? 0 : cur, next = (at + d + kids) % kids;
-        show(next); glide(pageYFor(next * PER), PIC);
+        show(next); glide(pageYFor(next * PER), GLIDE, soft);
       } else {
         const w = track.clientWidth || 1, i = Math.round(track.scrollLeft / w);
         track.scrollTo({ left: ((i + d + kids) % kids) * w, behavior: reduce ? 'auto' : 'smooth' });
@@ -736,13 +757,17 @@
   }
 })();
 
-/* Subtle motion: scroll reveals, hero intro, slide drift */
+/* Subtle motion: scroll reveals, hero intro, slide drift. Classes only: reveal.js switches them on as they come into view.
+   Staggers step 80ms and stop after 5 steps, so nothing in a group waits more than 0.4s. */
 (() => {
+  const go = () => (window.AZReveal ? window.AZReveal() : document.querySelectorAll('.reveal, .reveal-fade, .grow').forEach(el => el.classList.add('in')));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const STEP = 80, CAP = 5;
+  const lag = (i, step = STEP) => Math.min(i, CAP) * step;
   const mark = (sel, cls, step = 0, base = 0) =>
     document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add(cls);
-      el.style.setProperty('--d', `${base + i * step}ms`);
+      el.style.setProperty('--d', `${base + lag(i, step)}ms`);
     });
 
   // Hero intro on load
@@ -758,28 +783,25 @@
   }
 
   // Text blocks rise in, staggered within each section
-  document.querySelectorAll('.page > section:not(.hero), .page > .cat-pin > section, .page > footer').forEach(sec => {
+  document.querySelectorAll('.page > section:not(.hero), .stack > section:not(.hero), .page > .cat-pin > section, .page > footer').forEach(sec => {
     sec.querySelectorAll(
       '.about__heading, .about__body, .poss__line, .poss__body, ' +
       '.gallery__heading, .gallery__body, .proof__head, .proof__col, .journal__head, .book__copy, .book__card, .book__contact, .clouds__copy, .foot__logo, .foot__btns, .foot__cols, .foot__news, ' +
       '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__wordmark, .burj__heading, .burj__body'
-    ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${i * 120}ms`); });
+    ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${lag(i)}ms`); });
   });
-  mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', 150);
+  mark('.poss__curve, .about__stat, .about__stat-label', 'reveal-fade', STEP);
   mark('.about__media, .location__tower', 'reveal');
-  mark('.gtile:not(.gtile--copy), .post--lead', 'reveal-fade', 120, 160);
+  mark('.gtile:not(.gtile--copy), .post--lead', 'reveal-fade', STEP, 160);
   mark('.about__media, .location__tower', 'reveal-media');
   document.querySelectorAll('.cards, .categories__list, .journal__list').forEach(row =>
     row.querySelectorAll('.card, .cat, .post').forEach((el, i) => {
       el.classList.add('reveal', 'reveal-media');
-      el.style.setProperty('--d', `${i * 140}ms`);
+      el.style.setProperty('--d', `${lag(i)}ms`);
     }));
-  mark('.progress, .about__line, .about__line-accent', 'grow', 120, 200);
+  mark('.progress, .about__line, .about__line-accent', 'grow', STEP, 200);
 
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal:not(.in), .reveal-fade:not(.in), .grow').forEach(el => io.observe(el));
+  go();
 
 })();
 
@@ -810,6 +832,24 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n = stat.querySelector('.n'), pl = stat.querySelector('.p');
   let i = 0, busy = false;
+
+  /* the figure rolls up to its value (e.g. 0 → 45,000) with the same long, soft settle as the reveals */
+  let rollRaf = 0;
+  const roll = text => {
+    cancelAnimationFrame(rollRaf);
+    const m = /^([\d,]+)(.*)$/.exec(text);
+    if (reduce || !m) { n.textContent = text; return; }
+    const to = parseInt(m[1].replace(/,/g, ''), 10), tail = m[2], comma = m[1].includes(',');
+    const fmt = v => (comma ? v.toLocaleString('en-US') : String(v)) + tail;
+    const t0 = performance.now(), DUR = 1600;
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / DUR);
+      n.textContent = fmt(Math.round(to * (1 - Math.pow(1 - t, 4))));
+      if (t < 1) rollRaf = requestAnimationFrame(tick);
+    };
+    n.textContent = fmt(0);
+    rollRaf = requestAnimationFrame(tick);
+  };
   const E = 'cubic-bezier(.22,1,.36,1)';
 
   /* ---- the photo change ---- */
@@ -887,7 +927,7 @@
       { duration: 420, delay: j * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'both' }));
     Promise.all([...out.map(a => a.finished), pic]).then(() => {
       const [num, plus, text] = STATS[k];
-      n.textContent = num; pl.textContent = plus; label.textContent = text;
+      roll(num); pl.textContent = plus; label.textContent = text;
       const inn = els.map((e, j) => e.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translate3d(-28px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
         { duration: 700, delay: j * 90, easing: E, fill: 'both' }));
       out.forEach(a => a.cancel());
@@ -919,7 +959,12 @@
   }
   const resume = () => { if (run && inView && !document.hidden) run.play(); };
   const pause = () => { if (run) run.pause(); };
-  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (!run && inView) fillCurrent(); else (inView ? resume() : pause()); }), { threshold: 0.2 }).observe(stat.closest('section') || stat);
+  let rolled = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    inView = e.isIntersecting;
+    if (inView && !rolled) { rolled = true; roll(n.textContent); }   // first time on screen: the opening figure rolls up too
+    if (!run && inView) fillCurrent(); else (inView ? resume() : pause());
+  }), { threshold: 0.2 }).observe(stat.closest('section') || stat);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
 })();
 

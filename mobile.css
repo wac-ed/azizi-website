@@ -7,9 +7,9 @@
 html.ph { --pad: 20px; --safe-b: env(safe-area-inset-bottom, 0px); }
 html.ph, html.ph body { width: 100%; overflow-x: hidden; }
 html.ph body { overscroll-behavior-y: none; }
-html.ph .page, html.ph .page > section, html.ph .nav, html.ph .dock, html.ph .hp, html.ph .cmp, html.ph .ri, html.ph .hp-toast { zoom: 1 !important; }
+html.ph .page, html.ph .page > section, html.ph .stack > section, html.ph .nav, html.ph .dock, html.ph .hp, html.ph .cmp, html.ph .ri, html.ph .hp-toast { zoom: 1 !important; }
 html.ph .page { width: 100%; margin-bottom: 0 !important; transform: none !important; }
-html.ph .page > section { width: 100%; }
+html.ph .page > section, html.ph .stack > section { width: 100%; }
 
 /* ---------- type ---------- */
 html.ph .h-display { font-size: 38px; line-height: 40px; }

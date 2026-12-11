@@ -75,7 +75,7 @@
 .home { position: relative; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 120px; }
 .home.is-flash .home__media { outline: 2px solid #b39b85; outline-offset: 4px; }
 .home__media { position: relative; height: 320px; overflow: hidden; background: #e9e1d9; }
-.home__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.home__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .home:hover .home__media img { transform: scale(1.03); }
 .home__badge { position: absolute; left: 14px; top: 14px; height: 24px; padding: 0 9px; display: flex; align-items: center; border-radius: 3px; background: rgba(255,255,255,.88); font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: #3a2f26; }
 .home__badge--top { background: #2a211b; color: #f3ece5; }
@@ -118,7 +118,7 @@
 .ask__go:hover { background: #e2dfdc; }
 .ask:focus-within { border-color: #8a8580; }
 
-.compare { width: 1100px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 8px; background: #f3ece5; border: 1px solid #e0d4c8; box-shadow: 0 12px 40px rgba(30,20,10,.12); animation: rise .35s cubic-bezier(.2,.7,.2,1); }
+.compare { width: 1100px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 8px; background: #f3ece5; border: 1px solid #e0d4c8; box-shadow: 0 12px 40px rgba(30,20,10,.12); animation: rise .35s var(--ease-out); }
 .compare[hidden] { display: none; }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 .compare__label { font-size: 12px; letter-spacing: 1.92px; text-transform: uppercase; color: var(--brown); }
@@ -143,7 +143,7 @@
 .cmp td.is-best { color: #3e230d; font-weight: 500; }
 
 /* reveal on render */
-.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.rise { animation: rise .7s var(--ease-out) both; animation-delay: var(--d, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
   .rise, .compare, .step.is-active::before { animation: none !important; }
@@ -206,7 +206,7 @@
 .plan__price small { font-size: 12px; color: #8e8176; }
 .plan__out { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .plan__bar { display: flex; height: 64px; border-radius: 4px; overflow: hidden; }
-.plan__seg { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; color: #fff; transition: flex-basis .5s cubic-bezier(.2,.7,.2,1); }
+.plan__seg { min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; color: #fff; transition: flex-basis .5s var(--ease-out); }
 .plan__seg b { font-size: 18px; font-weight: 500; }
 .plan__seg small { font-size: 11px; letter-spacing: .5px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plan__seg.s0 { background: #2a211b; } .plan__seg.s1 { background: #5d432e; } .plan__seg.s2 { background: #9e7a5e; } .plan__seg.s3 { background: #cdb59d; color: #2a211b; }
@@ -246,7 +246,7 @@
 .dock__chip { border: 1px solid #4a433d; color: #e8e4e0; transition: background .2s ease, border-color .2s ease; }
 .dock__chip:hover { background: #3a332e; border-color: #8a8580; color: #fff; }
 
-.ask.is-open .dock__chips:not([hidden]) { animation: rise .3s cubic-bezier(.2,.7,.2,1); }
+.ask.is-open .dock__chips:not([hidden]) { animation: rise .3s var(--ease-out); }
 
 /* the page always leaves room for the bottom bar */
 .ai .thread { padding-bottom: calc(var(--dock-h, 110px) + 24px); }
@@ -360,7 +360,7 @@ body.has-detail { overflow: hidden; }
 .hp__link:hover::after { background: #5d432e; transform: scaleX(.6); }
 
 /* ---------- Smooth loading and updates ---------- */
-:root { --ease: cubic-bezier(.22,.61,.36,1); }
+:root { --ease: var(--ease-out); }   /* site-wide ease (styles.css) */
 .ai .thread { min-height: calc(100vh / var(--zoom)); }
 .sk { display: block; border-radius: 4px; background: linear-gradient(90deg, #efe7df 25%, #f7f2ed 45%, #efe7df 65%); background-size: 300% 100%; animation: shimmer 1.6s ease-in-out infinite; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }

@@ -2,6 +2,71 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.36.0 — 2026-12-11 (Venice slider: no pull when arriving)
+- Scrolling into the slider (from above onto the first project, or back up from below onto the last) used
+  the slow 1.2s ease-in-out meant for changing projects, so the page felt pulled into place, and the wheel
+  then waited 1.4s. The landing is now a short ease-out matched to the distance left (0.22–0.42s), so it
+  arrives at normal scrolling pace, and the next scroll changes the project straight away. The rest of the
+  same flick is still held, so it never skips the first project.
+
+## v1.35.0 — 2026-12-11 (Venice slider: smoother change)
+- The wipe from one project to the next no longer jumps on its first frame. Its curve was an expo ease-out
+  (fastest at the start, about 8% of the screen in the first frame); it now gathers pace gently and settles
+  long (`cubic-bezier(.45, 0, .15, 1)`, 1.4s, at most about 4% of the screen per frame).
+- The photo settles from 118% (was 125%) over 1.9s, a little behind the wipe, so the two read as one motion.
+- The page glides to each project's place with a cubic ease in and out over 1.2s (was expo out, 0.9s), for the
+  wheel, the arrows and the landing. The details rise in a moment later (from 380ms), once the wipe is under way.
+- A new scroll counts after 1.35s (was 1.1s), so the next wipe never cuts in before this one has settled.
+
+## v1.34.0 — 2026-12-11 (Home: one connected scroll language)
+- Desktop: where a section holds while the next slides over it (hero → about, Burj → location,
+  invest → gallery), the held one now dims gently (up to 45% shade) as it is covered, and comes back
+  as you scroll up. Tied to the scroll, not a timer. Pure CSS (a named view timeline shared through
+  `timeline-scope`), no JavaScript.
+- The photos in the possibilities cards, the category tiles and the journal posts now drift slowly in their
+  frames as their section passes (±3.5%), like the gallery and the lead article. They follow their section's
+  timeline because their sideways scrollers would freeze a per-picture one. They rest at 108% (`--rs`,
+  shared with the picture reveal) so no edge shows, and keep their reveal and hover zoom.
+- Off for reduced motion, in scaled-down windows (tmode) and in browsers without scroll-driven animations.
+  The covering shade is desktop only, like the hold itself; phones keep the drift.
+
+## v1.33.0 — 2026-12-11 (Venice slider: vertical storytelling transition)
+- Desktop: each scroll still moves exactly one project, but the change is now vertical, after the
+  quality-standards section on joyalukkasdevelopers.com: the next project wipes up from the bottom edge
+  over the last one (clip-path, 1.2s) while its photo settles from 125% towards the bottom edge (1.4s),
+  and its location, name, price and Explore rise in one after another out of a soft blur. Back: the
+  current project wipes down off the one before. Changing direction half-way runs the wipe back.
+- The page glides to each project's place in 0.9s with an expo ease-out (was 1.5s ease in and out), and a
+  new scroll counts after 1.1s, so a flick never skips a project. Same timing for the arrows and the landing.
+- Unchanged: Skip, the arrows, Explore and the wishlist heart per project, the ends of the slider letting
+  the page carry on, and the sideways swipe on phones and narrow windows. Reduced motion: instant change.
+
+## v1.32.0 — 2026-12-11 (scroll-linked motion, after the pyzhevsky.estate reference)
+- The full-bleed pictures (Burj Azizi, Invest, the clouds) open out to the screen edges as you scroll
+  them in, settling from a slight zoom. This is tied to the scroll position, not a timer, as on the reference.
+- Pictures in frames drift against the page as they pass: the Life at Azizi gallery, the lead journal
+  article and the project page's wide photo (scaled 12% so the edges never show).
+- Big headings now blur a little as they fade out under the nav, mirroring how they sharpen coming in.
+- Parallax: the lead journal article and the booking card float a little against the text (desktop).
+- Built with CSS scroll-driven animations (no JavaScript, off the main thread). Browsers without them
+  (Firefox for now) show the pictures still. Off for reduced motion and in the narrow-window scaled mode.
+
+## v1.31.0 — 2026-12-11 (smoother scrolling and reveals, after the pyzhevsky.estate reference)
+- One set of motion timings for the whole site (styles.css `:root`): a long, soft ease-out
+  (`--ease-out`), an ease in and out (`--ease-io`), 0.9s for text, 1.3s for pictures, 80ms between items.
+  Repeated curves in every stylesheet now use them; image hover zooms settle the same way (1.2s).
+- Text now comes up out of a soft blur and settles sharp. Pictures open out from the centre while
+  settling from a slight zoom. Staggers stop after 5 steps, so nothing waits more than 0.4s (was up to 1s+).
+- Sections that hold while the next slides over them (desktop): the hero under About, Burj Azizi under
+  Location, and Invest under Life at Azizi. Pure CSS (`position: sticky`); off on phones, in the
+  narrow-window scaled mode and for reduced motion. The nav still turns light as soon as About arrives.
+- About: the key figure rolls up to its value (0 → 45,000) when the section first appears and on every change.
+- Heavier smooth scroll: the glide settles in about 0.8s (was about 0.5s), and it no longer re-reads the
+  styles of every element under the pointer on each wheel event. Now also on the search, Ask Azizi and
+  project pages (still off on phones, touch screens and for reduced motion).
+- New `reveal.js`: the scroll-reveal watcher, shared by the home and project pages. The project page
+  sections now reveal as you scroll too.
+
 ## v1.30.0 — 2026-12-11 (project detail page rebuilt to the Figma design)
 - The project page now follows the Figma "PROJECT DETAIL" frame: a full-width hero photo with Share and
   Wishlist buttons, breadcrumb, title with "From" price, units left, Book a consultation and Register interest,

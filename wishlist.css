@@ -1,5 +1,5 @@
 /* Wishlist — hearts, nav entry, panel, toast. Loads before mobile.css so the phone rules win. */
-:root { --wl-ease: cubic-bezier(.22, 1, .36, 1); }
+:root { --wl-ease: var(--ease-out); }
 
 /* ---------- heart buttons ---------- */
 .wlh { display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }

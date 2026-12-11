@@ -17,6 +17,8 @@
     ['div.location__tower', 40],
     ['.burj__bg', 30, true],
     ['.clouds__bg', 30, true],
+    ['.post--lead', 24],                    // v1.32.0: the lead article and the booking card float a little against the text
+    ['.book__card', 24],
   ];
   const PHONE_ONLY = ['.hero__bg'];              // phones keep only a light drift on the hero photo
   const PHONE_SCALE = 0.5;

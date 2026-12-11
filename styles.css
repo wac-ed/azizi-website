@@ -12,6 +12,13 @@
   --chip: #d0cdca;
   --nav-scrolled: #1e1e1e;
   --col: 181px;              /* left content edge: 8.33% + 21px */
+
+  /* Motion: one set of timings for the whole site (reveals, page landing, hovers) */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);     /* long, soft settle: reveals, entrances, hovers */
+  --ease-io: cubic-bezier(.65, 0, .35, 1);      /* ease in and out: things that move across */
+  --t-text: .9s;                                 /* text sharpening into view */
+  --t-media: 1.3s;                               /* pictures opening up */
+  --stagger: 80ms;                               /* gap between items in a group (capped at 5 steps) */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
 .page { width: 1920px; zoom: var(--zoom); position: relative; }
-.page > section { position: relative; width: 1920px; }
+.page > section, .stack > section { position: relative; width: 1920px; }
 
 /* ---------- Type ---------- */
 .eyebrow { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; font-weight: 400; color: #fff; }
@@ -120,7 +127,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about__line { position: absolute; left: 117px; top: 726.52px; width: 467px; mix-blend-mode: overlay; }
 .about__line-accent { position: absolute; left: 36.41px; top: 726.2px; width: 66.754px; }
 .about__stat { position: absolute; left: 41.47px; top: 582.58px; font-weight: 300; letter-spacing: 1px; line-height: normal; }
-.about__stat .n { font-size: 64px; }
+.about__stat .n { font-size: 64px; font-variant-numeric: tabular-nums; }   /* steady width while the figure rolls up */
 .about__stat .p { font-size: 41.28px; }
 .about__stat-label { position: absolute; top: 665.51px; }
 .about__copy { position: absolute; left: 1125px; top: 398px; width: 410px; display: flex; flex-direction: column; gap: 48px; }
@@ -147,7 +154,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cards { position: absolute; left: 0; width: 1920px; display: flex; gap: 16px; padding: 0 181px; }
 
 .card__media { position: relative; overflow: hidden; }
-.card__media > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.card__media > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .card:hover .card__media > img:first-child { transform: scale(1.03); }
 
 .card__label { font-family: Helvetica, Arial, sans-serif; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #000; white-space: nowrap; }
@@ -197,7 +204,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .categories__list { position: absolute; left: 653px; top: 276px; right: 0; display: flex; gap: 16px; padding-right: 181px; }
 .cat { flex: 0 0 456px; display: flex; flex-direction: column; gap: 29px; }
 .cat__media { height: 573px; overflow: hidden; }
-.cat__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.cat__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .cat:hover .cat__media img { transform: scale(1.03); }
 .cat__text { width: 246px; display: flex; flex-direction: column; gap: 16px; }
 .cat__title { font-size: 20px; line-height: 20px; font-weight: 400; }
@@ -220,16 +227,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .scroller { scroll-behavior: auto; }
 }
 
-/* ---------- Subtle motion (classes are added by main.js, so the page shows fully without JS) ---------- */
-:root { --ease-soft: cubic-bezier(.2, .7, .2, 1); }
-.reveal { opacity: 0; translate: 0 24px; transition: opacity 1.1s var(--ease-soft), translate 1.1s var(--ease-soft); transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; translate: 0 0; }
-.reveal-fade { opacity: 0; transition: opacity 1.6s ease; transition-delay: var(--d, 0ms); }
+/* ---------- Scroll reveals (classes are added by main.js / project.js and switched on by reveal.js,
+   so every page shows fully without JS) ---------- */
+:root { --ease-soft: var(--ease-out); }
+/* text: comes up out of a soft blur and settles sharp */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity var(--t-text) var(--ease-out), translate 1.1s var(--ease-out), filter var(--t-text) var(--ease-out); transition-delay: var(--d, 0ms); }
+.reveal:not(.reveal-media):not(.search):not(.in) { filter: blur(8px); }   /* not the frosted search bar: it blurs what is behind it */
+.reveal.in { opacity: 1; translate: none; filter: none; }
+.reveal-fade { opacity: 0; transition: opacity var(--t-media) var(--ease-out); transition-delay: var(--d, 0ms); }
 .reveal-fade.in { opacity: 1; }
-.reveal-media img:first-child { scale: 1.08; transition: scale 1.8s var(--ease-soft), transform .8s ease; transition-delay: var(--d, 0ms); }
-.reveal-media.in img:first-child { scale: 1; }
-.grow { scale: 0 1; transform-origin: left center; transition: scale 1.4s var(--ease-soft); transition-delay: var(--d, 0ms); }
+/* pictures: open out from the centre while settling from a slight zoom */
+.reveal-media img:first-child { scale: calc(var(--rs, 1) * 1.1); clip-path: inset(9% 9% 9% 9%); transition: scale 1.6s var(--ease-out), clip-path var(--t-media) var(--ease-out), transform 1.2s var(--ease-out), opacity .6s ease; transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s; }   /* hover zoom (transform) never waits */
+.reveal-media.in img:first-child { scale: var(--rs, 1);   /* --rs: resting scale, above 1 for photos that drift in their frame */ clip-path: inset(0 0 0 0); }
+.grow { scale: 0 1; transform-origin: left center; transition: scale 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }
 .grow.in { scale: 1 1; }
+
+/* ---------- Sections that hold while the next one slides over them (desktop only) ----------
+   Each .stack holds two sections: the first sticks, bottom-aligned, while the second scrolls up over it.
+   Off on phones, in the narrow-window scaled mode (tmode) and for reduced motion. --vhA (scale.js) is the
+   window height in artboard pixels; --stH is the held section's height. */
+.hero { --stH: var(--hero-h, 1080px); }
+.burj { --stH: 1085px; }
+.invest { --stH: 1080px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.ph):not(.tmode) .stack > section:first-child { position: sticky; top: min(0px, calc(var(--vhA, 1080px) - var(--stH))); z-index: 0; }
+  html:not(.ph):not(.tmode) .stack > section:last-child { z-index: 2; box-shadow: 0 -24px 60px rgba(0,0,0,.12); }
+}
 
 .hero.is-intro .hero__bg { animation: heroSettle 2.8s var(--ease-soft) both; }
 @keyframes heroSettle { from { scale: 1.07; opacity: .6; } to { scale: 1; opacity: 1; } }
@@ -237,10 +260,54 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes orbBreath { 50% { opacity: .75; scale: 1.06; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-fade, .grow, .reveal-media img:first-child { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+  .reveal, .reveal-fade, .grow, .reveal-media img:first-child { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
   .hero__bg, .hero__orb { animation: none !important; }
   .slide img { scale: 1; transition: none; }
 }
+
+/* ---------- Scroll-linked motion (v1.32.0): tied to the scroll position, not to a timer ----------
+   CSS scroll-driven animations, so they run off the main thread with no JavaScript. Browsers without them
+   (Firefox for now) simply show the pictures still. Off for reduced motion. Only `clip-path`, `scale` and
+   `translate` are used, so they never fight the hover zooms (`transform`) or the reveals (`opacity`). */
+@supports (animation-timeline: view()) {
+  /* `overflow: hidden` makes a box its own (non-scrolling) scroll container, which would freeze these
+     animations; `clip` crops the same way without that. On phones html and body both hide sideways
+     overflow, so body keeps its own and needs the same. Off in tmode: the page is scaled with a transform
+     there, which scroll timelines don't see, so they would run late. */
+  html :is(.gtile, .post__img, .pd__wide, .burj, .invest, .clouds) { overflow: clip; }   /* html: outranks their own overflow: hidden, wherever it sits */
+  :root.ph body { overflow-x: clip; }   /* :root outranks mobile.css */
+  @media (prefers-reduced-motion: no-preference) {
+    /* full-bleed pictures open out to the edges as their section scrolls in */
+    html:not(.tmode) :is(.burj__bg, .invest__bg, .clouds__bg) { animation: sdOpen linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    /* pictures in frames drift against the page as they pass (parallax inside the frame);
+       scaled up 12% so the edges never show */
+    html:not(.tmode) :is(.gtile > img, .post--lead .post__img img, .pd__wide img) { scale: 1.12; animation: sdDrift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+/* v1.34.0: one more layer of the same language.
+   1. Framed photos in the card rows drift in their frames too. They sit in sideways scrollers, which would
+      freeze a view() timeline, so they follow their section instead (a named view timeline on the section).
+      They rest at 1.08 (--rs, shared with the picture reveal) so the 3.5% drift never shows an edge.
+   2. A held section (the first of a .stack) dims as the next one slides over it, so the hand-over reads as
+      one piece of depth rather than a cut. The cover section names its own view timeline; timeline-scope
+      on the .stack lets its sibling use it. Desktop only, like the hold itself. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.tmode) :is(.possibilities, .categories, .journal) { view-timeline: --sdSec block; }
+    html:not(.tmode) :is(.card__media > img:first-child, .cat__media img, .post:not(.post--lead) .post__img img) { --rs: 1.08; animation: sdShift linear both; animation-timeline: --sdSec; animation-range: cover 0% cover 100%; }
+  }
+}
+@supports (timeline-scope: --a) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.ph):not(.tmode) .stack { timeline-scope: --sdCover; }
+    html:not(.ph):not(.tmode) .stack > section:last-child { view-timeline: --sdCover block; }
+    html:not(.ph):not(.tmode) .stack > section:first-child::after { content: ""; position: absolute; inset: 0; z-index: 50; background: #050407; opacity: 0; pointer-events: none; animation: sdRecede linear both; animation-timeline: --sdCover; animation-range: entry 25% entry 100%; }
+  }
+}
+@keyframes sdShift { from { translate: 0 -3.5%; } to { translate: 0 3.5%; } }
+@keyframes sdRecede { to { opacity: .45; } }
+@keyframes sdOpen { from { clip-path: inset(9% 8% 9% 8%); scale: 1.08; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+@keyframes sdDrift { from { translate: 0 -5%; } to { translate: 0 5%; } }
 
 /* ---------- Unified search: one field for keywords or questions ---------- */
 
@@ -249,7 +316,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-search__icon { width: 16px; height: 16px; background: url(assets/icon-search-dark.svg) center/contain no-repeat; filter: brightness(0); transition: opacity .2s ease; }
 .btn-search.is-ai .btn-search__icon { background-image: url(assets/ai-icon.svg); filter: none; }
 
-.panel { position: absolute; left: -1px; right: -1px; bottom: calc(100% + 10px); padding: 12px; border: 1px solid #5f5f5f; border-radius: 8px; background: rgba(24,22,20,.98); color: #fff; text-align: left; opacity: 0; translate: 0 8px; transition: opacity .25s ease, translate .35s cubic-bezier(.2,.7,.2,1); }
+.panel { position: absolute; left: -1px; right: -1px; bottom: calc(100% + 10px); padding: 12px; border: 1px solid #5f5f5f; border-radius: 8px; background: rgba(24,22,20,.98); color: #fff; text-align: left; opacity: 0; translate: 0 8px; transition: opacity .25s ease, translate .35s var(--ease-out); }
 .panel.is-open { opacity: 1; translate: 0 0; }
 .panel__group + .panel__group { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
 .panel__label { padding: 4px 12px 8px; font-size: 11px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #a29f9b; }
@@ -342,7 +409,6 @@ html.mobile .mnav.is-light::before, html.mnav-open .mnav::before { opacity: 0; }
   background: none; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 /* Burger <-> X in two steps: the lines meet in the middle, then turn. Reverses the same way. */
-.mnav { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); }
 .mnav__burger span {
   position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 22px); height: calc(var(--u) * 1.5px);
   margin-left: calc(var(--u) * -11px); background: currentColor; border-radius: 1px; transform-origin: 50% 50%;
@@ -367,7 +433,7 @@ html.mobile .mnav__sheet {
 }
 html.mnav-open .mnav__sheet {
   opacity: 1; visibility: visible; transform: none;
-  transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: opacity .5s var(--ease-out), transform .7s var(--ease-out), visibility 0s;
 }
 html.mnav-open, html.mnav-open body { overflow: hidden; }
 .mnav__inner {
@@ -381,7 +447,7 @@ html.mnav-open, html.mnav-open body { overflow: hidden; }
 }
 html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__prefs {
   opacity: 1; transform: none;
-  transition: opacity .6s cubic-bezier(.22, 1, .36, 1) calc(.14s + var(--i) * .045s), transform .8s cubic-bezier(.22, 1, .36, 1) calc(.14s + var(--i) * .045s);
+  transition: opacity .6s var(--ease-out) calc(.14s + var(--i) * .045s), transform .8s var(--ease-out) calc(.14s + var(--i) * .045s);
 }
 .mnav__link {
   display: flex; align-items: center; justify-content: space-between; width: 100%;
@@ -420,18 +486,18 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 /* ---------- Search bar toggle: AI (type) ⇄ Search (filters) — Figma 238:2171 ---------- */
 /* the knob slides between the two options */
 .modepill { position: relative; }
-.modepill::before { content: ""; position: absolute; top: 4px; left: 4px; width: 38px; height: calc(100% - 8px); border-radius: 44px; background: var(--chip); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.modepill::before { content: ""; position: absolute; top: 4px; left: 4px; width: 38px; height: calc(100% - 8px); border-radius: 44px; background: var(--chip); transition: transform .5s var(--ease-out); }
 .modepill.is-search::before { transform: translateX(42px); }
 .modepill__opt, .modepill__opt[aria-checked="true"] { position: relative; z-index: 1; background: transparent; }
 .modepill__opt img { transition: opacity .35s ease; }
 
 /* the field and the filters share one slot and crossfade */
 .search__swap { position: relative; width: 893px; height: 48px; flex-shrink: 0; }
-.search__swap > .search__field { position: absolute; inset: 0; width: 100%; transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s; }
-.search__filters { position: absolute; inset: 0; display: flex; align-items: center; gap: 24px; opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .5s; }
-.search.is-filters .search__swap > .search__field { opacity: 0; visibility: hidden; transform: translateX(-14px); transition: opacity .25s ease, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .5s; }
-.search.is-filters .search__filters { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .08s, transform .55s cubic-bezier(.22, 1, .36, 1) .05s, visibility 0s; }
-.search.is-filters .search__filters .sf { animation: sfIn .55s cubic-bezier(.22, 1, .36, 1) both; }
+.search__swap > .search__field { position: absolute; inset: 0; width: 100%; transition: opacity .35s ease, transform .5s var(--ease-out), visibility 0s linear 0s; }
+.search__filters { position: absolute; inset: 0; display: flex; align-items: center; gap: 24px; opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity .35s ease, transform .5s var(--ease-out), visibility 0s linear .5s; }
+.search.is-filters .search__swap > .search__field { opacity: 0; visibility: hidden; transform: translateX(-14px); transition: opacity .25s ease, transform .5s var(--ease-out), visibility 0s linear .5s; }
+.search.is-filters .search__filters { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .08s, transform .55s var(--ease-out) .05s, visibility 0s; }
+.search.is-filters .search__filters .sf { animation: sfIn .55s var(--ease-out) both; }
 .search.is-filters .search__filters .sf:nth-of-type(2) { animation-delay: .04s; }
 .search.is-filters .search__filters .sf:nth-of-type(3) { animation-delay: .08s; }
 .search.is-filters .search__filters .sf:nth-of-type(4) { animation-delay: .12s; }
@@ -442,7 +508,7 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 .sf { flex: 1 0 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .sf__lab { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #bca188; white-space: nowrap; }
 .sf__btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; height: 22px; padding: 0; color: #fff; font-size: 14px; line-height: 14px; white-space: nowrap; cursor: pointer; }
-.sf__chev { width: 20px; height: 20px; transform: rotate(90deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.sf__chev { width: 20px; height: 20px; transform: rotate(90deg); transition: transform .35s var(--ease-out); }
 .sf__btn[aria-expanded="true"] .sf__chev { transform: rotate(-90deg); }
 .sf__btn:hover .sf__val { opacity: .8; }
 .sf__btn:focus-visible, .sf__more:focus-visible { outline: 1px solid #d0cdca; outline-offset: 4px; border-radius: 4px; }
@@ -456,7 +522,7 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 .sf__dot[hidden] { display: none; }
 
 /* one shared menu, above the bar, lined up with the filter */
-.sf-menu { position: absolute; bottom: calc(100% + 10px); left: 0; min-width: 240px; max-height: 360px; overflow-y: auto; padding: 8px; border: 1px solid #5f5f5f; border-radius: 16px; background: rgba(24,22,20,.98); color: #fff; z-index: 3; opacity: 0; translate: 0 8px; transition: opacity .25s ease, translate .35s cubic-bezier(.2, .7, .2, 1); }
+.sf-menu { position: absolute; bottom: calc(100% + 10px); left: 0; min-width: 240px; max-height: 360px; overflow-y: auto; padding: 8px; border: 1px solid #5f5f5f; border-radius: 16px; background: rgba(24,22,20,.98); color: #fff; z-index: 3; opacity: 0; translate: 0 8px; transition: opacity .25s ease, translate .35s var(--ease-out); }
 .sf-menu.is-open { opacity: 1; translate: 0 0; }
 .sf-menu[hidden] { display: none; }
 .sf-menu[role="dialog"] { min-width: 320px; padding: 14px; }
@@ -470,7 +536,7 @@ html.mnav-open .mnav__link, html.mnav-open .mnav__action, html.mnav-open .mnav__
 }
 
 /* Advanced filters: every filter in one view, opened from the filter icon */
-.sf-adv { position: absolute; left: 0; right: 0; bottom: calc(100% + 14px); z-index: 4; display: flex; flex-direction: column; border: 1px solid #5f5f5f; border-radius: 28px; background: #161412; color: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; opacity: 0; translate: 0 14px; scale: .985; transform-origin: 50% 100%; transition: opacity .3s ease, translate .45s cubic-bezier(.22,1,.36,1), scale .45s cubic-bezier(.22,1,.36,1); }
+.sf-adv { position: absolute; left: 0; right: 0; bottom: calc(100% + 14px); z-index: 4; display: flex; flex-direction: column; border: 1px solid #5f5f5f; border-radius: 28px; background: #161412; color: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; opacity: 0; translate: 0 14px; scale: .985; transform-origin: 50% 100%; transition: opacity .3s ease, translate .45s var(--ease-out), scale .45s var(--ease-out); }
 .sf-adv.is-open { opacity: 1; translate: 0 0; scale: 1; }
 .sf-adv[hidden] { display: none; }
 .sf-adv__head { display: flex; align-items: center; justify-content: space-between; }
@@ -505,7 +571,7 @@ html:has(.sf-adv.is-open) .hero__title, html:has(.sf-adv.is-open) .hero__scroll,
 .modepill::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
   background: conic-gradient(from var(--ka), rgba(255,255,255,.55) 0%, rgba(255,239,227,.35) 18%, rgba(188,161,136,.65) 38%, rgba(255,248,240,.4) 58%, rgba(217,194,171,.5) 78%, rgba(255,255,255,.55) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: aiRing 20s cubic-bezier(.22,1,.36,1) infinite; transition: opacity .4s ease; }
+  animation: aiRing 20s var(--ease-out) infinite; transition: opacity .4s ease; }
 .modepill.is-search::after { opacity: 0; animation: none; }
 .modepill:not(.is-search)::before { background: conic-gradient(from var(--ka), #ffffff 0%, #ffefe3 18%, #bca188 38%, #fff8f0 58%, #d9c2ab 78%, #ffffff 100%); }
 @keyframes aiRing { 0% { --ka: 0deg; } 8% { --ka: 360deg; } 100% { --ka: 360deg; } }
@@ -538,10 +604,10 @@ html.intro-wait .search, html.intro-wait .aza-fab, html.intro-wait .aza-bar { op
 html.intro-wait.intro-in .nav, html.intro-wait.intro-in .mnav, html.intro-wait.intro-in .hero__title, html.intro-wait.intro-in .hero__scroll, html.intro-wait.intro-in .hero__scroll-line,
 html.intro-wait.intro-in .search, html.intro-wait.intro-in .aza-fab, html.intro-wait.intro-in .aza-bar { opacity: 1; }
 html.intro-wait .nav__logo, html.intro-wait .mnav__logo { visibility: hidden; }
-html.intro-in .nav, html.intro-in .mnav { animation: introDown 1s cubic-bezier(.22,1,.36,1) .1s backwards; }
-html.intro-in .hero__title { animation: introUp 1.1s cubic-bezier(.22,1,.36,1) .25s backwards; }
-html.intro-in .search { animation: introUp 1.1s cubic-bezier(.22,1,.36,1) .5s backwards; }
-html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .aza-fab, html.intro-in .aza-bar { animation: introUp 1.1s cubic-bezier(.22,1,.36,1) .7s backwards; }
+html.intro-in .nav, html.intro-in .mnav { animation: introDown 1s var(--ease-out) .1s backwards; }
+html.intro-in .hero__title { animation: introUp 1.1s var(--ease-out) .25s backwards; }
+html.intro-in .search { animation: introUp 1.1s var(--ease-out) .5s backwards; }
+html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .aza-fab, html.intro-in .aza-bar { animation: introUp 1.1s var(--ease-out) .7s backwards; }
 @keyframes introUp { from { opacity: 0; translate: 0 22px; } }
 @keyframes introDown { from { opacity: 0; } }
 
@@ -564,15 +630,15 @@ html.intro-in .hero__scroll, html.intro-in .hero__scroll-line, html.intro-in .az
 @keyframes pgFade { from { opacity: 0; } }
 html.pg-landing body.ai-page { animation: pgFade .5s ease backwards; }
 html.pg-landing body.ai-page .nav, html.pg-landing body.ai-page .mnav { animation: pgFade .8s ease .05s backwards; }
-html.pg-landing .sr__crumbs, html.pg-landing .ai__intro > *, html.pg-landing #pjPage > :nth-child(1) { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .12s backwards; }
-html.pg-landing .sr__eyebrow, html.pg-landing #pjPage > :nth-child(2) { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .2s backwards; }
-html.pg-landing .sr__title, html.pg-landing .thread > :first-child, html.pg-landing #pjPage > :nth-child(3) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .28s backwards; }
-html.pg-landing .sr__sub, html.pg-landing #pjPage > :nth-child(4) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .36s backwards; }
-html.pg-landing .sr__cols, html.pg-landing #pjPage > :nth-child(n+5) { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .44s backwards; }
-html.pg-landing .sr__bar { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .52s backwards; }
-html.pg-landing .sr__grid .home.rise { animation-duration: .9s; animation-timing-function: cubic-bezier(.22,1,.36,1); animation-delay: calc(var(--d, 0ms) + 600ms); }
-html.pg-landing .sr__map { animation: pgIn 1s cubic-bezier(.22,1,.36,1) .6s backwards; }
-html.pg-landing body.ai-page .aza-fab, html.pg-landing body.ai-page .aza-bar, html.pg-landing body.ai-page .dock { animation: pgIn .9s cubic-bezier(.22,1,.36,1) .7s backwards; }
+html.pg-landing .sr__crumbs, html.pg-landing .ai__intro > *, html.pg-landing #pjPage > :nth-child(1) { animation: pgIn .9s var(--ease-out) .12s backwards; }
+html.pg-landing .sr__eyebrow, html.pg-landing #pjPage > :nth-child(2) { animation: pgIn .9s var(--ease-out) .2s backwards; }
+html.pg-landing .sr__title, html.pg-landing .thread > :first-child, html.pg-landing #pjPage > :nth-child(3) { animation: pgIn 1s var(--ease-out) .28s backwards; }
+html.pg-landing .sr__sub, html.pg-landing #pjPage > :nth-child(4) { animation: pgIn 1s var(--ease-out) .36s backwards; }
+html.pg-landing .sr__cols, html.pg-landing #pjPage > :nth-child(n+5) { animation: pgIn 1s var(--ease-out) .44s backwards; }
+html.pg-landing .sr__bar { animation: pgIn 1s var(--ease-out) .52s backwards; }
+html.pg-landing .sr__grid .home.rise { animation-duration: .9s; animation-timing-function: var(--ease-out); animation-delay: calc(var(--d, 0ms) + 600ms); }
+html.pg-landing .sr__map { animation: pgIn 1s var(--ease-out) .6s backwards; }
+html.pg-landing body.ai-page .aza-fab, html.pg-landing body.ai-page .aza-bar, html.pg-landing body.ai-page .dock { animation: pgIn .9s var(--ease-out) .7s backwards; }
 
 /* ============ Home page per Figma 238:2609 ============ */
 .rule--line { height: 1px; background: currentColor; opacity: .45; }
@@ -641,19 +707,19 @@ html.slides-pinned .slides__skip { opacity: 0; pointer-events: none; transition:
 html.slides-pinned .slides__skip.is-on { opacity: 1; pointer-events: auto; }
 
 /* Big headings fade as they pass under the navbar: plain opacity, set by main.js once a heading has finished rising in */
-.page .x-ready { opacity: var(--exit, 1) !important; }
+.page .x-ready { opacity: var(--exit, 1) !important; filter: blur(calc((1 - var(--exit, 1)) * 6px)); }   /* blurs a little as it fades out under the nav, like it sharpened coming in */
 
 /* ============ communities list: clickable rows with an arrow, image changes per community ============ */
 .location__list li, .location__list li:hover { background: none; color: #fff; -webkit-text-fill-color: currentColor; transition: none; }
-.location__list li a { display: inline-flex; align-items: center; gap: 14px; color: #fff; cursor: pointer; transform: translateX(0); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.location__list li a { display: inline-flex; align-items: center; gap: 14px; color: #fff; cursor: pointer; transform: translateX(0); transition: transform .45s var(--ease-out); }
 .location__name { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(145deg, rgba(255,255,255,.68) 4.99%, rgba(255,255,255,.25) 80.06%); background-color: transparent; transition: background-color .3s ease; }
 .location__list li.is-active .location__name, .location__list li:hover .location__name, .location__list li a:focus-visible .location__name { background-image: none; background-color: #fff; }
 .location__list li:hover a, .location__list li a:focus-visible { transform: translateX(12px); }
 .location__list li a:focus-visible { outline: none; }
-.location__arrow { width: 22px; height: 22px; flex: none; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-10px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.location__arrow { width: 22px; height: 22px; flex: none; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-10px); transition: opacity .35s ease, transform .45s var(--ease-out); }
 .location__list li:hover .location__arrow, .location__list li a:focus-visible .location__arrow { opacity: 1; transform: translateX(0); }
 div.location__tower { overflow: hidden; background: #1d1813; }
-div.location__tower img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, scale 1.8s var(--ease-soft), transform .8s ease; }
+div.location__tower img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, scale 1.8s var(--ease-soft), transform 1.2s var(--ease-out); }
 div.location__tower img.is-on { opacity: 1; }
 
 /* Burj Azizi sits under the 12 communities as a separate landmark */
@@ -689,6 +755,7 @@ html.cat-pinned .categories__list { left: 0; padding-left: 653px; }
    main.js slides the new picture in and the old one out */
 html.slides-pinned .slides__track { display: block; overflow: hidden; isolation: isolate; }
 html.slides-pinned .slide { position: absolute; inset: 0; width: 100%; overflow: hidden; backface-visibility: hidden; }
+html.slides-pinned .slide img { transform-origin: 50% 100%; }   /* the photo settles from its zoom towards the bottom edge, where the wipe starts */
 .slides .wlh--slide { transition: opacity .3s ease; }
 .slides .wlh--slide.is-off { opacity: 0; pointer-events: none; }
 
@@ -767,7 +834,7 @@ section.slides > .wlh--slide { display: none; }   /* the Figma panel has no hear
 .gallery__heading .h-display { width: 354px; }
 .gallery__body { display: flex; flex-direction: column; gap: 29px; align-items: flex-start; }
 .gallery__body .body { width: 339px; }
-.gtile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22,1,.36,1), opacity .6s ease; }
+.gtile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out), opacity .6s ease; }
 .gtile--img:hover > img { transform: scale(1.03); }
 .gtile--cap > img { opacity: 0; transform: scale(1.06); }
 .gtile--cap:hover > img { opacity: 1; transform: scale(1); }
@@ -818,7 +885,7 @@ section.slides > .wlh--slide { display: none; }   /* the Figma panel has no hear
 .journal__heading .h-display { width: 652px; }
 .journal__head .link-cta { width: 149px; }
 .post__img { overflow: hidden; }
-.post__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.post__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-out); }
 .post:hover .post__img img { transform: scale(1.03); }
 .post__img--shade { position: relative; }
 .post__img--shade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(208.9deg, rgba(0,0,0,0) 74.8%, rgba(0,0,0,.54) 99.2%); pointer-events: none; }

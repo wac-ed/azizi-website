@@ -26,6 +26,8 @@ The pages are laid out on a 1920px desktop artboard and scaled to the window wid
 - `styles.css`, `main.js`: home page
 - `ai.css`, `ai.js`: results page and home side panel
 - `project.css`, `project.js`: project page
+- `reveal.js`, `smooth.js`, `motion.js`/`motion.css`: scroll reveals, smooth wheel scrolling and parallax
+  (motion timings are the `--ease-*`, `--t-*` and `--stagger` variables at the top of `styles.css`)
 - `shared.js`: shared project data, unit prices, payment plans, and the Register interest form
 - `assets/`: images (WebP) and icons (SVG) exported from Figma
 

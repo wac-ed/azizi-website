@@ -1,6 +1,6 @@
 /* Ask Azizi — answers on the results page, the panel, the floating button and the phone contact bar.
    Loads before mobile.css. */
-:root { --aza-ease: cubic-bezier(.22, 1, .36, 1); }
+:root { --aza-ease: var(--ease-out); }
 
 /* ---------- an answered question on the results page ---------- */
 .turn--answer .turn__side { position: static; max-height: none; }

@@ -339,6 +339,17 @@
   if (locSec) parts.push(locSec);
   parts.push(rel);
   page.append(...parts);
+  /* scroll reveals (reveal.js): text blocks sharpen into view one after another; blocks with pictures fade
+     in while their photos open out. The first screen already comes in with the page landing (scale.js). */
+  if (window.AZReveal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    page.querySelectorAll('.pj__sec').forEach(sec => [...sec.children].forEach((c, i) => {
+      c.classList.add(c.querySelector('img, canvas, iframe') ? 'reveal-fade' : 'reveal');
+      c.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
+    }));
+    page.querySelectorAll('.pd__rowImg').forEach(f => f.classList.add('reveal-fade', 'reveal-media'));
+    page.querySelectorAll('.pd__wide').forEach(f => f.classList.add('reveal-fade'));   // its photo drifts with the scroll instead (styles.css)
+    window.AZReveal(page);
+  }
   setTab('plan'); renderMoney(); showBar(); paintProg();
   if (data && data.section === 'money') setTimeout(() => document.getElementById('sec-money').scrollIntoView({ block: 'start' }), 300);
 }
