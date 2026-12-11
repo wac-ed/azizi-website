@@ -1,7 +1,8 @@
 /* Globe scrub add-on (v1.40.0): the Invest globe follows the scroll instead of playing.
    The last six seconds of the globe film (Africa to the Dubai close-up) are 145 still frames in assets/globe/;
-   the frame shown is set by how far the page has scrolled from the moment Invest comes up from the bottom of the
-   screen until the gallery has fully covered it. Scrolling back runs it backwards; stopping holds the frame.
+   the frame shown is set by how far Invest has come up: from its top at the bottom of the screen to the moment it
+   fills the window (v1.40.1), which shows the last frame; from there the section and its text roll up together.
+   Scrolling back runs it backwards; stopping holds the frame.
    Remove: take the globe-seq.js line out of index.html (the still photo then shows). */
 (() => {
   const cv = document.querySelector('canvas.invest__seq');
@@ -42,11 +43,9 @@
   };
 
   const measure = () => {
-    const vh = window.innerHeight, y = window.scrollY;
-    const stack = sec.parentElement.classList.contains('stack') ? sec.parentElement : sec;
-    const next = sec.nextElementSibling;
-    a = stack.getBoundingClientRect().top + y - vh;                       // Invest starts coming up
-    b = next ? next.getBoundingClientRect().top + y : sec.getBoundingClientRect().bottom + y;   // the gallery has covered it
+    const vh = window.innerHeight, y = window.scrollY, r = sec.getBoundingClientRect();
+    a = r.top + y - vh;                                                 // Invest starts coming up
+    b = r.top + y + Math.max(0, r.height - vh);                         // it fills the window: last frame
     if (b <= a) b = a + 1;
   };
   const onScroll = () => {

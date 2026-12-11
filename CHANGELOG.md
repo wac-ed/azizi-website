@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.1 — 2026-12-11 (Invest: globe ends as the section fills the window, then rolls up)
+- The globe now runs while Invest comes up the screen and reaches its last frame (the Dubai close-up) the
+  moment the section fills the window.
+- Invest is no longer held for the gallery to slide over it: from that point the section, globe and text
+  roll up together and the gallery follows as a normal section.
+
 ## v1.40.0 — 2026-12-11 (Invest: the globe follows the scroll)
 - The globe no longer plays on its own. Its last six seconds (Africa through the Gulf to the lit-up Dubai
   close-up) now move with the scroll: they start as Invest comes up from the bottom of the screen and reach
