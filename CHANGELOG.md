@@ -26,7 +26,23 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
   selected while dragging. Phones keep their swipe with snapping; the progress row keeps its snap.
 - **Project listing footer on desktop:** it now scales with the page like every other section. Before, it stayed at the
   full 1920px design width, so any window narrower than 1920 could scroll sideways and the footer looked oversized.
-- Apart from the gallery drag and the listing footer, desktop and landscape tablets unchanged.
+- **Project page scroll experience, as on the home page** (desktop and phones): headings and copy rise out of a soft
+  blur one after another, facts, list rows and unit rows follow in turn, cards in the gallery, progress, location and
+  similar-homes rows open out as they arrive (also as they are dragged or swiped into view), big headings fade as
+  they slide up under the header (under the section tabs on phones), the banner photo develops into view as the
+  page lands (it fades up from white with a slight brightness and colour settle; the banner itself no longer rises
+  and the photo no longer zooms, so nothing is cropped), then Share and the heart ease in; it drifts while scrolling, and on desktop the lifestyle photos and the amenities text float a little against the
+  page (motion.js, now also on this page). Off for people who ask for reduced motion.
+- Project page spacing on phones and tablets: a 52px gap between Download brochure and the first lifestyle photo
+  (they touched); unit-row labels wrap instead of running into each other on narrow phones (375–390px);
+  on tablets the master plan fills its frame and the lifestyle and wide photos are taller.
+- **Project page progress row on desktop (Watch it rise):** drags freely, like the gallery. Before, its snap pulled every
+  drag back to the first card on release. The arrows still move one card at a time; phones keep the card-by-card swipe.
+- Every sideways row on the project page (gallery, progress, location, similar homes, section tabs, master-plan layers)
+  keeps a swipe or trackpad flick to itself: reaching the end no longer carries on sideways to the page or triggers the
+  browser's back gesture.
+- Unit rows on narrow phones: when one label wraps ("Starting from"), the size and price values still sit on one line.
+- Apart from the gallery and progress drags, the listing footer and the project page scroll experience, desktop and landscape tablets unchanged.
 
 ## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
 - On desktop, while the slider holds on screen it is now exactly the height of the window (100vh). Before it

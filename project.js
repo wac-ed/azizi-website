@@ -403,16 +403,53 @@
   if (locSec) parts.push(locSec);
   parts.push(rel);
   page.append(...parts);
-  /* scroll reveals (reveal.js): text blocks sharpen into view one after another; blocks with pictures fade
-     in while their photos open out. The first screen already comes in with the page landing (scale.js). */
-  if (window.AZReveal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    page.querySelectorAll('.pj__sec').forEach(sec => [...sec.children].forEach((c, i) => {
-      c.classList.add(c.querySelector('img, canvas, iframe') ? 'reveal-fade' : 'reveal');
-      c.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
-    }));
+  /* scroll experience, as on the home page. The first screen comes in with the page landing (styles.css);
+     after that (reveal.js + styles.css): headings and copy rise out of a soft blur one piece after another,
+     list rows and facts follow in turn, cards and framed photos open out as they arrive (cards in the sideways
+     rows as they are dragged or swiped into view), and big headings fade as they slide up under the header.
+     Depth (photos drifting against the page) is motion.js; the wide photo drifts in its frame (styles.css). */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.AZReveal && !reduce) {
+    const mark = (els, ...cls) => [...els].forEach((e, i) => { e.classList.add(...cls); e.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`); });
+    [['.pd__center, .pd__comHead, .pd__amenText, .pd__moneyIn', ':scope > *'],
+     ['.pd__lifeHead', ':scope > :not(.pd__wave)'],
+     ['.pd__rowText', ':scope > :not(.pd__feat)'],
+     ['.pd__units, .pd__more', ':scope > .pd__eyebrow, :scope > .pd__h2'],
+     ['.pd__facts', ':scope > .pd__fact'],
+     ['.pd__feat, .pd__amenList', ':scope > li'],
+     ['.pd__table tbody', ':scope > tr']]
+      .forEach(([box, kids]) => page.querySelectorAll(box).forEach(b => mark(b.querySelectorAll(kids), 'reveal')));
+    page.querySelectorAll('.pd__gtrack, .pd__ptrack, .pd__locGrid, .pd__moreGrid').forEach(row => mark(row.children, 'reveal', 'reveal-media'));
     page.querySelectorAll('.pd__rowImg').forEach(f => f.classList.add('reveal-fade', 'reveal-media'));
-    page.querySelectorAll('.pd__wide').forEach(f => f.classList.add('reveal-fade'));   // its photo drifts with the scroll instead (styles.css)
+    mark(page.querySelectorAll('.pd__wide'), 'reveal-fade');   // its photo drifts with the scroll instead (styles.css)
+    page.querySelectorAll('.pd__pano, .pd__map, .pd__pnav, .pd__mrail').forEach(e => e.classList.add('reveal-fade'));
     window.AZReveal(page);
+
+    /* big headings fade (and soften) as they slide up under the header, or under the section tabs on phones,
+       so a stop part-way through shows a soft fade rather than letters cut off by the bar (as main.js) */
+    const heads = [...page.querySelectorAll('.pd__name, .pd__h2, .pd__lifeIntro')];
+    const nav = document.querySelector('.nav');
+    let hraf = 0;
+    const fadeHeads = () => {
+      hraf = 0;
+      const barEl = document.documentElement.classList.contains('ph') ? stabs : nav;
+      if (!barEl) return;
+      const edge = barEl.getBoundingClientRect().bottom + 24;
+      heads.forEach(h => {
+        const r = h.getBoundingClientRect();
+        if (r.top > window.innerHeight || r.bottom < -200) return;
+        if (!h.classList.contains('x-ready')) {            // wait for its rise-in to finish, so the two never fight
+          if (h.classList.contains('reveal') && !h.classList.contains('in')) return;
+          if (!h._xr) h._xr = setTimeout(() => { h.classList.add('x-ready'); if (!hraf) hraf = requestAnimationFrame(fadeHeads); }, h.classList.contains('reveal') ? 1400 : 0);
+          return;
+        }
+        const v = (r.top >= edge ? 1 : Math.max(0, Math.min(1, (r.bottom - edge) / Math.max(1, r.height)))).toFixed(2);
+        if (h._exit !== v) { h._exit = v; h.style.setProperty('--exit', v); }
+      });
+    };
+    window.addEventListener('scroll', () => { if (!hraf) hraf = requestAnimationFrame(fadeHeads); }, { passive: true });
+    window.addEventListener('resize', fadeHeads);
+    fadeHeads();
   }
   setTab('plan'); renderMoney(); showBar(); paintProg(); spy();
   if (data && data.section === 'money') setTimeout(() => document.getElementById('sec-money').scrollIntoView({ block: 'start' }), 300);

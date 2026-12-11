@@ -1,5 +1,5 @@
-/* Motion add-on (v1.16.0): depth while scrolling (parallax).
-   Self-contained: remove the motion.js and motion.css lines from index.html to take it out.
+/* Motion add-on (v1.16.0): depth while scrolling (parallax). Home page, and the project page since v1.40.0.
+   Self-contained: remove the motion.js and motion.css lines from index.html / project.html to take it out.
    Add ?motion=off to the address to compare without it. Off for people who ask for reduced motion. */
 (() => {
   const root = document.documentElement;
@@ -19,8 +19,12 @@
     ['.clouds__bg', 30, true],
     ['.post--lead', 24],                    // v1.32.0: the lead article and the booking card float a little against the text
     ['.book__card', 24],
+    // v1.40.0: the project page (project.js builds it before this runs)
+    ['.pd__heroImg', 34, true],
+    ['.pd__rowImg', 36],
+    ['.pd__amenText', 24],
   ];
-  const PHONE_ONLY = ['.hero__bg'];              // phones keep only a light drift on the hero photo
+  const PHONE_ONLY = ['.hero__bg', '.pd__heroImg'];              // phones keep only a light drift on the hero photo
   const PHONE_SCALE = 0.5;
   const items = [];
   DEPTH.forEach(([sel, amt, bg]) => document.querySelectorAll(sel).forEach(el => {
