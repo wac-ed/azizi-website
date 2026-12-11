@@ -2,6 +2,9 @@
    three cards a row (card.css), Load more, the home page footer. */
 .sr { box-sizing: border-box; padding: 0 179px; color: #2a211b; }
 .page.sr > section { width: auto; }
+/* the footer sits after .page here, so it scales the way .page does (styles.css): zoom on desktop, a transform in tmode */
+html:not(.ph) body.sr-page > .foot { zoom: var(--zoom); }
+html.tmode:not(.ph) body.sr-page > .foot { zoom: 1; transform: scale(var(--zoom)); transform-origin: 0 0; margin-bottom: calc(765px * (var(--zoom) - 1)); }
 .sr__head { box-sizing: border-box; height: 298px; padding-top: 173px; }   /* title block 125px tall, as in Figma */
 body.sr-page { background: #fff; }
 .sr__title { width: 900px; font-size: 60px; line-height: 57px; font-weight: 300; color: #3e2510; }

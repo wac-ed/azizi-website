@@ -95,7 +95,8 @@
   const tl = el('div', 'pd__titleText');
   tl.append(el('h1', 'pd__name', p.name), el('p', 'pd__loc', `${area}, Dubai · ${p.metro} min to the metro`));
   const tr = el('div', 'pd__titleSide');
-  const price = el('div', 'pd__price'); price.append(el('p', 'pd__from', `From, ${aed(p.from)}`), el('p', 'pd__left', leftText));
+  const from = el('p', 'pd__from'); from.append(el('span', 'pd__fromK', 'From'), el('span', 'pd__fromC', ','), ' ', el('span', 'pd__fromV', aed(p.from)));   // reads "From, AED 1.96M"; phones size the parts apart
+  const price = el('div', 'pd__price'); price.append(from, el('p', 'pd__left', leftText));
   const acts = el('div', 'pd__btns');
   acts.append(link('pd__btn', 'Book a consultation', BOOK_URL), btn('pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
   tr.append(price, acts);
@@ -155,12 +156,12 @@
   const hint = el('span', 'pd__panoHint'); hint.append(img('assets/pj-ic-360.svg', '', 'pd__360'), el('span', null, 'Drag to look around'));
   pano.append(panoImg, hint);
   panoDrag(pano, panoImg);
-  gal.append(gh, track, pano);
+  gal.append(gh, track, mRail(track, true), pano);
 
   /* 8 · amenities */
   const am = el('section', 'pj__sec pd__amen'); am.id = 'sec-amenities';
   const amText = el('div', 'pd__amenText');
-  const amH = el('h2', 'pd__h2'); amH.append('Space to', el('br'), 'Breathe & Belong');
+  const amH = el('h2', 'pd__h2'); amH.append('Space to ', el('br'), 'Breathe & Belong');   // the space joins the lines when phones hide the break
   amText.append(eyebrow('Amenities'), amH, el('p', 'pd__body', intro));
   const AMEN = [
     [p.pool, 'pj-am-pool.svg', 'Residents’ Infinity pool'], [p.waterfront, 'pj-am-water.svg', 'Waterfront promenade'],
@@ -183,6 +184,7 @@
     const c = el('td', 'pd__tdLink');
     c.append(uline('See payment plan', () => { st.unit = i; setTab('plan'); renderMoney(); jump('sec-money'); }));
     r.append(el('td', null, `${u.label}${u.beds ? ' apartment' : ''}`), el('td', null, fmtSize(SIZE[u.beds])), el('td', null, aed(u.price)), el('td', null, `${left[i]} Left`), c);
+    if (left[i] < 10) r.dataset.low = '';
     utb.append(r);
   });
   ut.append(utb);
@@ -191,7 +193,7 @@
   /* 10 · payment plan / investment (dark) */
   const money = el('section', 'pj__sec pd__money'); money.id = 'sec-money';
   const mIn = el('div', 'pd__moneyIn');
-  const mh = el('h2', 'pd__h2'); mh.append('What you’d pay,', el('br'), 'and what it could earn');
+  const mh = el('h2', 'pd__h2'); mh.append('What you’d pay, ', el('br'), 'and what it could earn');
   const tabs = el('div', 'pd__tabs'); tabs.setAttribute('role', 'tablist');
   const tabBtns = {};
   [['plan', 'Payment plan'], ['invest', 'Investment opportunities']].forEach(([k, t]) => {
@@ -271,7 +273,8 @@
     [['loc-airport', 'Al Maktoum Intl. Airport', '10 min drive'], ['loc-expo', 'Expo City Dubai', '12 min drive'], ['loc-metro', 'Expo 2020 Metro', `${p.metro} min to the station`],
      ['loc-dip', 'Dubai Investments Park', '15 min drive'], ['loc-golf', 'Jebel Ali Golf Resort', '20 min drive'], ['loc-ibn', 'Ibn Battuta Mall', '25 min drive']]
       .forEach(([f, t, d]) => { const c = el('article', 'pd__locCard'); const fg = el('figure'); fg.append(img('assets/pj-' + f + '.webp')); c.append(fg, el('h3', null, t), el('p', null, d)); grid.append(c); });
-    locSec.append(lh, grid);
+    lh.append(el('p', 'pd__body pd__nearNote m-only', `Approximate travel times from ${p.name}.`));
+    locSec.append(lh, grid, mRail(grid));
   }
 
   /* 14 · more in the community / similar homes */
@@ -287,7 +290,7 @@
     c.append(f, el('p', 'pd__mArea', shortArea(x.area)), el('h3', 'pd__mName', x.name));
     rg.append(c);
   });
-  rel.append(rg);
+  rel.append(rg, mRail(rg));
 
   /* 15 · summary bar, fixed to the bottom once the title has scrolled away */
   const bar = el('div', 'pj__bar'); bar.setAttribute('aria-label', `${p.name} summary`);
@@ -314,13 +317,59 @@
     msg.textContent = 'Thanks, you’re on the list for launch announcements.'; news.reset();
   });
 
+  /* phones (Figma 1127:22128): a thin progress line under a sideways row, with an optional "1 / 6" counter */
+  function mRail(row, count) {
+    const r = el('div', 'pd__mrail m-only'); r.setAttribute('aria-hidden', 'true');
+    const line = el('span', 'pd__mline'), thumb = el('i'); line.append(thumb); r.append(line);
+    const num = count ? el('span', 'pd__mcount') : null; if (num) r.append(num);
+    const paint = () => {
+      const max = row.scrollWidth - row.clientWidth, vis = row.scrollWidth ? row.clientWidth / row.scrollWidth : 1;
+      const f = max > 0 ? row.scrollLeft / max : 0;
+      thumb.style.width = `${Math.max(8, Math.min(100, vis * 100))}%`;
+      thumb.style.transform = `translateX(${f * (1 / Math.min(1, vis) - 1) * 100}%)`;
+      if (num) { const n = row.children.length, step = row.firstElementChild ? row.firstElementChild.offsetWidth : 1; num.textContent = `${Math.min(n, Math.round(row.scrollLeft / step) + 1)} / ${n}`; }
+    };
+    row.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint); window.addEventListener('load', paint);
+    requestAnimationFrame(paint);
+    return r;
+  }
+
   /* helpers: drag-to-scroll rows, and the 360 view */
   function stepOf(t) { const c = t.firstElementChild; return c ? c.offsetWidth + (parseFloat(getComputedStyle(t).columnGap) || 0) : t.clientWidth; }
+  /* mouse drag for sideways rows (touch scrolls natively). The row follows the pointer 1:1; on letting go it keeps
+     its speed and eases to a stop, unless the row snaps (the progress row), where the snap takes over. */
   function dragScroll(t) {
-    let down = false, x0 = 0, s0 = 0, moved = false;
-    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; t.classList.add('is-drag'); });
-    window.addEventListener('pointermove', e => { if (!down) return; const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1; const dx = (e.clientX - x0) / z; if (Math.abs(dx) > 4) moved = true; t.scrollLeft = s0 - dx; });
-    window.addEventListener('pointerup', () => { if (!down) return; down = false; t.classList.remove('is-drag'); });
+    let down = false, x0 = 0, s0 = 0, moved = false, z = 1, lastX = 0, lastT = 0, v = 0, glide = 0;
+    const stop = () => { if (glide) cancelAnimationFrame(glide); glide = 0; };
+    t.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      stop(); down = true; moved = false; v = 0;
+      x0 = lastX = e.clientX; lastT = e.timeStamp; s0 = t.scrollLeft;
+      z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1;   // read once, not on every move
+      e.preventDefault();                                   // no text selection or native image drag while dragging
+      t.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = (e.clientX - x0) / z; if (Math.abs(dx) > 4) moved = true;
+      t.scrollLeft = s0 - dx;
+      const dt = e.timeStamp - lastT;
+      if (dt > 0) v = Math.max(-3.5, Math.min(3.5, 0.8 * ((lastX - e.clientX) / z / dt) + 0.2 * v));   // px per ms, smoothed and capped (a jumpy mouse event must not fling it to the end)
+      lastX = e.clientX; lastT = e.timeStamp;
+    });
+    const up = e => {
+      if (!down) return; down = false; t.classList.remove('is-drag');
+      if (e.timeStamp - lastT > 90 || Math.abs(v) < 0.05 || getComputedStyle(t).scrollSnapType !== 'none') return;   // held still, too slow, or a snapping row
+      let prev = performance.now();
+      const step = now => {
+        const dt = Math.min(32, now - prev); prev = now;
+        const before = t.scrollLeft; t.scrollLeft = before + v * dt; v *= Math.pow(0.94, dt / 16);
+        glide = Math.abs(v) > 0.02 && t.scrollLeft !== before ? requestAnimationFrame(step) : 0;
+      };
+      glide = requestAnimationFrame(step);
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    t.addEventListener('wheel', stop, { passive: true }); t.addEventListener('touchstart', stop, { passive: true });
     t.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     t.addEventListener('dragstart', e => e.preventDefault());
   }
@@ -335,7 +384,22 @@
     window.addEventListener('resize', clamp); im.addEventListener('load', clamp);
   }
 
-  const parts = [hero, crumbs, title, facts, wide, life, gal, am, uSec, money, prog, com];
+  /* phones: section tabs held under the header (Figma 1127:22647); the one for the section on screen is marked */
+  const stabs = el('nav', 'pd__stabs m-only'); stabs.setAttribute('aria-label', 'Sections');
+  const STABS = [['Overview', hero], ['Gallery', gal], ['Amenities', am], ['Units', uSec], ['Payment', money], ['Progress', prog], ['Location', locSec || com]];
+  const sBtns = STABS.map(([t, sec]) => { const b = btn('pd__stab', t, () => { const y = sec === hero ? 0 : sec.getBoundingClientRect().top + window.scrollY - stabs.offsetHeight - (stabs.getBoundingClientRect().top > 0 ? stabs.getBoundingClientRect().top : 0) + 1; window.scrollTo({ top: y, behavior: 'smooth' }); }); stabs.append(b); return b; });
+  let sOn = -1;
+  const spy = () => {
+    if (!stabs.offsetParent) return;
+    const line = stabs.getBoundingClientRect().bottom + 8;
+    let k = 0; STABS.forEach(([, sec], i) => { if (sec.getBoundingClientRect().top <= line) k = i; });
+    if (k === sOn) return; sOn = k;
+    sBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === k)));
+    const b = sBtns[k]; stabs.scrollTo({ left: b.offsetLeft - (stabs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', spy);
+
+  const parts = [stabs, hero, crumbs, title, facts, wide, life, gal, am, uSec, money, prog, com];
   if (locSec) parts.push(locSec);
   parts.push(rel);
   page.append(...parts);
@@ -350,6 +414,6 @@
     page.querySelectorAll('.pd__wide').forEach(f => f.classList.add('reveal-fade'));   // its photo drifts with the scroll instead (styles.css)
     window.AZReveal(page);
   }
-  setTab('plan'); renderMoney(); showBar(); paintProg();
+  setTab('plan'); renderMoney(); showBar(); paintProg(); spy();
   if (data && data.section === 'money') setTimeout(() => document.getElementById('sec-money').scrollIntoView({ block: 'start' }), 300);
 }

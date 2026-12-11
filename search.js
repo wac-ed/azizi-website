@@ -103,15 +103,23 @@
     };
     const more = el('div', 'sr__dd sr__dd--more');
     const mb = el('button', 'sr__col'); mb.type = 'button'; mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false');
-    const inMore = MORE.find(m => m[0] === col);
+    /* phones (Figma 1127:21593): three tabs; the other collections and Filters go under More */
+    const phone = document.documentElement.classList.contains('ph');
+    const tabs = phone ? TABS.slice(0, 3) : TABS, moreList = phone ? [...TABS.slice(3), ...MORE] : MORE;
+    const inMore = moreList.find(m => m[0] === col);
     mb.setAttribute('aria-selected', String(!!inMore));
     mb.innerHTML = `<span></span>${CHEV}`; mb.firstChild.textContent = inMore ? inMore[1] : 'More';
     const menu = el('div', 'sr__menu'); menu.hidden = true;
-    MORE.forEach(([id, name]) => { const o = tab(id, name); o.setAttribute('role', 'menuitem'); menu.append(o); });
+    moreList.forEach(([id, name]) => { const o = tab(id, name); o.setAttribute('role', 'menuitem'); menu.append(o); });
     menu.append(tab('all', 'All homes'));
+    if (phone) {
+      const f = el('button', 'sr__col', 'Filters'); f.type = 'button'; f.setAttribute('role', 'menuitem');
+      f.addEventListener('click', () => { toggleMenu(more, false); document.getElementById('srAll').click(); });
+      menu.append(f);
+    }
     mb.addEventListener('click', () => toggleMenu(more));
     more.append(mb, menu);
-    colsEl.replaceChildren(...TABS.map(([id, name]) => tab(id, name)), more);
+    colsEl.replaceChildren(...tabs.map(([id, name]) => tab(id, name)), more);
   }
   /* small drop-down menus: Recommended (sort) and More (collections) */
   function toggleMenu(dd, force) {
@@ -449,6 +457,9 @@
   document.querySelectorAll('[data-ask-open]').forEach(b => b.addEventListener('click', () => { if (window.AZAsk && window.AZAsk.open) window.AZAsk.open(); }));
 
   /* ---------- render ---------- */
+  /* the tabs differ between phone and desktop: draw them again when the layout switches */
+  let wasPhone = document.documentElement.classList.contains('ph');
+  window.addEventListener('resize', () => { const p = document.documentElement.classList.contains('ph'); if (p !== wasPhone) { wasPhone = p; render(true); } });
   function render(keepAdv) {
     const test = COLS.find(c => c[0] === col)[2];
     current = PROJECTS.filter(p => fits(p) && test(p));

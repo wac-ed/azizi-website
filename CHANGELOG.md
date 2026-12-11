@@ -2,6 +2,32 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.0 — 2026-12-11 (Project listing and project page on phones, from Figma)
+- **Project listing (search.html)** on phones follows Figma 1127:21593: a compact title with the grid/map switch beside it,
+  the collection tabs (Communities, Best Sellers, New Launches, More) held under the header while the list scrolls,
+  full-width cards with Compare and the heart on the photo, the status tag at the bottom right, and the
+  Register interest / Explore pair. Tablets in portrait show two cards per row.
+- On phones Filters and the other collections (Ready to Move In, Investor Opportunities, Limited-time offers)
+  are in the More menu; sorting is hidden there, as in the design.
+- **Project page (project.html)** on phones follows Figma 1127:22128: section tabs (Overview, Gallery, Amenities,
+  Units, Payment, Progress, Location) held under the header and following the scroll; a taller hero with Share and
+  the heart at the top; price with an "units left" pill; Register interest first; the key facts one per row;
+  the lifestyle, gallery, 360 view, amenities (two columns), unit types, payment plan, progress, community,
+  location and similar-homes sections laid out and sized to the design; sideways rows show a thin progress line
+  (and "1 / 10" for the gallery). The bottom bar shows Book a visit and Video call as icons beside Register.
+- Both pages now use the Home page phone header and footer, and the listing gets the bottom tab bar
+  (Home, Wishlist, Call us, WhatsApp). These are shared in the new mobile-shell.css / mobile-shell.js.
+- Kept from the site where the design differs: unit rows link to "See payment plan" (the design says Floor plan;
+  there are no floor plans yet), the master plan stays interactive with its layer switch shown as chips under the
+  map, the listing keeps its "Sample listings" note, and the bottom bar appears once the title has scrolled away.
+- **Project page gallery on desktop:** dragging sideways with the mouse is now free and smooth. Before, the row
+  snapped back to the start of the nearest photo on release (most drags were pulled back, so it felt stuck).
+  The row follows the pointer, keeps a short glide after a flick and eases to a stop; no text or image gets
+  selected while dragging. Phones keep their swipe with snapping; the progress row keeps its snap.
+- **Project listing footer on desktop:** it now scales with the page like every other section. Before, it stayed at the
+  full 1920px design width, so any window narrower than 1920 could scroll sideways and the footer looked oversized.
+- Apart from the gallery drag and the listing footer, desktop and landscape tablets unchanged.
+
 ## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
 - On desktop, while the slider holds on screen it is now exactly the height of the window (100vh). Before it
   was a fixed 1080px of the design, so short windows cut off its top and tall ones left a strip of the next section.

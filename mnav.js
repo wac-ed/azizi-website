@@ -36,8 +36,8 @@
     right.append(s);
   }
   bar.append(left, home, right);
-  /* Home page (Figma 1127:20845): menu + search on the left, language + currency on the right */
-  if (document.body.classList.contains('page-home')) {
+  /* Home, listing and project pages (Figma 1127:20845, 1127:21593, 1127:22128): menu + search on the left, language + currency on the right */
+  if (document.body.classList.contains('page-home') || document.body.classList.contains('m-shell')) {   // v1.40.0: the listing and project pages too
     bar.classList.add('mnav--home');
     const s = right.querySelector('.mnav__find');
     if (s) left.append(s);

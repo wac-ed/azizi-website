@@ -83,7 +83,7 @@
 
 /* 7 · gallery + 360 */
 .pd__gallery { background: #fff; padding: 180px 181px; overflow: hidden; }
-.pd__gtrack { margin: 64px -181px 0 0; padding-right: 181px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; cursor: grab; scroll-snap-type: x proximity; }
+.pd__gtrack { margin: 64px -181px 0 0; padding-right: 181px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; cursor: grab; scroll-snap-type: none; overscroll-behavior-x: contain; user-select: none; }   /* free drag on desktop: a snap pulled short drags back to the last photo (phones keep theirs) */
 .pd__gtrack::-webkit-scrollbar { display: none; }
 .pd__gtrack.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .pd__gshot { flex: 0 0 572px; height: 698px; margin: 0; overflow: hidden; background: #ddd; scroll-snap-align: start; }

@@ -1,5 +1,6 @@
 /* Home page on phones (Figma 1127:20845, v1.37.0). Only the phone-only pieces live here:
-   the award and testimonial sliders, the gallery carousel, the footer accordions and the tab bar.
+   the award and testimonial sliders and the gallery carousel (the footer accordions and the tab bar
+   are in mobile-shell.js).
    Everything does nothing on desktop (html without .ph), where these blocks are hidden. */
 (() => {
   const root = document.documentElement;
@@ -78,27 +79,4 @@
     window.addEventListener('resize', placeLead);
   }
 
-  /* ---------- footer: Explore, Services and Company fold away on phones (Explore starts open) ---------- */
-  const cols = [...document.querySelectorAll('.foot__col')];
-  const heads = cols.map(c => c.querySelector('.foot__h'));
-  const syncFoot = () => heads.forEach((h, k) => {
-    if (!h) return;
-    if (ph()) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', String(cols[k].classList.contains('is-open'))); }
-    else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
-  });
-  if (cols[0]) cols[0].classList.add('is-open');
-  heads.forEach((h, k) => {
-    if (!h) return;
-    const toggle = () => { if (!ph()) return; const open = cols[k].classList.toggle('is-open'); h.setAttribute('aria-expanded', String(open)); };
-    h.addEventListener('click', toggle);
-    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  });
-  syncFoot();
-  window.addEventListener('resize', syncFoot);
-
-  /* ---------- tab bar: Wishlist opens the same panel as the header heart ---------- */
-  const wl = document.querySelector('.mtab [data-mtab="wishlist"]');
-  if (wl) wl.addEventListener('click', () => { const b = document.querySelector('.mnav__wl'); if (b) b.click(); });
-  const home = document.querySelector('.mtab a[href="#top"]');
-  if (home) home.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 })();

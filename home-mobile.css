@@ -1,14 +1,10 @@
 /* ==========================================================================
    Home page on phones (Figma 1127:20845 · 440 frame, v1.37.0).
-   Loaded by index.html only, after mobile.css. Every rule is scoped to
+   Loaded by index.html only, after mobile.css and mobile-shell.css (header, tab bar, footer). Every rule is scoped to
    html.ph (phones, set by scale.js), so desktop never sees any of it.
    Sizes are the Figma values; widths that are fixed in the design are used
    as max-widths so the layout still holds on narrower phones (390, 375).
    ========================================================================== */
-
-/* phone-only and desktop-only blocks */
-html:not(.ph) .m-only { display: none !important; }
-html.ph .d-only { display: none !important; }
 
 /* ---------- shared type: eyebrow, section heading, body, link, pill ---------- */
 html.ph .page .eyebrow { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; }
@@ -23,36 +19,6 @@ html.ph .page .body, html.ph .m-body { font-size: 12px; line-height: 1.4; color:
 html.ph .page .link-cta { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; gap: 6px; }
 html.ph .page .link-cta--brown { color: #6f6155; }
 html.ph .page .btn-pill { height: 40px; padding: 0 28px; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; }
-
-/* ---------- header (Figma: menu + search | logo | EN + AED) ---------- */
-html.mobile .mnav--home { height: calc(var(--u) * 52px); padding: 0 calc(var(--u) * 12px); }
-html.mobile .mnav--home .mnav__l, html.mobile .mnav--home .mnav__r { flex: 1 1 0; }
-html.mobile .mnav--home .mnav__l { gap: calc(var(--u) * 4px); }
-html.mobile .mnav--home .mnav__r { gap: calc(var(--u) * 8px); }
-html.mobile .mnav--home .mnav__burger { width: calc(var(--u) * 36px); height: calc(var(--u) * 36px); }
-html.mobile .mnav--home .mnav__burger span { width: calc(var(--u) * 19px); margin-left: calc(var(--u) * -9.5px); }
-html.mobile .mnav--home .mnav__burger span:nth-child(1) { translate: 0 calc(var(--u) * -2px); }
-html.mobile .mnav--home .mnav__burger span:nth-child(2) { opacity: 0; }
-html.mobile .mnav--home .mnav__burger span:nth-child(3) { translate: 0 calc(var(--u) * 2px); width: calc(var(--u) * 19px); }
-html.mnav-open .mnav--home .mnav__burger span:nth-child(1), html.mnav-open .mnav--home .mnav__burger span:nth-child(3) { translate: 0 0; width: calc(var(--u) * 22px); }
-html.mobile .mnav--home .mnav__lang { gap: 0; font-size: calc(var(--u) * 10px); line-height: 14px; letter-spacing: 1.92px; font-weight: 500; }
-html.mobile .mnav--home .mnav__wl { display: none; }   /* Wishlist is in the tab bar on Home */
-
-/* ---------- tab bar (Figma 1127:21407) ---------- */
-html.ph .mtab {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
-  display: flex; height: calc(70px + var(--safe-b)); box-sizing: border-box; padding: 12px 16px calc(20px + var(--safe-b));
-  background: linear-gradient(90deg, rgba(0,0,0,.39) 0%, rgba(0,0,0,.3) 51%, rgba(0,0,0,.39) 100%);
-  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-}
-html.ph .mtab__i { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-html.ph .mtab__i img { width: 24px; height: 24px; }
-html.ph .mtab__i span { font-size: 8px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; }
-html.ph .mtab__i:focus-visible { outline: 1px solid #fff; outline-offset: -2px; }
-html.mnav-open .mtab { opacity: 0; pointer-events: none; }
-/* the tab bar replaces the floating assistant bar on Home */
-html.ph body.page-home .aza-mbar { display: none !important; }
-html.ph body.page-home .page { padding-bottom: calc(70px + var(--safe-b)); }
 
 /* ---------- 1. Hero ---------- */
 html.ph .hero__orb { display: none; }
@@ -324,39 +290,6 @@ html.ph .clouds__title { font-size: 36px; line-height: 1.1; font-weight: 300; }
 html.ph .clouds__text { margin: 0; font-size: 12px; line-height: 20px; color: #fff; }
 html.ph .clouds__copy .btn-pill { margin-top: 11px; padding: 0 32px; }
 
-/* ---------- 13. Footer: buttons, the three link groups fold, newsletter, small print ---------- */
-html.ph .foot { padding: 56px 20px 60px; gap: 40px; background: #fff; border-top: 1px solid #ebe5df; }
-html.ph .foot__logo { order: 1; width: 128.8px; height: 28.2px; }
-html.ph .foot__btns { order: 2; margin-top: -12px; gap: 12px; }
-html.ph .foot__btn { height: 52px; border: 1px solid #8a8a8a; background: none; font-size: 11px; letter-spacing: 1.6px; font-weight: 500; color: #2b2420; }
-html.ph .foot__btn--solid { background: #2c2a29; border-color: #2c2a29; color: #fff; }
-html.ph .foot__cols { order: 3; gap: 0; border-top: 1px solid #ebe5df; }
-html.ph .foot__col { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 16px; padding: 22px 0; border-bottom: 1px solid #ebe5df; }
-html.ph .foot__col .foot__h {
-  display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0;
-  font-size: 11px; line-height: 16px; letter-spacing: 1.8px; font-weight: 500; color: #2b2420; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-html.ph .foot__col .foot__h::after { content: ""; flex: none; width: 16px; height: 16px; background: url(assets/m/foot-expand.svg) center / contain no-repeat; }
-html.ph .foot__col.is-open .foot__h { margin-bottom: 6px; }
-html.ph .foot__col.is-open .foot__h::after { background-image: url(assets/m/foot-collapse.svg); }
-html.ph .foot__col:not(.is-open) a { display: none; }
-html.ph .foot__col .foot__h:focus-visible { outline: 1px solid #2b2420; outline-offset: 4px; }
-html.ph .foot__col a { font-size: 11px; line-height: 13px; letter-spacing: 1.6px; color: #5b5b5b; }
-html.ph .foot__news { order: 4; gap: 16px; }
-html.ph .foot__msg:empty { display: none; }
-html.ph .foot__news .foot__h { font-size: 11px; line-height: 14px; letter-spacing: 1.8px; font-weight: 500; color: #2b2420; }
-html.ph .foot__row { height: 52px; padding: 0 0 0 16px; gap: 0; background: #f4f2f0; border: 0; }
-html.ph .foot__row input { font-size: 13px; line-height: 16px; letter-spacing: 0; color: #2b2420; }
-html.ph .foot__row input::placeholder { color: #7a7a7a; }
-html.ph .foot__sub { width: 52px; height: 52px; box-sizing: border-box; border: 1px solid #ebe5df; background: #fff; }
-html.ph .foot__sub svg { width: 16px; height: 16px; }
-html.ph .foot__social { order: 5; margin-top: -24px; gap: 12px; }
-html.ph .foot__social a { border-color: #d9d0c7; }
-html.ph .foot__top { display: none; }
-html.ph .foot__legal { order: 6; align-items: center; gap: 20px; padding-top: 28px; border-top: 1px solid #ebe5df; text-align: center; }
-html.ph .foot__legal nav { justify-content: center; gap: 12px 20px; }
-html.ph .foot__legal a { font-size: 12px; color: #5b5b5b; }
-html.ph .foot__legal p { order: 2; font-size: 11px; line-height: 14px; letter-spacing: 1.6px; font-weight: 500; color: #2b2420; }
 
 /* ==========================================================================
    Tablets (v1.39.0): iPad, iPad Air, iPad Pro in portrait, large phones in
@@ -371,13 +304,6 @@ html.ph .foot__legal p { order: 2; font-size: 11px; line-height: 14px; letter-sp
   html.ph .page .body, html.ph .m-body { font-size: 15px; line-height: 1.55; }
   html.ph .page .link-cta { font-size: 12px; line-height: 16px; }
   html.ph .page .btn-pill { height: 48px; padding: 0 34px; font-size: 12px; }
-
-  /* header */
-  html.mobile .mnav--home { height: 64px; padding: 0 24px; }
-  html.mobile .mnav--home .mnav__lang { font-size: 12px; }
-
-  /* tab bar: the items stay a thumb's reach apart instead of spreading across the screen */
-  html.ph .mtab { padding-left: max(16px, calc(50% - 300px)); padding-right: max(16px, calc(50% - 300px)); }
 
   /* 1. Hero */
   html.ph .hero__title { width: 560px; max-width: calc(100% - 96px); bottom: calc(260px + var(--safe-b)); font-size: 64px; line-height: 1.08; }
@@ -519,9 +445,4 @@ html.ph .foot__legal p { order: 2; font-size: 11px; line-height: 14px; letter-sp
   html.ph .clouds__copy { top: 600px; width: 520px; max-width: calc(100% - 96px); gap: 20px; }
   html.ph .clouds__title { font-size: 60px; }
   html.ph .clouds__text { font-size: 15px; line-height: 24px; }
-
-  /* 13. Footer: the content in a centred column */
-  html.ph .foot { padding: 72px max(48px, calc(50% - 320px)) 72px; }
-  html.ph .foot__col .foot__h, html.ph .foot__news .foot__h { font-size: 12px; }
-  html.ph .foot__col a { font-size: 12px; line-height: 15px; }
 }

@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="scale.js?v=1.39.1"></script>
-  <script src="wishlist.js?v=1.39.1" defer></script>
-  <script src="mnav.js?v=1.39.1" defer></script>
+  <script src="scale.js?v=1.40.0"></script>
+  <script src="wishlist.js?v=1.40.0" defer></script>
+  <script src="mnav.js?v=1.40.0" defer></script>
   <title>Azizi projects · Azizi</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.39.1">
-  <link rel="stylesheet" href="ai.css?v=1.39.1">
-  <link rel="stylesheet" href="wishlist.css?v=1.39.1">
-  <link rel="stylesheet" href="assistant.css?v=1.39.1">
-  <link rel="stylesheet" href="search.css?v=1.39.1">
-  <link rel="stylesheet" href="card.css?v=1.39.1">
-  <link rel="stylesheet" href="mobile.css?v=1.39.1">
+  <link rel="stylesheet" href="styles.css?v=1.40.0">
+  <link rel="stylesheet" href="ai.css?v=1.40.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.40.0">
+  <link rel="stylesheet" href="assistant.css?v=1.40.0">
+  <link rel="stylesheet" href="search.css?v=1.40.0">
+  <link rel="stylesheet" href="card.css?v=1.40.0">
+  <link rel="stylesheet" href="mobile.css?v=1.40.0">
+  <link rel="stylesheet" href="mobile-shell.css?v=1.40.0"> <!-- phone header, tab bar, footer -->
+  <link rel="stylesheet" href="search-mobile.css?v=1.40.0"> <!-- this page on phones (Figma 1127:21593) -->
 </head>
-<body class="ai-page sr-page">
+<body class="ai-page sr-page m-shell m-tabs">
   <header class="nav is-light" id="nav">
     <img class="nav__bg" src="assets/nav-scrolled-bg.webp" alt="" aria-hidden="true">
     <div class="nav__row">
@@ -126,6 +128,14 @@
     </div>
   </div>
 
+<!-- phone tab bar (Figma 1127:21593 · Frame 536); hidden on desktop -->
+  <nav class="mtab m-only" aria-label="Quick links">
+    <a class="mtab__i" href="index.html"><img src="assets/m/tab-home.svg" alt="" aria-hidden="true"><span>Home</span></a>
+    <button class="mtab__i" type="button" data-mtab="wishlist"><img src="assets/m/tab-heart.svg" alt="" aria-hidden="true"><span>Wishlist</span></button>
+    <a class="mtab__i" href="tel:"><img src="assets/m/tab-call.svg" alt="" aria-hidden="true"><span>Call Us</span></a>
+    <a class="mtab__i" href="#"><img src="assets/m/tab-wa.svg" alt="" aria-hidden="true"><span>WhatsApp</span></a>
+  </nav>
+
   <div class="flt-dim" id="srDim" hidden></div>
   <aside class="flt" id="srAdv" role="dialog" aria-modal="true" aria-label="More filters" hidden></aside>
 
@@ -137,9 +147,10 @@
     <div class="cmp__body" id="cmpBody"></div>
   </dialog>
 
-  <script src="shared.js?v=1.39.1"></script>
-  <script src="assistant.js?v=1.39.1"></script>
-  <script src="search.js?v=1.39.1"></script>
-  <script src="smooth.js?v=1.39.1"></script>
+  <script src="shared.js?v=1.40.0"></script>
+  <script src="assistant.js?v=1.40.0"></script>
+  <script src="search.js?v=1.40.0"></script>
+  <script src="smooth.js?v=1.40.0"></script>
+  <script src="mobile-shell.js?v=1.40.0"></script>
 </body>
 </html>

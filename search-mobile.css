@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Project listing (search.html) on phones, Figma 1127:21593 "Project Listing" (440 frame, v1.40.0).
+   Loaded after mobile.css and mobile-shell.css; every rule is scoped to html.ph, so desktop never
+   sees it. Fixed widths from the 440 frame are kept as proportions, so 375 and 390 phones fit.
+   ========================================================================== */
+
+/* the page starts under the 52px header; the title block sits 20px below it */
+html.ph body.sr-page { padding-top: 52px; }
+html.ph .sr { padding: 0 20px; }
+
+/* header block, tabs and cards as one grid, so the grid / map switch can sit beside the title (as in the design) */
+html.ph .sr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+html.ph .sr__body, html.ph .sr__bar, html.ph .sr__tools { display: contents; }
+html.ph .sr__body > *, html.ph .sr__bar > *, html.ph .sr__tools > * { grid-column: 1 / -1; }
+
+/* title + summary (left), grid / map switch (right, on the summary's baseline) */
+html.ph .sr__head { grid-column: 1; grid-row: 1; height: auto; padding: 20px 0 0; display: flex; flex-direction: column; gap: 16px; }
+html.ph .sr__title { width: auto; font-size: 24px; line-height: 30px; font-weight: 400; color: #000; background: none; -webkit-text-fill-color: currentColor; }
+html.ph .sr__sub { width: auto; max-width: 273px; margin: 0; font-size: 14px; line-height: 21px; letter-spacing: 0; color: #525252; }
+html.ph .sr__tools > .sr__view { grid-column: 2; grid-row: 1; align-self: end; height: 46px; margin: 0; padding: 4px; gap: 4px; border: 1px solid rgba(209,192,176,.81); }
+html.ph .sr__view button { width: 38px; }
+html.ph .sr__view button[aria-pressed="true"] { background: #d0cdca; color: rgba(0,0,0,.56); }
+html.ph .sr__view button[aria-pressed="false"] { opacity: 1; color: rgba(0,0,0,.25); }
+/* Filters and the sort menu are not in the phone design; Filters moves into the More menu (search.js) */
+html.ph .sr__tools > .sr__all, html.ph .sr__tools > #srSortWrap { display: none; }
+
+/* collection tabs: Communities · Best Sellers · New Launches · More, held under the header while the list scrolls */
+html.ph .sr__bar > .sr__cols {
+  position: sticky; top: 52px; z-index: 5; display: flex; align-items: center; gap: 27px;
+  height: 48px; margin: 24px -20px 0; padding: 0 20px; overflow: visible; background: #fff;
+}
+html.ph .sr__cols > .sr__col, html.ph .sr__dd--more > .sr__col { flex: none; height: 48px; padding: 0; gap: 4px; font-size: 12px; line-height: normal; letter-spacing: 0; font-weight: 400; color: #6f6155; }
+html.ph .sr__cols > .sr__col[aria-selected="true"], html.ph .sr__dd--more > .sr__col[aria-selected="true"] { font-weight: 500; color: #2b2420; }
+html.ph .sr__cols .sr__col::after { right: 0; height: 2px; background: #6f6155; }
+html.ph .sr__dd--more { position: relative; margin-left: auto; }
+html.ph .sr__dd--more > .sr__col .sr__chev { width: 10.6px; height: 6.5px; stroke: #6f6155; stroke-width: 1.7; }
+html.ph .sr__dd--more .sr__menu { left: auto; right: 0; min-width: 210px; }
+html.ph .sr__menu .sr__col { height: 44px; padding: 0 16px; font-size: 12px; letter-spacing: 0; }
+
+/* active filter chips (only when a filter is on) */
+html.ph .sr__active { margin-top: 16px; }
+
+/* cards: one a row, 40px apart */
+html.ph .sr__grid { margin-top: 24px; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+
+/* the card (Figma 1127:21619): 400 × 367 photo, Compare and heart on it, the status tag at the bottom right */
+html.ph .sr-page .pc .home__media { height: auto; aspect-ratio: 400 / 367; }
+html.ph .sr-page .pc__shade { display: block; background: linear-gradient(180deg, rgba(76,117,150,.37) 8.28%, rgba(0,0,0,0) 31.9%); opacity: 1; }
+html.ph .sr-page .pc .home__pick {
+  left: 25px; top: 14px; height: 37px; padding: 0 9px; gap: 8px; box-sizing: border-box;
+  border: 1px solid #fff; border-radius: 34px; background: rgba(208,205,202,.04);
+  font-size: 12px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; color: #fff;
+}
+html.ph .sr-page .pc .home__pick span { width: 11px; height: 11px; border: 1.5px solid #fff; border-radius: 0; }
+html.ph .sr-page .pc .wlh--card { right: 14px; top: 10px; width: 44px; height: 44px; border-radius: 0; background: none; box-shadow: none; }
+html.ph .sr-page .pc .wlh--card:hover { background: none; transform: none; }
+html.ph .sr-page .pc .wlh--card svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 1.95; }   /* the heart fills 20 of the icon's 24 units: 18px wide, as in the design */
+html.ph .sr-page .pc .wlh--card.is-on svg { fill: #fff; stroke: #fff; }
+html.ph .sr-page .pc__tag { right: 15px; bottom: 17px; gap: 8px; padding: 7px 12px; border-radius: 2px; background: rgba(10,10,10,.77); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 10px; line-height: 15px; letter-spacing: 2px; color: #f8f8f8; }
+html.ph .sr-page .pc__tag i { width: 6px; height: 6px; border-radius: 3px; background: rgba(248,248,248,.7); }
+
+/* community, name, price: 16px in from the photo's edges */
+html.ph .sr-page .pc__body { margin-top: 24px; padding: 0 16px; }
+html.ph .sr-page .pc .home__area { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; color: #000; }
+html.ph .sr-page .pc .home__name { margin-top: 8px; font-size: 32px; line-height: normal; font-weight: 400; color: #000; }
+html.ph .sr-page .pc .home__price { margin-top: 27px; font-size: 14px; line-height: 14px; letter-spacing: 1.92px; color: rgba(4,4,4,.63); }
+html.ph .sr-page .pc .home__price b { font-weight: 500; }
+
+/* Register interest (215) · Explore (169) */
+html.ph .sr-page .pc__acts { margin-top: 28px; grid-template-columns: 215fr 169fr; gap: 16px; }
+html.ph .sr-page .pc__btn { height: 56px; padding: 0 12px; border: 1px solid #000; background: rgba(208,205,202,.04); font-size: 12px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; color: #1e1e1e; }
+html.ph .sr-page .pc__btn--solid { background: #000; color: #fff; }
+
+/* Load more: centred, with a short rule under it */
+html.ph .sr__more { margin-top: 67px; }
+html.ph .sr__load { min-height: 0; padding: 0; gap: 6px; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; color: #6f6155; }
+html.ph .sr__load::after { width: 100%; background: #d1c0b0; }
+html.ph .sr__note { margin: 40px 0 48px; font-size: 11px; line-height: 16px; color: #8a7d72; text-align: center; }
+
+/* the map view keeps the full width under the tabs */
+html.ph .sr__map { margin-top: 24px; }
+
+/* tablets (600px and wider): two cards a row, as before */
+@media (min-width: 600px) {
+  html.ph .sr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
+  html.ph .sr-page .pc .home__name { font-size: 28px; }
+  /* the tablet header is 64 tall (mobile-shell.css) */
+  html.ph body.sr-page { padding-top: 64px; }
+  html.ph .sr__bar > .sr__cols { top: 64px; }
+}
