@@ -2,6 +2,20 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.30.0 — 2026-12-11 (project detail page rebuilt to the Figma design)
+- The project page now follows the Figma "PROJECT DETAIL" frame: a full-width hero photo with Share and
+  Wishlist buttons, breadcrumb, title with "From" price, units left, Book a consultation and Register interest,
+  a key-facts strip with icons, a wide photo, Lifestyle (Resort living, Family life, Wellness), a gallery you
+  can drag sideways, a 360 view you can drag to look around, Amenities with icons, the unit table
+  (with availability), a dark Payment & investment section, Completion progress ("Watch it rise"), the
+  community with its master plan and layer menu, Location highlights, More in the community, and the site footer.
+- Kept every function: Register interest, Book a consultation, wishlist heart, Ask Azizi about this home,
+  unit rows open that unit's payment plan, Payment plan / Investment tabs, unit and plan choices, the summary
+  bar (now: Book a visit, Video call, Register interest, plus Ask about this home), Explore the area, and the
+  related homes. "Payment plan" in the facts strip jumps to the plan.
+- The master plan and Location highlights are Dubai South content, so they show only for Dubai South projects.
+- Phones: every section restacks for the screen (swipe rows for gallery, progress and related homes).
+
 ## v1.29.4 — 2026-12-10 (typo)
 - Fixed a stray full stop in the sample question "Find me a 2 bedroom near the metro under AED 1.5M"
   (it read "under. AED 1.5M") in the hero's typing prompt and Ask Azizi's default question.

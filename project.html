@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="scale.js?v=1.29.4"></script>
-  <script src="wishlist.js?v=1.29.4" defer></script>
-  <script src="assistant.js?v=1.29.4" defer></script>
-  <script src="mnav.js?v=1.29.4" defer></script>
+  <script src="scale.js?v=1.30.0"></script>
+  <script src="wishlist.js?v=1.30.0" defer></script>
+  <script src="assistant.js?v=1.30.0" defer></script>
+  <script src="mnav.js?v=1.30.0" defer></script>
   <title>Project details — Azizi</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.29.4">
-  <link rel="stylesheet" href="ai.css?v=1.29.4">
-  <link rel="stylesheet" href="project.css?v=1.29.4">
-  <link rel="stylesheet" href="wishlist.css?v=1.29.4">
-  <link rel="stylesheet" href="card.css?v=1.29.4">
-  <link rel="stylesheet" href="assistant.css?v=1.29.4">
-  <link rel="stylesheet" href="mobile.css?v=1.29.4">
+  <link rel="stylesheet" href="styles.css?v=1.30.0">
+  <link rel="stylesheet" href="ai.css?v=1.30.0">
+  <link rel="stylesheet" href="project.css?v=1.30.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.30.0">
+  <link rel="stylesheet" href="card.css?v=1.30.0">
+  <link rel="stylesheet" href="assistant.css?v=1.30.0">
+  <link rel="stylesheet" href="mobile.css?v=1.30.0">
 </head>
 <body class="ai-page pj-page">
   <header class="nav is-light" id="nav">
@@ -51,12 +51,40 @@
 
   <main class="page pj" id="top">
     <div class="pj__page" id="pjPage"></div>
-    <section class="pj__foot" id="book">
-      <p class="advisor__legal">Prototype — listings, unit prices and payment plans are sample data (only Azizi Venice’s name, area and starting price come from the design). Prices and availability are indicative — confirm details with an advisor.</p>
-    </section>
+    <footer class="foot" id="book">
+      <img class="foot__logo" src="assets/logo-foot.svg" alt="Azizi">
+      <div class="foot__btns">
+        <a class="foot__btn foot__btn--solid" href="#book">Get in touch</a>
+        <button type="button" class="foot__btn" data-ask-open>Ask AI</button>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div class="foot__col"><p class="foot__h">Explore</p><a href="search.html">Communities</a><a href="search.html">Properties</a><a href="#">Retail</a><a href="search.html?c=best">Best seller</a><a href="search.html?c=launch">New launches</a><a href="#">Virtual tour</a></div>
+        <div class="foot__col"><p class="foot__h">Services</p><a href="#">Handover procedure</a><a href="#">Online payment</a><a href="#">Invest with Azizi</a><a href="#book">Book appointment</a><a href="#">Broker academy</a><a href="#">Partner registration</a></div>
+        <div class="foot__col"><p class="foot__h">Company</p><a href="index.html#about">About</a><a href="search.html?c=ready">Delivered projects</a><a href="#">Media</a><a href="#">Careers</a><a href="#">Leadership</a><a href="#">Site map</a></div>
+      </nav>
+      <form class="foot__news" id="newsForm" novalidate>
+        <p class="foot__h">Newsletter</p>
+        <div class="foot__row">
+          <input type="email" name="email" placeholder="Announce launches and release dates early." aria-label="Email for launch announcements" required>
+          <button type="submit" class="foot__sub" aria-label="Subscribe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 16l6-6-6-6"/></svg></button>
+        </div>
+        <p class="foot__msg" role="status"></p>
+      </form>
+      <div class="foot__social">
+        <a href="#" aria-label="X"><img src="assets/soc-x.svg" alt=""></a>
+        <a href="#" aria-label="YouTube"><img src="assets/soc-yt.svg" alt=""></a>
+        <a href="#" aria-label="Instagram"><img src="assets/soc-ig.svg" alt=""></a>
+        <a href="#" aria-label="LinkedIn"><img src="assets/soc-in.svg" alt=""></a>
+      </div>
+      <a class="foot__top" href="#top">Move top<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></a>
+      <div class="foot__legal">
+        <p>© 2026 Azizi Properties</p>
+        <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Asset Usage Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Country and Language</a><a href="#">Sitemap</a><a href="#">Cookie preferences</a></nav>
+      </div>
+    </footer>
   </main>
 
-  <script src="shared.js?v=1.29.4"></script>
-  <script src="project.js?v=1.29.4"></script>
+  <script src="shared.js?v=1.30.0"></script>
+  <script src="project.js?v=1.30.0"></script>
 </body>
 </html>

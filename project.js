@@ -1,11 +1,12 @@
 {
-  /* Project detail page, laid out like a developer's property page:
-     breadcrumb → gallery → title and actions → key facts → lifestyle, amenities and map →
-     unit types → payment plan / investment → the community → related homes, with a summary bar
-     that stays at the bottom of the screen. Prototype data. */
-  const { PROJECTS, byId, BOOK_URL, el, aed, bedsText, unitsFor, sections: S, registerInterest } = window.AZ;
+  /* Project detail page, built to the Figma "PROJECT DETAIL" frame:
+     hero photo → breadcrumb → title and actions → key facts → wide photo → lifestyle → gallery → 360 view →
+     amenities → unit types → payment & investment → completion progress → the community (with its master plan) →
+     location highlights → more in the community → footer, with a summary bar at the bottom of the screen.
+     Prototype data: only Azizi Venice's name, area and starting price come from the design. */
+  const { PROJECTS, byId, BOOK_URL, el, aed, bedsText, unitsFor, sections: S, registerInterest, shortArea } = window.AZ;
 
-  /* which project: handed over from the results page or the wishlist */
+  /* which project: handed over from the results page, the listing or the wishlist */
   let data = null;
   try { const w = JSON.parse(window.name || '{}'); if (w && w.aziziProject) data = w; } catch (e) { /* not ours */ }
   if (!data) { try { data = JSON.parse(sessionStorage.getItem('azizi.project') || 'null'); } catch (e) { /* storage blocked */ } }
@@ -15,7 +16,8 @@
   const st = { unit: Math.min((data && data.unit) || 0, units.length - 1), plan: 0, yieldPct: 7, tab: 'plan' };
   document.title = `${p.name} — Azizi`;
   const ready = p.handover === 'Ready';
-  const handoverText = ready ? 'Ready to move' : `Handover ${p.handover}`;
+  const area = shortArea(p.area);
+  const isSouth = /Dubai South/.test(p.area);
 
   const goBack = () => {
     if (data && data.backUrl) { window.location.href = data.backUrl; return; }
@@ -31,13 +33,18 @@
     try { sessionStorage.setItem('azizi.project', JSON.stringify(d)); } catch (e) { /* ignore */ }
     window.location.href = 'project.html';
   };
+  const askAbout = q => { try { window.name = JSON.stringify({ aziziAsk: q }); } catch (x) { /* ignore */ } window.location.href = 'ai.html'; };
   const jump = id => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
   const btn = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; if (on) b.addEventListener('click', on); return b; };
-  const head = (eyebrow, title) => { const f = document.createDocumentFragment(); f.append(el('p', 'eyebrow eyebrow--brown', eyebrow), el('h2', 'pj__h grad-text grad-brown', title)); return f; };
+  const link = (cls, text, href) => { const a = el('a', cls, text); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  const img = (src, alt, cls) => { const i = el('img', cls); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  const eyebrow = t => el('p', 'pd__eyebrow', t);
+  const uline = (text, on) => { const b = btn('pd__uline', text, on); return b; };
+  const fmtSize = n => `${n.toLocaleString('en')} sq ft`;
 
   const COMMUNITY = {   // the reference communities (home page Location section); sample copy
     'Um Fanain': 'A new waterfront community on the edge of Dubai, planned around open green space, family homes and easy road links to the city.',
-    'Dubai South – Azizi Venice': 'A planned city around Al Maktoum International Airport and the Expo City district, with new schools, parks and a growing business district.',
+    'Dubai South – Azizi Venice': 'A planned city around Al Maktoum International Airport and the Expo City district, with new schools, parks and a growing business hub.',
     'Meydan – Riviera': 'A lagoon-side district in Mohammed Bin Rashid City, next to Meydan, with crystal lagoons, a retail boulevard and quick access to Downtown.',
     'Azizi Milan': 'Azizi\'s Milan-inspired community in City of Arabia, Dubailand: a family-focused district with Italian-inspired streets, landscaped courtyards, schools and everyday shops close by.',
     'Palm Jumeirah': 'The palm-shaped island off the Dubai coast, with private beaches, resort hotels, the boardwalk and some of the city\'s most sought-after addresses.',
@@ -51,147 +58,287 @@
     'Dubai Sports City': 'A community built around stadiums, academies and a championship golf course, with parks, schools and good value homes.',
   };
   const SIZE = [420, 760, 1180, 1640, 2380];           // sample sizes, sq ft, by bedrooms
+  /* units left by type (sample): the project's total spread across its unit types */
+  const leftTotal = p.left || 40;
+  const SHARE = [0.3, 0.33, 0.22, 0.15, 0.1];
+  const left = units.map((u, i) => Math.max(1, Math.round(leftTotal * SHARE[i] / SHARE.slice(0, units.length).reduce((a, b) => a + b, 0))));
+  const leftText = `${leftTotal} units left`;
+  const intro = `${p.name} brings ${p.type.toLowerCase()} living to ${area}, with ${bedsText(p.beds).replace(' BR', '-bedroom')} homes${p.waterfront ? ' by the water' : ''}, ${p.metro} minutes from the metro${p.pool ? ' and a residents’ pool' : ''}. ${ready ? 'It is ready to move into today.' : `Handover is scheduled for ${p.handover}.`}`;
 
   const page = document.getElementById('pjPage');
 
-  /* 1 · breadcrumb */
-  const crumbs = el('nav', 'pj__crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
+  /* 1 · hero photo, with share and wishlist */
+  const hero = el('section', 'pd__hero');
+  hero.append(img(p.real ? 'assets/pj-hero.webp' : p.img, p.name, 'pd__heroImg'));
+  hero.querySelector('img').loading = 'eager';
+  const heroActs = el('div', 'pj__actions pd__heroActs');            // read by the wishlist (heart) and Ask Azizi (context)
+  heroActs.dataset.id = p.id; heroActs.dataset.unit = String(st.unit);
+  const share = btn('pd__circ pd__share', null, async () => {
+    const url = location.href.split('#')[0];
+    try { if (navigator.share) { await navigator.share({ title: p.name, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); share.classList.add('is-done'); share.setAttribute('aria-label', 'Link copied'); setTimeout(() => { share.classList.remove('is-done'); share.setAttribute('aria-label', 'Share'); }, 1800); } catch (e) { /* ignore */ }
+  });
+  share.setAttribute('aria-label', 'Share'); share.append(img('assets/pj-share.svg'));
+  heroActs.append(share);
+  hero.append(heroActs);
+
+  /* 2 · breadcrumb */
+  const crumbs = el('nav', 'pd__crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
+  const chev = () => img('assets/pj-crumb-chev.svg', '', 'pd__chev');
   const home = el('a', null, 'Home'); home.href = 'index.html';
-  const res = el('a', null, (backQ || (data && data.backUrl)) ? 'Search results' : 'Ask Azizi AI'); res.href = 'ai.html'; res.addEventListener('click', e => { e.preventDefault(); goBack(); });
-  crumbs.append(home, el('span', null, '/'), res, el('span', null, '/'), el('span', null, p.area), el('span', null, '/'), el('b', null, p.name));
+  const res = el('a', null, (backQ || (data && data.backUrl)) ? 'Search results' : 'Ask Azizi AI'); res.href = 'ai.html';
+  res.addEventListener('click', e => { e.preventDefault(); goBack(); });
+  crumbs.append(home, chev(), res, chev(), el('span', null, area), chev(), el('b', null, p.name));
 
-  /* 2 · gallery */
-  const gallery = el('div', 'pj__gallery');
-  const shots = [p.img, 'assets/card-1.webp', 'assets/card-2.webp'];
-  shots.forEach((src, i) => { const f = el('figure', `pj__shot pj__shot--${i}`); const im = el('img'); im.src = src; im.alt = i ? '' : p.name; im.loading = i ? 'lazy' : 'eager'; f.append(im); gallery.append(f); });
-  if (!p.real) gallery.append(el('span', 'hp__badge pj__badge', 'Sample listing'));
-
-  /* 3 · title + actions */
-  const title = el('div', 'pj__title');
-  const tl = el('div', 'pj__titleText');
-  tl.append(el('p', 'eyebrow eyebrow--brown', `${p.area}${p.waterfront ? ' · Waterfront living' : ''}`),
-    el('h1', 'pj__name grad-text grad-brown', p.name),
-    el('p', 'pj__loc', `${p.area}, Dubai · ${p.metro} min to the metro`));
-  const tr = el('div', 'pj__titleSide');
-  const price = el('p', 'pj__from'); price.append(el('span', 'hp__lab', 'Starting from'), el('b', null, aed(p.from)));
-  const acts = el('div', 'pj__actions');
-  acts.dataset.id = p.id; acts.dataset.unit = String(st.unit);      // read by the wishlist
-  const reg = btn('hp__btn hp__btn--solid', 'Register interest', () => registerInterest(p, st.unit));
-  const book = el('a', 'hp__btn', 'Book a consultation'); book.href = BOOK_URL; book.target = '_blank'; book.rel = 'noopener';
-  acts.append(reg, book);
+  /* 3 · title + price + actions */
+  const title = el('div', 'pd__title');
+  const tl = el('div', 'pd__titleText');
+  tl.append(el('h1', 'pd__name', p.name), el('p', 'pd__loc', `${area}, Dubai · ${p.metro} min to the metro`));
+  const tr = el('div', 'pd__titleSide');
+  const price = el('div', 'pd__price'); price.append(el('p', 'pd__from', `From, ${aed(p.from)}`), el('p', 'pd__left', leftText));
+  const acts = el('div', 'pd__btns');
+  acts.append(link('pd__btn', 'Book a consultation', BOOK_URL), btn('pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
   tr.append(price, acts);
   title.append(tl, tr);
 
-  /* 4 · key facts strip */
-  const facts = el('dl', 'pj__strip');
-  [['Unit types', `${bedsText(p.beds)} ${p.type.toLowerCase()}s`], ['Starting price', aed(p.from)], ['Handover', ready ? 'Ready now' : p.handover],
-   ['Sizes', `${SIZE[p.beds[0]].toLocaleString('en')}–${SIZE[p.beds[1]].toLocaleString('en')} sq ft`], ['To the metro', `${p.metro} min`]]
-    .forEach(([k, v]) => { const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); facts.append(d); });
+  /* 4 · key facts */
+  const facts = el('dl', 'pd__facts');
+  [['pj-ic-units.svg', 'Unit types', `${bedsText(p.beds).replace('–', ' – ')} ${p.type.toLowerCase()}s`],
+   ['pj-ic-sizes.svg', 'Sizes', `${SIZE[p.beds[0]].toLocaleString('en')} – ${fmtSize(SIZE[p.beds[1]])}`],
+   ['pj-ic-plan.svg', 'Payment plan', p.plan || (ready ? '100% on transfer' : '60/40'), () => { setTab('plan'); renderMoney(); jump('sec-money'); }],
+   ['pj-ic-handover.svg', 'Handover', ready ? 'Ready now' : p.handover]]
+    .forEach(([ic, k, v, on], i) => {
+      if (i) facts.append(el('span', 'pd__factRule'));
+      const d = el('div', 'pd__fact'); d.append(img(`assets/${ic}`, '', 'pd__factIc'));
+      const t = el('div'); t.append(el('dt', null, k), el('dd', null, v)); d.append(t);
+      if (on) { d.classList.add('is-link'); d.tabIndex = 0; d.setAttribute('role', 'link'); d.addEventListener('click', on); d.addEventListener('keydown', e => { if (e.key === 'Enter') on(); }); }
+      facts.append(d);
+    });
 
-  /* 5 · lifestyle, amenities and map */
-  const life = el('section', 'pj__sec pj__life'); life.id = 'sec-life';
-  const lifeTop = el('div', 'pj__lifeTop');
-  const lifeImg = el('figure', 'pj__lifeImg'); const li = el('img'); li.src = 'assets/lifestyle.webp'; li.alt = ''; li.loading = 'lazy'; lifeImg.append(li);
-  const lifeTxt = el('div', 'pj__lifeText');
-  lifeTxt.append(head('Lifestyle', `Life at ${p.name}`),
-    el('p', 'pj__intro', `${p.name} brings ${p.type.toLowerCase()} living to ${p.area}, with ${bedsText(p.beds).replace(' BR', '-bedroom')} homes${p.waterfront ? ' by the water' : ''}, ${p.metro} minutes from the metro${p.pool ? ' and a residents’ pool' : ''}. ${ready ? 'It is ready to move into today.' : `Handover is scheduled for ${p.handover}.`}`));
-  lifeTop.append(lifeImg, lifeTxt);
-  const lifeBottom = el('div', 'pj__lifeBottom');
-  const am = el('div', 'pj__amen');
-  am.append(el('p', 'hp__lab', 'Amenities'));
-  const ul = el('ul');
-  [p.pool && 'Residents’ swimming pool', p.waterfront && 'Waterfront promenade', 'Gym and fitness studio', p.family && 'Children’s play area',
-   'Landscaped podium garden', 'Cafés and shops at street level', p.family && 'Schools within 10 minutes', `Metro station ${p.metro} min away`,
-   'Covered parking', '24/7 security and concierge'].filter(Boolean).forEach(t => ul.append(el('li', null, t)));
-  am.append(ul, el('p', 'hp__fine', 'Sample amenities for this prototype.'));
-  const map = el('figure', 'pj__map');
-  map.innerHTML = `<svg viewBox="0 0 640 400" role="img" aria-label="Map: ${p.name} in ${p.area}, ${p.metro} minutes from the metro">
-    <rect width="640" height="400" fill="#efe8e0"/>
-    ${p.waterfront ? '<path d="M0 300 C120 270 200 330 320 300 S520 250 640 280 V400 H0Z" fill="#cfdde6"/>' : '<path d="M420 0 C460 120 520 160 640 170 V0Z" fill="#dfe8d9"/>'}
-    <path d="M0 120 L640 210" stroke="#fff" stroke-width="14"/><path d="M180 0 L260 400" stroke="#fff" stroke-width="10"/><path d="M0 40 L640 70" stroke="#fff" stroke-width="6"/>
-    <path d="M0 160 L640 250" stroke="#4f6c89" stroke-width="3" opacity=".55"/>
-    <circle cx="120" cy="177" r="7" fill="#fff" stroke="#4f6c89" stroke-width="3"/><text x="134" y="168" font-size="13" fill="#4f6c89" font-family="Helvetica Neue, Arial">Metro · ${p.metro} min</text>
-    <g transform="translate(360 190)"><circle r="26" fill="#5d432e" opacity=".15"/><path d="M0 0 C-12 -16 -14 -22 -14 -28 a14 14 0 0 1 28 0 c0 6 -2 12 -14 28z" fill="#2a211b"/><circle cy="-28" r="5" fill="#fff"/></g>
-    <rect x="384" y="146" rx="4" width="${Math.max(150, p.name.length * 9 + 30)}" height="34" fill="#fff"/><text x="398" y="168" font-size="15" fill="#2a211b" font-family="Helvetica Neue, Arial">${p.name}</text>
-    <text x="24" y="380" font-size="12" letter-spacing="2" fill="#8e8176" font-family="Helvetica Neue, Arial">${p.area.toUpperCase()}</text>
-  </svg><figcaption>Illustrative map — not to scale.</figcaption>`;
-  lifeBottom.append(am, map);
-  life.append(lifeTop, lifeBottom);
+  /* 5 · wide photo */
+  const wide = el('section', 'pd__wide'); wide.append(img('assets/pj-wide.webp'));
 
-  /* 6 · unit types */
-  const uSec = el('section', 'pj__sec'); uSec.id = 'sec-units';
-  uSec.append(head('Unit types', 'Choose your home'));
-  const ut = el('table', 'pj__units');
-  ut.innerHTML = '<thead><tr><th>Type</th><th>Size (approx.)</th><th>Starting from</th><th></th></tr></thead>';
+  /* 6 · lifestyle */
+  const life = el('section', 'pj__sec pd__life'); life.id = 'sec-life';
+  const lifeHead = el('div', 'pd__lifeHead');
+  lifeHead.append(eyebrow('Lifestyle'), el('p', 'pd__lifeIntro', intro), btn('pd__btn', 'Download brochure', () => registerInterest(p, st.unit)));
+  lifeHead.append(img('assets/pj-wave.svg', '', 'pd__wave'));
+  const row = (cls, photo, eb, h, body, items) => {
+    const r = el('div', `pd__row ${cls}`);
+    const f = el('figure', 'pd__rowImg'); f.append(img(photo));
+    const t = el('div', 'pd__rowText');
+    t.append(eyebrow(eb), el('h3', 'pd__h3', h), el('p', 'pd__body', body));
+    const ul = el('ul', 'pd__feat');
+    items.forEach(([ic, label]) => { const li = el('li'); li.append(img(`assets/${ic}`, '', 'pd__featIc'), el('span', null, label)); ul.append(li); });
+    t.append(ul); r.append(f, t); return r;
+  };
+  life.append(lifeHead,
+    row('', 'assets/pj-resort.webp', 'Resort living', p.waterfront ? 'Effortless living by the water' : 'Effortless living, close to home',
+      'An infinity pool, shaded cabanas and a quiet sun deck, a lift ride from your door. Made for slow afternoons.',
+      [['pj-ic-pool.svg', 'Infinity pool & cabanas'], ['pj-ic-lounge.svg', 'Residents’ lounge']]),
+    row('pd__row--flip', 'assets/pj-family.webp', 'Family life', 'Family moments, beautifully kept',
+      'Shaded play gardens, splash pads and car-free walkways, with schools minutes away. Room for children to roam, and for you to unwind.',
+      [['pj-ic-play.svg', 'Play gardens & splash pads'], ['pj-ic-school.svg', 'Schools within 10 min']]),
+    row('', 'assets/pj-wellness.webp', 'Wellness', 'Wellness, at your own pace',
+      `A rooftop yoga deck, spa and 24/7 fitness studio. Mornings ${p.waterfront ? 'by the lagoon' : 'in the garden'}, evenings in soft, quiet light.`,
+      [['pj-ic-spa.svg', 'Spa, sauna & steam'], ['pj-ic-dumbbell.svg', '24/7 fitness studio']]));
+
+  /* 7 · gallery (drag or swipe sideways) + 360 view */
+  const gal = el('section', 'pj__sec pd__gallery'); gal.id = 'sec-gallery';
+  const gh = el('div', 'pd__center'); gh.append(eyebrow('Gallery'), el('h2', 'pd__h2', `${p.name} from every angle`));
+  const track = el('div', 'pd__gtrack'); track.setAttribute('aria-label', `${p.name} gallery`); track.tabIndex = 0;
+  [['g01', 'w'], ['g02', 'n'], ['g03', 'n'], ['g04', 'w'], ['g05', 'w'], ['g06', 'n'], ['g07', 'n'], ['g08', 'w'], ['g09', 'w'], ['g10', 'n']]
+    .forEach(([g, w]) => { const f = el('figure', `pd__gshot pd__gshot--${w}`); f.append(img('assets/pj-' + g + '.webp')); track.append(f); });
+  dragScroll(track);
+  const pano = el('div', 'pd__pano'); pano.setAttribute('role', 'img'); pano.setAttribute('aria-label', `360° view of ${p.name}. Drag to look around.`); pano.tabIndex = 0;
+  const panoImg = img('assets/pj-pano.webp', '', 'pd__panoImg'); panoImg.draggable = false;
+  const hint = el('span', 'pd__panoHint'); hint.append(img('assets/pj-ic-360.svg', '', 'pd__360'), el('span', null, 'Drag to look around'));
+  pano.append(panoImg, hint);
+  panoDrag(pano, panoImg);
+  gal.append(gh, track, pano);
+
+  /* 8 · amenities */
+  const am = el('section', 'pj__sec pd__amen'); am.id = 'sec-amenities';
+  const amText = el('div', 'pd__amenText');
+  const amH = el('h2', 'pd__h2'); amH.append('Space to', el('br'), 'Breathe & Belong');
+  amText.append(eyebrow('Amenities'), amH, el('p', 'pd__body', intro));
+  const AMEN = [
+    [p.pool, 'pj-am-pool.svg', 'Residents’ Infinity pool'], [p.waterfront, 'pj-am-water.svg', 'Waterfront promenade'],
+    [true, 'pj-am-fit.svg', 'Gym and fitness studio'], [p.family, 'pj-am-play.svg', 'Children’s play area'],
+    [true, 'pj-am-podium.svg', 'Landscaped podium garden'], [true, 'pj-am-cafe.svg', 'Cafés and shops at street level'],
+    [p.family, 'pj-am-school.svg', 'Schools within 10 minutes'], [true, 'pj-am-metro.svg', `Metro station ${p.metro} min away`],
+    [true, 'pj-am-parking.svg', 'Covered parking'], [true, 'pj-am-security.svg', '24/7 security and concierge']].filter(a => a[0]);
+  const amList = el('ul', 'pd__amenList');
+  AMEN.forEach(([, ic, t]) => { const li = el('li'); li.append(img(`assets/${ic}`, '', 'pd__amenIc'), el('span', null, t)); amList.append(li); });
+  am.append(amText, amList);
+
+  /* 9 · unit types */
+  const uSec = el('section', 'pj__sec pd__units'); uSec.id = 'sec-units';
+  uSec.append(eyebrow('Unit Types'), el('h2', 'pd__h2', 'Choose your home'));
+  const ut = el('table', 'pd__table');
+  ut.innerHTML = '<thead><tr><th>Type</th><th>Size (approx.)</th><th>Starting from</th><th>Availability</th><th><span class="sr-only">Payment plan</span></th></tr></thead>';
   const utb = el('tbody');
   units.forEach((u, i) => {
     const r = el('tr');
-    const pick = btn('pj__ulink', 'See payment plan →', () => { st.unit = i; setTab('plan'); renderMoney(); jump('sec-money'); });
-    const c = el('td'); c.append(pick);
-    r.append(el('td', 'pj__uType', `${u.label}${u.beds ? ' apartment' : ''}`), el('td', null, `${SIZE[u.beds].toLocaleString('en')} sq ft`), el('td', 'pj__uPrice', aed(u.price)), c);
+    const c = el('td', 'pd__tdLink');
+    c.append(uline('See payment plan', () => { st.unit = i; setTab('plan'); renderMoney(); jump('sec-money'); }));
+    r.append(el('td', null, `${u.label}${u.beds ? ' apartment' : ''}`), el('td', null, fmtSize(SIZE[u.beds])), el('td', null, aed(u.price)), el('td', null, `${left[i]} Left`), c);
     utb.append(r);
   });
   ut.append(utb);
-  uSec.append(ut, el('p', 'hp__fine', 'Sample sizes and prices for this prototype.'));
+  uSec.append(ut);
 
-  /* 7 · payment plan / investment */
-  const money = el('section', 'pj__sec'); money.id = 'sec-money';
-  money.append(head('Payment & investment', 'What you’d pay, and what it could earn'));
-  const tabs = el('div', 'pj__tabs'); tabs.setAttribute('role', 'tablist');
+  /* 10 · payment plan / investment (dark) */
+  const money = el('section', 'pj__sec pd__money'); money.id = 'sec-money';
+  const mIn = el('div', 'pd__moneyIn');
+  const mh = el('h2', 'pd__h2'); mh.append('What you’d pay,', el('br'), 'and what it could earn');
+  const tabs = el('div', 'pd__tabs'); tabs.setAttribute('role', 'tablist');
   const tabBtns = {};
-  [['plan', 'Payment plan'], ['invest', 'Investment Opportunities']].forEach(([k, t]) => {
-    const b = btn('pj__tab', t, () => { setTab(k); renderMoney(); }); b.setAttribute('role', 'tab'); tabBtns[k] = b; tabs.append(b);
+  [['plan', 'Payment plan'], ['invest', 'Investment opportunities']].forEach(([k, t]) => {
+    const b = btn('pd__tab', t, () => { setTab(k); renderMoney(); }); b.setAttribute('role', 'tab'); tabBtns[k] = b; tabs.append(b);
   });
-  const moneyBody = el('div', 'pj__body');
-  money.append(tabs, moneyBody);
+  const moneyBody = el('div', 'pd__moneyBody');
+  mIn.append(eyebrow('Payment & investment'), mh, tabs, moneyBody);
+  money.append(mIn);
   function setTab(k) { st.tab = k; Object.entries(tabBtns).forEach(([x, b]) => b.setAttribute('aria-selected', String(x === k))); }
   function renderMoney() {
     const y = window.scrollY;
-    acts.dataset.unit = String(st.unit);
+    heroActs.dataset.unit = String(st.unit);
     moneyBody.replaceChildren(...(st.tab === 'plan' ? S.plan(p, st, renderMoney) : S.invest(p, st, renderMoney, null)));
     window.scrollTo({ top: y, behavior: 'instant' });
   }
 
-  /* 8 · the community */
-  const com = el('section', 'pj__sec pj__com'); com.id = 'sec-community';
-  const comText = el('div');
-  comText.append(head('The community', p.area), el('p', 'pj__intro', COMMUNITY[p.area] || ''));
-  const more = el('a', 'link-cta', 'Find homes in ' + p.area); more.href = 'ai.html';
-  more.addEventListener('click', e => { e.preventDefault(); try { window.name = JSON.stringify({ aziziAsk: `Homes in ${p.area}` }); } catch (x) { /* ignore */ } window.location.href = 'ai.html'; });
-  comText.append(more);
-  const tiles = el('div', 'pj__tiles');
-  const inArea = PROJECTS.filter(x => x.area === p.area).length;
-  [[`${inArea}`, inArea === 1 ? 'Azizi project here' : 'Azizi projects here'], [`${p.metro} min`, 'to the nearest metro'],
-   [p.waterfront ? 'Yes' : 'No', 'waterfront living'], [ready ? 'Ready' : p.handover, ready ? 'to move in now' : 'expected handover']]
-    .forEach(([n, t]) => { const d = el('div', 'pj__tile'); d.append(el('b', null, n), el('span', null, t)); tiles.append(d); });
-  com.append(comText, tiles);
+  /* 11 · completion progress */
+  const prog = el('section', 'pj__sec pd__prog'); prog.id = 'sec-progress';
+  const ph = el('div', 'pd__center'); ph.append(eyebrow('Completion progress'), el('h2', 'pd__h2', ready ? 'Built and handed over' : 'Watch it rise'));
+  const ptrack = el('div', 'pd__ptrack');
+  [['assets/pj-pr-launch.webp', 'Launch', 'Dec 2024'], ['assets/pj-pr-ground.webp', 'Groundbreaking', 'Apr 2025'],
+   ['assets/pj-pr-found.webp', 'Foundations', 'Sep 2025'], [p.img, ready ? 'Handed over' : 'Handover', ready ? 'Ready now' : `Expected ${p.handover}`]]
+    .forEach(([src, t, d]) => { const c = el('article', 'pd__pcard'); const f = el('figure'); f.append(img(src)); c.append(f, el('h3', null, t), el('p', null, d)); ptrack.append(c); });
+  const pnav = el('div', 'pd__pnav');
+  const pline = el('div', 'pd__pline'); const pthumb = el('i'); pline.append(pthumb);
+  const parr = el('div', 'pd__arrows');
+  const prev = btn('pd__arrow pd__arrow--prev', null, () => ptrack.scrollBy({ left: -stepOf(ptrack), behavior: 'smooth' })); prev.setAttribute('aria-label', 'Previous');
+  const next = btn('pd__arrow', null, () => ptrack.scrollBy({ left: stepOf(ptrack), behavior: 'smooth' })); next.setAttribute('aria-label', 'Next');
+  prev.append(img('assets/pj-arrow.svg')); next.append(img('assets/pj-arrow.svg'));
+  parr.append(prev, next); pnav.append(pline, parr);
+  const paintProg = () => {
+    const max = ptrack.scrollWidth - ptrack.clientWidth;
+    const vis = ptrack.clientWidth / ptrack.scrollWidth;
+    pthumb.style.width = `${Math.max(8, vis * 100)}%`;
+    pthumb.style.transform = `translateX(${max > 0 ? (ptrack.scrollLeft / max) * (1 / vis - 1) * 100 : 0}%)`;
+    prev.disabled = ptrack.scrollLeft <= 2; next.disabled = ptrack.scrollLeft >= max - 2;
+  };
+  ptrack.addEventListener('scroll', paintProg, { passive: true }); window.addEventListener('resize', paintProg);
+  dragScroll(ptrack);
+  prog.append(ph, ptrack, pnav);
 
-  /* 9 · related homes */
-  const rel = el('section', 'pj__sec'); rel.id = 'sec-related';
-  rel.append(head('You may also like', 'Similar homes'));
-  const rg = el('div', 'pj__related');
-  PROJECTS.filter(x => x.id !== p.id).sort((a, b) => (b.area === p.area) - (a.area === p.area) || Math.abs(a.from - p.from) - Math.abs(b.from - p.from)).slice(0, 3)
-    .forEach((x, i) => rg.append(window.AZ.homeCard(x, { delay: i * 90, open: () => goProject(x.id), explore: () => goProject(x.id), register: () => registerInterest(x, 0) })));
+  /* 12 · the community, with the master plan (Dubai South) */
+  const com = el('section', 'pj__sec pd__com'); com.id = 'sec-community';
+  const comHead = el('div', 'pd__comHead');
+  comHead.append(el('h2', 'pd__h2', `${area} Community`), el('p', 'pd__body', COMMUNITY[p.area] || ''));
+  const more = uline(`Explore ${area}`, () => askAbout(`Homes in ${p.area}`));
+  comHead.append(more);
+  com.append(comHead);
+  if (isSouth) {
+    const mp = el('div', 'pd__map');
+    const base = img('assets/pj-map.webp', `Master plan of ${area}`, 'pd__mapBase');
+    const apts = img('assets/pj-map-apts.svg', '', 'pd__mapLayer pd__mapApts');
+    const villas = img('assets/pj-map-villas.svg', '', 'pd__mapLayer pd__mapVillas');
+    const mark = img('assets/pj-map-marker.svg', '', 'pd__mapLayer pd__mapMark');
+    const pin = img('assets/pj-map-pin.svg', '', 'pd__mapLayer pd__mapPin');
+    const menu = el('div', 'pd__mapMenu'); menu.setAttribute('role', 'tablist'); menu.setAttribute('aria-label', 'Master plan layers');
+    const LAYERS = [['project', p.name], ['plots', 'Residential plots'], ['parks', 'Parks & Schools'], ['lagoon', 'Lagoon'], ['retail', 'Retail & Community'], ['metro', 'Metro Lines']];
+    const pick = k => {
+      mp.dataset.layer = k;
+      [...menu.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === k)));
+    };
+    LAYERS.forEach(([k, t]) => {
+      const b = btn('pd__mapItem', null, () => pick(k)); b.dataset.k = k; b.setAttribute('role', 'tab');
+      b.append(el('span', null, t), img('assets/pj-map-chev.svg', '', 'pd__mapChev')); menu.append(b);
+    });
+    mp.append(base, apts, villas, mark, pin, menu);
+    pick('plots');
+    com.append(mp);
+  }
+
+  /* 13 · location highlights (Dubai South) */
+  let locSec = null;
+  if (isSouth) {
+    locSec = el('section', 'pj__sec pd__near'); locSec.id = 'sec-location';
+    const lh = el('div', 'pd__center'); lh.append(eyebrow('Location highlights'), el('h2', 'pd__h2 pd__h2--60', `Around ${area}`));
+    const grid = el('div', 'pd__locGrid');
+    [['loc-airport', 'Al Maktoum Intl. Airport', '10 min drive'], ['loc-expo', 'Expo City Dubai', '12 min drive'], ['loc-metro', 'Expo 2020 Metro', `${p.metro} min to the station`],
+     ['loc-dip', 'Dubai Investments Park', '15 min drive'], ['loc-golf', 'Jebel Ali Golf Resort', '20 min drive'], ['loc-ibn', 'Ibn Battuta Mall', '25 min drive']]
+      .forEach(([f, t, d]) => { const c = el('article', 'pd__locCard'); const fg = el('figure'); fg.append(img('assets/pj-' + f + '.webp')); c.append(fg, el('h3', null, t), el('p', null, d)); grid.append(c); });
+    locSec.append(lh, grid);
+  }
+
+  /* 14 · more in the community / similar homes */
+  const rel = el('section', 'pj__sec pd__more'); rel.id = 'sec-related';
+  const others = PROJECTS.filter(x => x.id !== p.id).sort((a, b) => (b.area === p.area) - (a.area === p.area) || Math.abs(a.from - p.from) - Math.abs(b.from - p.from)).slice(0, 3);
+  const sameArea = others.some(x => x.area === p.area);
+  rel.append(eyebrow(sameArea ? 'More in the community' : 'You may also like'), el('h2', 'pd__h2 pd__h2--60', sameArea ? `More in ${area}` : 'Similar homes'));
+  const rg = el('div', 'pd__moreGrid');
+  others.forEach(x => {
+    const c = el('a', 'pd__mcard'); c.href = 'project.html'; c.dataset.id = x.id;
+    c.addEventListener('click', e => { e.preventDefault(); goProject(x.id); });
+    const f = el('figure'); f.append(img(x.img, x.name));
+    c.append(f, el('p', 'pd__mArea', shortArea(x.area)), el('h3', 'pd__mName', x.name));
+    rg.append(c);
+  });
   rel.append(rg);
 
-  /* 10 · summary bar, fixed to the bottom once the title has scrolled away */
+  /* 15 · summary bar, fixed to the bottom once the title has scrolled away */
   const bar = el('div', 'pj__bar'); bar.setAttribute('aria-label', `${p.name} summary`);
   const bi = el('div', 'pj__barInfo');
-  const bm = el('p', 'pj__barMeta'); bm.append('From ', el('b', null, aed(p.from)), ` · ${handoverText} · ${bedsText(p.beds)}`);
-  bi.append(el('p', 'pj__barName', p.name), bm);
+  bi.append(el('p', 'pj__barName', p.name), el('p', 'pj__barMeta', `From ${aed(p.from)}  ·  ${leftText}`));
   const ba = el('div', 'pj__barActs');
-  const bplan = btn('pj__qlink pj__barLink', 'Payment plan', () => { setTab('plan'); renderMoney(); jump('sec-money'); });
-  const bbook = el('a', 'hp__btn pj__barBook', 'Book a consultation'); bbook.href = BOOK_URL; bbook.target = '_blank'; bbook.rel = 'noopener';
-  ba.append(bplan, bbook, btn('hp__btn hp__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
+  ba.append(link('pd__visit', 'Book a visit', BOOK_URL), link('hp__btn pd__btn pj__barBook', 'Video call', BOOK_URL),
+    btn('hp__btn hp__btn--solid pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
   bar.append(bi, ba);
   document.body.append(bar);
-  const foot = document.getElementById('book');
+  const foot = document.querySelector('.foot');
   const showBar = () => bar.classList.toggle('is-on', title.getBoundingClientRect().bottom < 0 && foot.getBoundingClientRect().top > window.innerHeight * 0.9);
   window.addEventListener('scroll', showBar, { passive: true });
 
-  const wrap = el('div', 'pj__wrap2');
-  wrap.append(life, uSec, money, com, rel);
-  page.append(crumbs, gallery, title, facts, wrap);
-  setTab('plan'); renderMoney(); showBar();
+  /* footer: Get in touch, Ask AI, newsletter, back to top */
+  const getInTouch = document.querySelector('.foot__btn--solid'); if (getInTouch) { getInTouch.href = BOOK_URL; getInTouch.target = '_blank'; getInTouch.rel = 'noopener'; }
+  document.querySelectorAll('[data-ask-open]').forEach(b => b.addEventListener('click', () => { if (window.AZAsk && window.AZAsk.open) window.AZAsk.open(); }));
+  document.querySelectorAll('.foot__top').forEach(a => a.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  const news = document.getElementById('newsForm');
+  if (news) news.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = news.elements.email.value.trim(), msg = news.querySelector('.foot__msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Please enter a valid email address.'; news.elements.email.focus(); return; }
+    msg.textContent = 'Thanks, you’re on the list for launch announcements.'; news.reset();
+  });
+
+  /* helpers: drag-to-scroll rows, and the 360 view */
+  function stepOf(t) { const c = t.firstElementChild; return c ? c.offsetWidth + (parseFloat(getComputedStyle(t).columnGap) || 0) : t.clientWidth; }
+  function dragScroll(t) {
+    let down = false, x0 = 0, s0 = 0, moved = false;
+    t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft; t.classList.add('is-drag'); });
+    window.addEventListener('pointermove', e => { if (!down) return; const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1; const dx = (e.clientX - x0) / z; if (Math.abs(dx) > 4) moved = true; t.scrollLeft = s0 - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; t.classList.remove('is-drag'); });
+    t.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    t.addEventListener('dragstart', e => e.preventDefault());
+  }
+  function panoDrag(box, im) {
+    let x = 0, down = false, x0 = 0, xs = 0;
+    const clamp = () => { const max = (im.offsetWidth - box.clientWidth) / 2; x = Math.max(-max, Math.min(max, x)); im.style.transform = `translateX(calc(-50% + ${x}px))`; };
+    box.addEventListener('pointerdown', e => { down = true; x0 = e.clientX; xs = x; box.setPointerCapture(e.pointerId); box.classList.add('is-drag'); });
+    box.addEventListener('pointermove', e => { if (!down) return; const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1; x = xs + (e.clientX - x0) / z; clamp(); });
+    const up = () => { down = false; box.classList.remove('is-drag'); };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { x += 60; clamp(); } if (e.key === 'ArrowRight') { x -= 60; clamp(); } });
+    window.addEventListener('resize', clamp); im.addEventListener('load', clamp);
+  }
+
+  const parts = [hero, crumbs, title, facts, wide, life, gal, am, uSec, money, prog, com];
+  if (locSec) parts.push(locSec);
+  parts.push(rel);
+  page.append(...parts);
+  setTab('plan'); renderMoney(); showBar(); paintProg();
   if (data && data.section === 'money') setTimeout(() => document.getElementById('sec-money').scrollIntoView({ block: 'start' }), 300);
 }

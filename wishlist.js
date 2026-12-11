@@ -123,7 +123,9 @@
       close.replaceWith(wrap); wrap.append(h, close);
     }
     // project page price card
-    const card = document.querySelector('.pj__card[data-id], .pj__actions[data-id]');
+    const heroActs = document.querySelector('.pd__heroActs[data-id]');   // project page hero: a round heart beside Share
+    if (heroActs && !heroActs.querySelector('.wlh')) heroActs.append(heart(heroActs.dataset.id, () => +heroActs.dataset.unit || 0, 'pd__circ pd__heart'));
+    const card = document.querySelector('.pj__card[data-id], .pj__actions[data-id]:not(.pd__heroActs)');
     if (card && !card.querySelector('.wlh')) {
       const b = heart(card.dataset.id, () => +card.dataset.unit || 0, 'wlh--wide hp__btn pj__cta');
       b.insertAdjacentHTML('beforeend', '<span class="wlh__text"></span>'); paintHeart(b);
