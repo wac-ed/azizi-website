@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.42.0 — 2026-12-11 (One popup style, from the More filters drawer)
+- The home details drawer, Wishlist, Ask Azizi and Register interest now share the More filters look
+  (Figma 1197:13861): frosted white glass over a dark blurred backdrop, capitals headings, a plain close
+  cross, a white footer bar, square black buttons, square white fields, round white chips, small-caps links.
+- New popups.css, loaded on every page after the page styles; remove its <link> to go back.
+- Content, behaviour and the dark search popups (home search, AI page Refine bar) are unchanged.
+
 ## v1.41.0 — 2026-12-11 (Search page: More filters per Figma 1197:13861)
 - Title in capitals ("MORE FILTERS"), Medium weight.
 - Square corners on property type tiles, bedrooms, the Status switch, the Handover / Payment plan dropdowns

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   One popup style (v1.42.0), taken from the More filters drawer (Figma 1197:13861).
+   Applies to: home details drawer (.hp), Wishlist (.wl), Ask Azizi (.aza), Register interest (.ri).
+   Frosted white glass, a dark blurred backdrop, capitals headings, square buttons and fields,
+   round pills for chips. Remove this file's <link> to go back to the earlier look.
+   ========================================================================== */
+.hp, .wl, .aza, .ri {
+  background: linear-gradient(164.79deg, rgba(255,255,255,.88) .66%, rgba(255,251,248,.88) 33.09%, rgba(255,255,255,.88) 65.52%, rgba(255,255,255,.88) 97.95%);
+  -webkit-backdrop-filter: blur(150px); backdrop-filter: blur(150px); color: #0a0a0a; box-shadow: none; }
+.ri { border-radius: 0; }
+.hp-dim, .wl-dim, .aza-dim { background: rgba(0,0,0,.62); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+.ri::backdrop { background: rgba(0,0,0,.62); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+
+/* heads: capitals title, plain close cross */
+.wl__head, .aza__head { padding: 30px 37px; border-bottom: 0; align-items: center; }
+.wl__title, .aza__title, .ri__title { font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  color: #000; background: none; -webkit-text-fill-color: #000; }
+.wl__sub, .ri__sub { font-size: 14px; color: #525252; }
+.wl__x, .aza__x, .ri__close { width: 44px; height: 44px; border: 0; border-radius: 0; background: none; color: #0a0a0a; font-size: 18px; transition: background .2s ease; }
+.wl__x:hover, .aza__x:hover, .ri__close:hover { background: rgba(0,0,0,.06); }
+
+/* bodies */
+.wl__list, .aza__body { padding-left: 32px; padding-right: 32px; }
+.hp__body { padding-left: 32px; padding-right: 32px; }
+.hp__lab, .ri__field > span, .ri__legend { font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #525252; }
+
+/* footers: white bar, small-caps link on the left, black square button on the right */
+.hp__foot, .wl__foot { padding: 16px 32px; border-top: 1px solid #e5e5e5; background: #fff; }
+.hp__btn, .aza-btn, .wl__btn { border-radius: 0; font-size: 12px; letter-spacing: -.16px; text-transform: uppercase; font-weight: 500; border-color: #0a0a0a; color: #0a0a0a; background: #fff; }
+.hp__btn:hover, .aza-btn:hover, .wl__btn:hover { background: #f3f3f3; border-color: #0a0a0a; }
+.hp__btn--solid, .aza-btn--solid, .wl__btn--main { min-height: 52px; background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+.hp__btn--solid:hover, .aza-btn--solid:hover, .wl__btn--main:hover { background: #2a211b; border-color: #2a211b; }
+.wl__share, .wl__link, .aza-link, .aza-more { font-size: 12px; letter-spacing: 1.92px; color: #6f6155; border-bottom-color: currentColor; }
+
+/* fields: white, square, no outline until focused */
+.ri__field input, .ri__field select, .aza-form input { min-height: 56px; border: 1px solid transparent; border-radius: 0; background: #fff; color: #0a0a0a; }
+.ri__field input:focus, .ri__field select:focus, .aza-form input:focus { outline: none; border-color: #0a0a0a; }
+.ri__radio span { border-radius: 0; border-color: transparent; min-height: 48px; }
+.ri__radio input:checked + span { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+
+/* chips: white round pills; chosen = black */
+.aza-chip, .aza-slot { height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; background: #fff; font-size: 15px; color: #0a0a0a; }
+.aza-chip:hover, .aza-slot:hover { border-color: rgba(0,0,0,.4); }
+.aza-slot[aria-pressed="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+.aza-msg--user { border-radius: 0; background: #0a0a0a; color: #fff; }
+
+/* cards inside the panels: square, white */
+.aza-card, .wl__item img, .wl-ri__home, .aza-home img { border-radius: 0; }
+.aza-card { border-color: transparent; }
+.wl__cmp { border-radius: 0; border-color: #0a0a0a; }
+.wl__cmp[aria-pressed="true"] { background: #0a0a0a; border-color: #0a0a0a; }
+
+/* Ask Azizi: footer bar like the filters footer; square field and button */
+.aza__foot { padding: 16px 32px 20px; border-top: 1px solid #e5e5e5; background: #fff; }
+.aza__foot .aza-chip { background: #f3f3f3; }
+.aza__form input { height: 52px; border: 1px solid transparent; border-radius: 0; background: #f3f3f3; color: #0a0a0a; }
+.aza__form input:focus { border-color: #0a0a0a; background: #fff; }
+.aza__send { height: 52px; padding: 0 28px; border-radius: 0; background: #0a0a0a; color: #fff; font-size: 12px; letter-spacing: -.16px; }
+.aza__send:hover { background: #2a211b; }
+.aza__new { height: 36px; border: 0; border-radius: 0; padding: 0 4px; font-size: 12px; letter-spacing: 1.92px; color: #6f6155;
+  background: linear-gradient(currentColor, currentColor) 4px calc(100% - 6px) / calc(100% - 8px) 1px no-repeat; }
+.aza__new:hover { color: #0a0a0a; }
