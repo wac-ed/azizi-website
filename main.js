@@ -634,7 +634,7 @@
   })();
 
   /* Categories: on desktop the section holds on screen and the page scroll moves the cards across,
-     one pixel of scroll per pixel of cards, ending on the "Every home, one list." card. The bar under
+     one pixel of scroll per pixel of cards, ending on the "Every possibility, brought together." card. The bar under
      the cards follows (it listens to the list's own scroll). Skip jumps to the next section. */
   (() => {
     const pin = document.getElementById('catPin');
@@ -645,7 +645,7 @@
     // the heading and copy on the left travel with the cards
     const follow = () => { if (intro) intro.style.transform = on && list.scrollLeft ? `translateX(${-list.scrollLeft}px)` : ''; };
     list.addEventListener('scroll', follow, { passive: true });
-    const H = 1183;   // the section's height on the artboard
+    const H = 1094;   // the section's height on the artboard (Figma 1127:19872)
     let on = false, D = 0, raf = 0, anim = 0;
     const zoom = () => parseFloat(getComputedStyle(root).getPropertyValue('--zoom')) || 1;
     const top = () => parseFloat(root.style.getPropertyValue('--catTop')) || 0;
@@ -786,7 +786,7 @@
   document.querySelectorAll('.page > section:not(.hero), .stack > section:not(.hero), .page > .cat-pin > section, .page > footer').forEach(sec => {
     sec.querySelectorAll(
       '.about__heading, .about__body, .poss__line, .poss__body, ' +
-      '.gallery__heading, .gallery__body, .proof__head, .proof__col, .journal__head, .book__copy, .book__card, .book__contact, .clouds__copy, .foot__logo, .foot__btns, .foot__cols, .foot__news, ' +
+      '.gallery__heading, .gallery__body, .proof__head, .proof__col, .recog__copy, .recog__nav, .testi__box, .testi__nav, .journal__head, .book__copy, .book__card, .book__contact, .clouds__copy, .foot__logo, .foot__btns, .foot__cols, .foot__news, ' +
       '.location__heading, .location__body, .categories__heading, .categories__body, .invest__heading, .invest__body, .burj__wordmark, .burj__heading, .burj__body'
     ).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', `${lag(i)}ms`); });
   });
@@ -1047,6 +1047,24 @@
     window.addEventListener('resize', paint);
     paint();
   });
+
+  /* Recognition: one award at a time. Up / down arrows and the ticks change it; the photo and its caption
+     cross-fade, the active tick slides to its place. Wraps around at either end. */
+  (() => {
+    const sec = document.querySelector('.recog');
+    if (!sec) return;
+    const slides = [...sec.querySelectorAll('.recog__slide')], ticks = [...sec.querySelectorAll('.recog__tick')];
+    let cur = 0;
+    const go = i => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((f, k) => { f.classList.toggle('is-on', k === cur); f.setAttribute('aria-hidden', String(k !== cur)); if (k === cur) { const im = f.querySelector('img'); if (im) im.loading = 'eager'; } });
+      ticks.forEach((t, k) => { t.classList.toggle('is-on', k === cur); t.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    };
+    sec.querySelectorAll('.recog__arrow').forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.dir)));
+    ticks.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
+    sec.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1); } });
+    go(0);
+  })();
 
   /* footer: Move top */
   document.querySelectorAll('.foot__top').forEach(a => a.addEventListener('click', e => {

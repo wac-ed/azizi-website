@@ -2,6 +2,19 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.37.0 — 2026-12-11 (Home page design per Figma 1127:19872)
+- Design-only update of the home page; scroll animations, held sections, sliders and forms work as before.
+- Headings change from gradient to solid brown; hero reads "Shaping the Future of Extraordinary Living."
+- Burj: "Future Project" label removed, heading "The World's Second Tallest Tower."
+- Communities: new heading, Figma's 12-community list and order (landmark row removed), "Explore Community".
+- Categories, Invest ("Confident growth starts with Azizi", from AED 570K, list removed) and Gallery copy and
+  spacing follow Figma.
+- New Recognition section: six awards with up/down arrows, ticks and keyboard arrows.
+- New Testimonials section over the terrace photo, with arrows and a progress bar.
+- Booking: light silk background, "Here when you need us.", new card, tab order Site visit / Phone call /
+  Video call, chevron on the date field. Closing clouds title, buttons and footer buttons restyled.
+- Phone layouts for the new sections.
+
 ## v1.36.0 — 2026-12-11 (Venice slider: no pull when arriving)
 - Scrolling into the slider (from above onto the first project, or back up from below onto the last) used
   the slow 1.2s ease-in-out meant for changing projects, so the page felt pulled into place, and the wheel

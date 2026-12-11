@@ -506,3 +506,34 @@ html.ph .foot__legal nav { gap: 8px 12px; }
 html.ph .foot__legal a { font-size: 12.5px; color: rgba(0,0,0,.6); }
 html.ph .foot__top { order: 7; }
 @media (min-width: 600px) { html.ph .sr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } }   /* large phones and tablets: two cards a row */
+
+/* ===== Home per Figma 1127:19872, phone (v1.37.0) ===== */
+html.ph .location__title { width: auto; white-space: normal; }
+html.ph .recog { height: auto; padding: 64px var(--pad) 56px; display: flex; flex-direction: column; gap: 32px; }
+html.ph .recog__star { display: none; }
+html.ph .recog__copy { position: relative; left: auto; top: auto; width: auto; }
+html.ph .recog__copy .h-display { width: auto; white-space: normal; font-size: 40px; line-height: 42px; }
+html.ph .recog__copy .body { width: auto; margin-top: 20px; }
+html.ph .recog__stage { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 928 / 634; order: 2; }
+html.ph .recog__slide figcaption { padding: 16px; gap: 8px; }
+html.ph .recog__slide figcaption b { font-size: 15px; line-height: 18px; }
+html.ph .recog__nav { position: relative; left: auto; top: auto; order: 3; width: 100%; height: auto; padding: 0; flex-direction: row; justify-content: space-between; }
+html.ph .recog__arrow { rotate: -90deg; }
+html.ph .recog__ticks { flex-direction: row; width: auto; flex: 1; height: 35px; margin: 0 16px; align-items: flex-end; justify-content: space-between; }
+html.ph .recog__tick { width: 1px; height: 12px; }
+html.ph .recog__tick::before { width: 1px; height: 12px; top: auto; bottom: 0; transition: height .5s var(--ease-out), background .3s ease; }
+html.ph .recog__tick.is-on::before { width: 1px; height: 35px; }
+html.ph .recog__tick::after { left: -10px; right: -10px; top: -12px; bottom: -8px; }
+html.ph .testi { height: auto; min-height: 720px; padding: 72px var(--pad) 64px; gap: 28px; }
+html.ph .testi__line { height: 48px; }
+html.ph .testi__box { width: 100%; max-width: 454px; height: 520px; }
+html.ph .testi__card { padding: 36px 24px; }
+html.ph .testi__quote { width: auto; height: auto; }
+html.ph .testi__nav { width: 240px; }
+html.ph .testi__note { left: var(--pad); bottom: 18px; }
+html.ph .scene.book { padding-top: 64px; background: #e9e9e9; }
+html.ph .scene.book .book__silk { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.ph .book__rule { display: none; }
+html.ph .book__card { padding: 24px 20px; background: rgba(255,255,255,.85); }
+html.ph .book__f { padding: 0 16px; }
+html.ph .clouds__title { width: auto; }
