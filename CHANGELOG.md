@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.42.1 — 2026-12-11 (Hero search bar: no rise-in)
+- The hero search bar no longer fades and rises in after the logo intro; it sits in its final place from the
+  first frame. The logo, menu and title intro are unchanged.
+
 ## v1.42.0 — 2026-12-11 (One popup style, from the More filters drawer)
 - The home details drawer, Wishlist, Ask Azizi and Register interest now share the More filters look
   (Figma 1197:13861): frosted white glass over a dark blurred backdrop, capitals headings, a plain close
