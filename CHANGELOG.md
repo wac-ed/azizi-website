@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.4 — 2026-12-11 (One darker glass for every search popup)
+- AI suggestions, the filter dropdowns and Advanced filters now share one look: the search bar's frosted glass
+  with a deeper dark wash so the text reads over the video, a thin #5f5f5f border and square corners
+  (options, chips and buttons too).
+- AI results page: the bottom "Refine" bar and its suggestions use the same dark glass, square, with a deeper
+  wash because that page is light.
+- Switching the hero search to manual search no longer shows a dark box around the AI / search switch.
+
 ## v1.40.3 — 2026-12-11 (Filter popups match the search bar)
 - The filter dropdowns and Advanced filters are now see-through frosted glass like the search bar, with the
   same thin border and square corners (popup, options, chips, close and Show homes buttons), on desktop and

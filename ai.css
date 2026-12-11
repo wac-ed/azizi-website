@@ -430,3 +430,14 @@ html { scroll-behavior: smooth; }
 .tmode .hp.is-open { transform: translateX(0) scale(var(--zoom)); }
 .tmode .hp-toast { zoom: 1; transform: translateX(-50%) scale(var(--zoom)); transform-origin: 50% 0; }
 .tmode .cmp, .tmode .ri { zoom: 1; transform: scale(var(--zoom)); transform-origin: 50% 50%; }
+
+/* v1.40.4: the bottom bar and its suggestions use the same glass as the home search popups, square */
+.ask { border: 1px solid #5f5f5f; border-radius: 0 !important;
+  background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%), rgba(18,14,11,.62);
+  -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px); }
+.ask__go, .ask__new, .dock__chip { border-radius: 0 !important; }
+.dock__chips { border-bottom-color: rgba(255,255,255,.14); }
+/* this page is light, so the wash is deeper here to give the same dark glass as on the home video */
+.ask { background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%), rgba(18,14,11,.86); }
+.dock__label { color: rgba(255,255,255,.6); }
+.ask input::placeholder { color: rgba(255,255,255,.62); }

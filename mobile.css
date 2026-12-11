@@ -541,3 +541,4 @@ html.ph .clouds__title { width: auto; }
 html.ph .location__panel { order: 2; margin: 44px calc(var(--pad) * -1) 0; padding: 0; height: auto; aspect-ratio: 4 / 5; }
 html.ph .location__photo { inset: 0; left: 0; top: 0; width: 100%; height: 100%; }
 html.ph .sf-menu, html.ph .sf-adv { border-radius: 0; }   /* v1.40.3: square like the search bar */
+html.ph .panel { border-radius: 0; }

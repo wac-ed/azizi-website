@@ -1240,5 +1240,14 @@ html.ph .sf-menu, html.ph .sf-adv { border-radius: 0; }
   background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%);
   -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px); }
 /* a light dark wash under the glass so white text stays readable over the bright sky */
-.sf-menu, .sf-adv { background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%), rgba(20,16,12,.3); }
 .sf-adv__lab { color: rgba(255,255,255,.72); }   /* group labels stay readable on the glass */
+
+/* ===== v1.40.4: one glass for every search popup =====
+   AI suggestions, filter dropdowns, Advanced filters (and the AI page's bottom bar, ai.css): the search bar's
+   frosted glass with a darker wash so white text reads over the video, thin #5f5f5f border, square corners. */
+.panel, .sf-menu, .sf-adv { border: 1px solid #5f5f5f; border-radius: 0; box-shadow: none;
+  background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%), rgba(18,14,11,.62);
+  -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px); }
+.panel .opt, .panel .chip, .opt__key, .sf-opt, .sf-chip, .sf-adv__close, .sf-adv__go { border-radius: 0; }
+/* manual search: no dark box round the AI / search switch, just the knob moving across */
+.modepill, .modepill.is-search, .hero .modepill.is-search { background: transparent; border-color: transparent; }
