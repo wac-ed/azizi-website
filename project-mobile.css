@@ -233,3 +233,7 @@ html.ph .pj__barActs .aza-barbtn { display: none; }
   html.ph .pd__map { padding-top: 551px; }
   html.ph .pd__map > img { zoom: .52; translate: -20px 0; }
 }
+
+/* ---------- banner on phones: shown exactly as framed, no depth zoom or drift (it cropped the photo further and
+   shifted it as the page loaded); it only develops into view on landing (project.css) ---------- */
+html.ph .pd__heroImg.mx-bg { transform: none; will-change: auto; }

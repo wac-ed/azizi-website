@@ -24,7 +24,7 @@
     ['.pd__rowImg', 36],
     ['.pd__amenText', 24],
   ];
-  const PHONE_ONLY = ['.hero__bg', '.pd__heroImg'];              // phones keep only a light drift on the hero photo
+  const PHONE_ONLY = ['.hero__bg'];              // (the project banner stays still on phones: project-mobile.css)              // phones keep only a light drift on the hero photo
   const PHONE_SCALE = 0.5;
   const items = [];
   DEPTH.forEach(([sel, amt, bg]) => document.querySelectorAll(sel).forEach(el => {

@@ -31,7 +31,9 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
   similar-homes rows open out as they arrive (also as they are dragged or swiped into view), big headings fade as
   they slide up under the header (under the section tabs on phones), the banner photo develops into view as the
   page lands (it fades up from white with a slight brightness and colour settle; the banner itself no longer rises
-  and the photo no longer zooms, so nothing is cropped), then Share and the heart ease in; it drifts while scrolling, and on desktop the lifestyle photos and the amenities text float a little against the
+  and the photo no longer zooms, so nothing is cropped), then Share and the heart ease in; on desktop it drifts while scrolling.
+  On phones the section tabs fade in place (they used to rise over the top of the banner) and the banner photo stays
+  exactly as framed (no depth zoom or drift, which cropped it further and shifted it as the page loaded), and on desktop the lifestyle photos and the amenities text float a little against the
   page (motion.js, now also on this page). Off for people who ask for reduced motion.
 - Project page spacing on phones and tablets: a 52px gap between Download brochure and the first lifestyle photo
   (they touched); unit-row labels wrap instead of running into each other on narrow phones (375–390px);
@@ -42,6 +44,11 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
   keeps a swipe or trackpad flick to itself: reaching the end no longer carries on sideways to the page or triggers the
   browser's back gesture.
 - Unit rows on narrow phones: when one label wraps ("Starting from"), the size and price values still sit on one line.
+- **Sideways rows no longer scroll up and down inside themselves** (project page: gallery, progress, location, similar
+  homes; home page: Venice cards, categories, journal). The cards in them rose 28px into place as they appeared, and
+  a row that scrolls sideways also clips top and bottom, so the row became 28px taller than itself: an extra scroll
+  inside the row (it could catch the wheel) or a clipped card. Cards in these rows now fade in and their photos open
+  out without the rise; everything else on the pages still rises in.
 - Apart from the gallery and progress drags, the listing footer and the project page scroll experience, desktop and landscape tablets unchanged.
 
 ## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
