@@ -7,23 +7,24 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.36.0"></script>
-  <script src="shared.js?v=1.36.0" defer></script>
-  <script src="wishlist.js?v=1.36.0" defer></script>
-  <script src="assistant.js?v=1.36.0" defer></script>
-  <script src="mnav.js?v=1.36.0" defer></script>
+  <script src="scale.js?v=1.39.1"></script>
+  <script src="shared.js?v=1.39.1" defer></script>
+  <script src="wishlist.js?v=1.39.1" defer></script>
+  <script src="assistant.js?v=1.39.1" defer></script>
+  <script src="mnav.js?v=1.39.1" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.36.0">
-  <link rel="stylesheet" href="wishlist.css?v=1.36.0">
-  <link rel="stylesheet" href="assistant.css?v=1.36.0">
-  <link rel="stylesheet" href="mobile.css?v=1.36.0">
-  <link rel="stylesheet" href="motion.css?v=1.36.0"> <!-- motion add-on: remove this line and motion.js below to take it out -->
+  <link rel="stylesheet" href="styles.css?v=1.39.1">
+  <link rel="stylesheet" href="wishlist.css?v=1.39.1">
+  <link rel="stylesheet" href="assistant.css?v=1.39.1">
+  <link rel="stylesheet" href="mobile.css?v=1.39.1">
+  <link rel="stylesheet" href="home-mobile.css?v=1.39.1"> <!-- Home page on phones only -->
+  <link rel="stylesheet" href="motion.css?v=1.39.1"> <!-- motion add-on: remove this line and motion.js below to take it out -->
 </head>
-<body>
+<body class="page-home">
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro__veil"></div>
     <div class="intro__cover"></div>
@@ -142,7 +143,7 @@
       <div class="about__copy">
       <div class="about__heading">
         <p class="eyebrow eyebrow--brown">About AZIZI</p>
-        <h2 class="h-display grad-text grad-brown">Some places<br>are built.<br>Others are felt.</h2>
+        <h2 class="h-display grad-text grad-brown">Some places <br>are built. <br>Others are felt.</h2>
       </div>
       <div class="about__body">
         <p class="body">Since 2007, we have grown from our first homes in Al Furjan into the UAE's leading private developer. Guided by family values of trust, transparency and quality, we build communities people are proud to call home.</p>
@@ -224,7 +225,7 @@
         <img class="burj__wordmark" src="assets/burj-wordmark.svg" alt="Burj Azizi">
         <div class="burj__heading">
           <p class="eyebrow eyebrow--brown">Future Project</p>
-          <h2 class="h-display grad-text grad-burj">The World's<br>Second Tallest<br>Tower</h2>
+          <h2 class="h-display grad-text grad-burj">The World's <br>Second Tallest <br>Tower</h2>
         </div>
         <div class="burj__body">
           <p class="body">Burj Azizi is the boldest chapter in a story that first began in 2007. Rising 725 metres on Sheikh Zayed Road, it will stand as the world's second-tallest tower, a landmark for Dubai and the world.</p>
@@ -256,11 +257,14 @@
       <div class="location__copy">
       <div class="location__heading">
         <p class="eyebrow eyebrow--sand">Communities</p>
-        <h2 class="h-display grad-text grad-white">Some places<br>are built.<br>Others are felt.</h2>
+        <h2 class="h-display grad-text grad-white d-only">Some places <br>are built. <br>Others are felt.</h2>
+        <h2 class="location__mtitle m-only">Built Around the Way You Live</h2>
       </div>
       <div class="location__body">
-        <p class="body body--muted">Since 2007, we have grown from our first homes in Al Furjan into the UAE's leading private developer. Guided by family values of trust, transparency and quality, we build communities people are proud to call home.</p>
-        <a class="link-cta link-cta--sand" href="#">View 3D MAP<span class="rule"><img src="assets/underline-map.svg" alt=""></span></a>
+        <p class="body body--muted d-only">Since 2007, we have grown from our first homes in Al Furjan into the UAE's leading private developer. Guided by family values of trust, transparency and quality, we build communities people are proud to call home.</p>
+        <p class="body location__mbody m-only">From waterfront living on Palm Jumeirah to Sharjah's largest lifestyle community, our 12 communities across Dubai and Sharjah each offer a distinct way of life. Select a community to explore its projects, masterplan, amenities and connections.</p>
+        <a class="link-cta link-cta--sand d-only" href="#">View 3D MAP<span class="rule"><img src="assets/underline-map.svg" alt=""></span></a>
+        <a class="btn-pill btn-pill--sand location__mcta m-only" href="search.html">Explore Community</a>
       </div>
       </div>
       <div class="location__tower" aria-hidden="false">
@@ -372,6 +376,17 @@
           </div>
         </div>
       </div>
+      <!-- phones (Figma 1127:21148): one picture at a time, its neighbours faded at the sides, the caption under it -->
+      <div class="galm m-only">
+        <div class="galm__track" id="galmTrack">
+          <figure class="galm__item" data-cap="Residents' lounge, Mina | Palm Jumeirah"><img decoding="async" src="assets/gal-1.webp" alt="" loading="lazy"></figure>
+          <figure class="galm__item" data-cap="Residents' lounge, Mina | Palm Jumeirah"><img decoding="async" src="assets/gallery-bedroom.webp" alt="Bedroom" loading="lazy"></figure>
+          <figure class="galm__item" data-cap="Resident on a balcony"><img decoding="async" src="assets/gallery-woman.webp" alt="Resident on a balcony" loading="lazy"></figure>
+          <figure class="galm__item" data-cap="Waterfront promenade, Riviera | Meydan"><img decoding="async" src="assets/vslide-2.webp" alt="" loading="lazy"></figure>
+          <figure class="galm__item" data-cap="Crystal lagoon, Azizi Venice | Dubai South"><img decoding="async" src="assets/vslide-1.webp" alt="" loading="lazy"></figure>
+        </div>
+        <p class="galm__cap" id="galmCap" aria-live="polite">Residents' lounge, Mina | Palm Jumeirah</p>
+      </div>
       <figure class="gtile gtile--cap"><img decoding="async" src="assets/gal-1.webp" alt="" loading="lazy"><figcaption>Residents' lounge, Mina<br>Palm Jumeirah</figcaption></figure>
       <figure class="gtile gtile--img"><img decoding="async" src="assets/gallery-bedroom.webp" alt="Bedroom" loading="lazy" style="object-position:22% 50%"></figure>
       <figure class="gtile gtile--img"><img decoding="async" src="assets/gallery-woman.webp" alt="Resident on a balcony" loading="lazy"></figure>
@@ -382,7 +397,7 @@
     </div>
 
     <!-- 9. Trust and recognition -->
-    <section class="proof">
+    <section class="proof d-only">
       <img decoding="async" class="proof__bg" src="assets/proof-bg.webp" alt="" aria-hidden="true">
       <div class="proof__head">
         <p class="eyebrow eyebrow--brown">Trust and Recognition</p>
@@ -404,6 +419,46 @@
         </div>
       </div>
       <p class="proof__note">Sample testimonials and awards for this prototype.</p>
+    </section>
+
+    <!-- 9 on phones (Figma 1127:21164): recognition, one award at a time -->
+    <section class="recm m-only" aria-roledescription="carousel" aria-label="Awards">
+      <div class="recm__head">
+        <p class="eyebrow eyebrow--brown">Recognition</p>
+        <h2 class="m-title">Recognised for what<br>we build</h2>
+        <p class="m-body recm__lead">Awards and honours earned across design, delivery and community, from Dubai's leading industry bodies.</p>
+      </div>
+      <div class="recm__track mslides">
+        <article class="recm__slide mslide is-on"><div class="recm__img"><img decoding="async" src="assets/m/recog-award.webp" alt="" loading="lazy"></div><p class="recm__year">2026</p><h3 class="recm__name">Sponsorship Appreciation Award Dubai Racing Club</h3><p class="recm__note">Nine consecutive years as a Dubai World Cup partner</p></article>
+        <article class="recm__slide mslide"><div class="recm__img"><img decoding="async" src="assets/recog-1.webp" alt="" loading="lazy" style="object-position:40% 45%"></div><p class="recm__year">2021</p><h3 class="recm__name">Developer of the Year</h3><p class="recm__note">The same year Mina and Shaista were handed over</p></article>
+        <article class="recm__slide mslide"><div class="recm__img"><img decoding="async" src="assets/recog-2.webp" alt="" loading="lazy" style="object-position:45% 30%"></div><p class="recm__year">2020</p><h3 class="recm__name">Residential Project of the Year</h3><p class="recm__note">Recognised for innovation in real estate</p></article>
+        <article class="recm__slide mslide"><div class="recm__img"><img decoding="async" src="assets/recog-3.webp" alt="" loading="lazy"></div><p class="recm__year">2021</p><h3 class="recm__name">Developer of the Year</h3><p class="recm__note">The same year Mina and Shaista were handed over</p></article>
+        <article class="recm__slide mslide"><div class="recm__img"><img decoding="async" src="assets/recog-4.webp" alt="" loading="lazy"></div><p class="recm__year">2020</p><h3 class="recm__name">Residential Project of the Year</h3><p class="recm__note">Recognised for innovation in real estate</p></article>
+      </div>
+      <div class="recm__nav mnavi">
+        <button type="button" class="mnavi__btn" data-dir="-1" aria-label="Previous award"><img src="assets/m/recog-chev.svg" alt=""></button>
+        <span class="recm__ticks mnavi__ticks" aria-hidden="true"></span>
+        <button type="button" class="mnavi__btn mnavi__btn--next" data-dir="1" aria-label="Next award"><img src="assets/m/recog-chev.svg" alt=""></button>
+      </div>
+    </section>
+
+    <!-- testimonial on phones (Figma 1127:21189) -->
+    <section class="voice m-only" aria-roledescription="carousel" aria-label="Testimonials">
+      <img decoding="async" class="voice__bg" src="assets/m/voice-bg.webp" alt="" aria-hidden="true" loading="lazy">
+      <span class="voice__line" aria-hidden="true"></span>
+      <div class="voice__card">
+        <img class="voice__quote" src="assets/m/voice-quote.svg" alt="" aria-hidden="true">
+        <p class="voice__eyebrow">In their words</p>
+        <div class="voice__track mslides">
+          <figure class="voice__slide mslide is-on"><blockquote class="voice__text">We bought off-plan from London, so trust mattered. The monthly construction updates kept us close to every stage, and handover happened exactly as promised. Now we wake up to the Arabian Gulf from our own home on the Palm.</blockquote><figcaption class="voice__by"><img src="assets/m/voice-avatar.webp" alt="" width="56" height="56" loading="lazy"><b>Rahul and Priya Menon</b><span>Mina, Palm Jumeirah · Investors since 2021</span></figcaption></figure>
+          <figure class="voice__slide mslide"><blockquote class="voice__text">We collected our keys on the day we were told. The building was finished and the community already felt lived in.</blockquote><figcaption class="voice__by"><img src="assets/avatar-2.webp" alt="" width="56" height="56" loading="lazy"><b>Rahul and Priya Menon</b><span>Samia, Al Furjan · Homeowners since 2020</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="voice__nav mnavi">
+        <button type="button" class="mnavi__btn" data-dir="-1" aria-label="Previous testimonial"><img src="assets/m/voice-chev.svg" alt=""></button>
+        <span class="voice__bar mnavi__bar" aria-hidden="true"><i></i></span>
+        <button type="button" class="mnavi__btn mnavi__btn--next" data-dir="1" aria-label="Next testimonial"><img src="assets/m/voice-chev.svg" alt=""></button>
+      </div>
     </section>
 
     <!-- 10. Journal -->
@@ -432,7 +487,7 @@
       <img decoding="async" class="scene__img" src="assets/scene.webp" alt="" aria-hidden="true">
       <div class="book__copy">
         <p class="eyebrow book__eyebrow">In their words</p>
-        <h2 class="h-display grad-text grad-white-warm book__title">Book a visit<br>with an advisor</h2>
+        <h2 class="h-display grad-text grad-white-warm book__title">Book a visit <br>with an advisor</h2>
         <a class="btn-pill btn-pill--sand book__wa" href="#"><img src="assets/icon-whatsapp-book.svg" alt="" aria-hidden="true">Chat on WhatsApp</a>
       </div>
       <form class="book__card" id="bookForm" novalidate>
@@ -508,10 +563,19 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.36.0"></script>
-  <script src="reveal.js?v=1.36.0"></script>
-  <script src="main.js?v=1.36.0"></script>
-  <script src="motion.js?v=1.36.0"></script> <!-- motion add-on -->
-  <script src="smooth.js?v=1.36.0"></script> <!-- smooth scroll add-on: remove this line to take it out -->
+  <!-- phone tab bar (Figma 1127:21407) -->
+  <nav class="mtab m-only" aria-label="Quick links">
+    <a class="mtab__i is-on" href="#top"><img src="assets/m/tab-home.svg" alt="" aria-hidden="true"><span>Home</span></a>
+    <button class="mtab__i" type="button" data-mtab="wishlist"><img src="assets/m/tab-heart.svg" alt="" aria-hidden="true"><span>Wishlist</span></button>
+    <a class="mtab__i" href="tel:"><img src="assets/m/tab-call.svg" alt="" aria-hidden="true"><span>Call Us</span></a>
+    <a class="mtab__i" href="#"><img src="assets/m/tab-wa.svg" alt="" aria-hidden="true"><span>WhatsApp</span></a>
+  </nav>
+
+  <script src="intro.js?v=1.39.1"></script>
+  <script src="reveal.js?v=1.39.1"></script>
+  <script src="main.js?v=1.39.1"></script>
+  <script src="home-mobile.js?v=1.39.1" defer></script>
+  <script src="motion.js?v=1.39.1"></script> <!-- motion add-on -->
+  <script src="smooth.js?v=1.39.1"></script> <!-- smooth scroll add-on: remove this line to take it out -->
 </body>
 </html>

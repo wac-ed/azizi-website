@@ -2,6 +2,7 @@
    - Phones and narrow windows (under 1000px): a real phone layout at the screen's own width
      (html.ph, styles in mobile.css). Nothing is scaled, so nothing can zoom or drift.
    - Desktop: the 1920px artboard scaled with CSS zoom.
+   - Tablets in portrait (iPad Pro included): the phone layout, sized up for tablets (home-mobile.css).
    - Tablets in landscape: the browser is told the page is 1920px wide, so it fits it itself.
    - Wide frames below 60% scale: CSS transform, because zooming far below ~60% makes WebKit
      enlarge tiny text past its box. */
@@ -10,6 +11,7 @@
   const meta = document.querySelector('meta[name="viewport"]');
   const top = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
   const touch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in window;
+  const noHover = !!(window.matchMedia && matchMedia('(hover: none)').matches);
   const NATIVE = 'width=device-width, initial-scale=1, viewport-fit=cover';
 
   let page = null, ro = null, lastMeta = '';
@@ -18,9 +20,11 @@
   const apply = () => {
     // the screen's real width in the current orientation
     const land = window.innerWidth > window.innerHeight;
-    const tablet = top && touch && Math.min(screen.width, screen.height) < 1000;
+    const short = Math.min(screen.width, screen.height);
+    // v1.39.0: iPad Pro (1024 / 1032 wide) counts too, but only without a mouse, so touch laptops stay desktop
+    const tablet = top && touch && (short < 1000 || (short < 1100 && noHover));
     const realW = tablet ? (land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) : window.innerWidth;
-    const phone = realW < 1000;
+    const phone = realW < 1000 || (tablet && !land && realW < 1100);              // tablets in portrait get the phone / tablet layout
     if (tablet) setMeta(phone ? NATIVE : 'width=1920');
 
     const s = phone ? 1 : Math.min(window.innerWidth, 2560) / 1920;

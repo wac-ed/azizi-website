@@ -683,8 +683,10 @@ html.pg-landing body.ai-page .aza-fab, html.pg-landing body.ai-page .aza-bar, ht
 
 /* Venice slider: holds on screen; scrolling down moves through the slides, then the page carries on */
 .slides-pin > section { position: relative; width: 1920px; }
-html.slides-pinned .slides-pin { position: relative; height: calc(1080px + var(--slD, 0px)); }
+html.slides-pinned .slides-pin { position: relative; height: calc(var(--slH, 1080px) + var(--slD, 0px)); }
 html.slides-pinned .slides-pin > .slides { position: sticky; top: var(--slTop, 0px); }
+/* v1.39.1: while held, the banner fills the window (100vh; --slH is the window height in artboard px, main.js) */
+html.slides-pinned .slides-pin > .slides, html.slides-pinned .slides-pin .slide { height: var(--slH, 1080px); }
 html.slides-pinned .slides__track { scroll-snap-type: none; scroll-behavior: auto; cursor: default; }
 
 /* ============ Venice slider: Skip link ============ */
@@ -795,7 +797,7 @@ html.ph .about__body .body { width: auto; }
 .slides__arrow--prev:hover { translate: -4px 0; }
 .slides__arrow--next:hover { translate: 4px 0; }
 .slides > .slides__arrow:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
-html.slides-pinned .slides > .slides__arrow { top: calc(521px - var(--slTop, 0px) / 2); }
+html.slides-pinned .slides > .slides__arrow { top: calc(var(--slH, 1080px) / 2 - 18.5px); }
 
 /* Burj Azizi (Figma 420:5386, 238:2656, 436:5410): full-bleed misty photo, wordmark, Rotate 360° pill */
 .burj { height: 1085px; background: #fff; }

@@ -24,12 +24,16 @@ The pages are laid out on a 1920px desktop artboard and scaled to the window wid
 ## Files
 
 - `styles.css`, `main.js`: home page
+- `mobile.css`: phone layout for every page (under 1000px wide, `html.ph`)
+- `home-mobile.css`, `home-mobile.js`: the home page on phones (Figma 1127:20845): its own header, tab bar,
+  gallery carousel, awards and testimonial sliders and footer accordions; loaded by `index.html` only.
+  Blocks marked `m-only` show on phones only, `d-only` on desktop only
 - `ai.css`, `ai.js`: results page and home side panel
 - `project.css`, `project.js`: project page
 - `reveal.js`, `smooth.js`, `motion.js`/`motion.css`: scroll reveals, smooth wheel scrolling and parallax
   (motion timings are the `--ease-*`, `--t-*` and `--stagger` variables at the top of `styles.css`)
 - `shared.js`: shared project data, unit prices, payment plans, and the Register interest form
-- `assets/`: images (WebP) and icons (SVG) exported from Figma
+- `assets/`: images (WebP) and icons (SVG) exported from Figma; `assets/m/` holds the phone-only ones
 
 ## Prototype notes
 

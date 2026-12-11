@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Home page on phones (Figma 1127:20845 · 440 frame, v1.37.0).
+   Loaded by index.html only, after mobile.css. Every rule is scoped to
+   html.ph (phones, set by scale.js), so desktop never sees any of it.
+   Sizes are the Figma values; widths that are fixed in the design are used
+   as max-widths so the layout still holds on narrower phones (390, 375).
+   ========================================================================== */
+
+/* phone-only and desktop-only blocks */
+html:not(.ph) .m-only { display: none !important; }
+html.ph .d-only { display: none !important; }
+
+/* ---------- shared type: eyebrow, section heading, body, link, pill ---------- */
+html.ph .page .eyebrow { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; }
+html.ph .page .eyebrow--brown { color: #6f6155; }
+html.ph .page .h-display, html.ph .page .m-title { font-size: 24px; line-height: 1.2; font-weight: 300; }
+html.ph .page .h-display br { display: none; }
+/* the brown headings are solid #3e2510 in the design */
+html.ph .about .h-display, html.ph .burj .h-display, html.ph .categories .h-display, html.ph .gallery .h-display, html.ph .journal .h-display, html.ph .m-title, html.ph .book .h-display {
+  background: none; color: #3e2510; -webkit-text-fill-color: #3e2510;
+}
+html.ph .page .body, html.ph .m-body { font-size: 12px; line-height: 1.4; color: #525252; }
+html.ph .page .link-cta { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; gap: 6px; }
+html.ph .page .link-cta--brown { color: #6f6155; }
+html.ph .page .btn-pill { height: 40px; padding: 0 28px; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; }
+
+/* ---------- header (Figma: menu + search | logo | EN + AED) ---------- */
+html.mobile .mnav--home { height: calc(var(--u) * 52px); padding: 0 calc(var(--u) * 12px); }
+html.mobile .mnav--home .mnav__l, html.mobile .mnav--home .mnav__r { flex: 1 1 0; }
+html.mobile .mnav--home .mnav__l { gap: calc(var(--u) * 4px); }
+html.mobile .mnav--home .mnav__r { gap: calc(var(--u) * 8px); }
+html.mobile .mnav--home .mnav__burger { width: calc(var(--u) * 36px); height: calc(var(--u) * 36px); }
+html.mobile .mnav--home .mnav__burger span { width: calc(var(--u) * 19px); margin-left: calc(var(--u) * -9.5px); }
+html.mobile .mnav--home .mnav__burger span:nth-child(1) { translate: 0 calc(var(--u) * -2px); }
+html.mobile .mnav--home .mnav__burger span:nth-child(2) { opacity: 0; }
+html.mobile .mnav--home .mnav__burger span:nth-child(3) { translate: 0 calc(var(--u) * 2px); width: calc(var(--u) * 19px); }
+html.mnav-open .mnav--home .mnav__burger span:nth-child(1), html.mnav-open .mnav--home .mnav__burger span:nth-child(3) { translate: 0 0; width: calc(var(--u) * 22px); }
+html.mobile .mnav--home .mnav__lang { gap: 0; font-size: calc(var(--u) * 10px); line-height: 14px; letter-spacing: 1.92px; font-weight: 500; }
+html.mobile .mnav--home .mnav__wl { display: none; }   /* Wishlist is in the tab bar on Home */
+
+/* ---------- tab bar (Figma 1127:21407) ---------- */
+html.ph .mtab {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
+  display: flex; height: calc(70px + var(--safe-b)); box-sizing: border-box; padding: 12px 16px calc(20px + var(--safe-b));
+  background: linear-gradient(90deg, rgba(0,0,0,.39) 0%, rgba(0,0,0,.3) 51%, rgba(0,0,0,.39) 100%);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+}
+html.ph .mtab__i { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html.ph .mtab__i img { width: 24px; height: 24px; }
+html.ph .mtab__i span { font-size: 8px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; }
+html.ph .mtab__i:focus-visible { outline: 1px solid #fff; outline-offset: -2px; }
+html.mnav-open .mtab { opacity: 0; pointer-events: none; }
+/* the tab bar replaces the floating assistant bar on Home */
+html.ph body.page-home .aza-mbar { display: none !important; }
+html.ph body.page-home .page { padding-bottom: calc(70px + var(--safe-b)); }
+
+/* ---------- 1. Hero ---------- */
+html.ph .hero__orb { display: none; }
+html.ph .hero__title {
+  left: 50%; bottom: calc(210px + var(--safe-b)); width: 287px; max-width: calc(100% - 40px);
+  white-space: normal; text-align: center; font-size: 40px; line-height: 1.1; font-weight: 300;
+  background-image: linear-gradient(124deg, #fff 5%, rgba(255,255,255,.57) 42.5%, #fff 80%);
+}
+html.ph .hero .search {
+  left: 20px; right: 20px; top: auto; bottom: calc(87px + var(--safe-b)); height: 92px; box-sizing: border-box;
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: 30px 30px; gap: 8px 0; align-items: center;
+  padding: 12px; border: 1px solid #5f5f5f; border-radius: 0;
+  background: linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.08));
+  -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px);
+}
+html.ph .hero .search__swap { grid-column: 1 / -1; grid-row: 1; height: 30px; }
+html.ph .hero .search__field, html.ph .hero .search__field.search__field { height: 30px; }
+html.ph .hero .search__field input { font-size: 16px; }    /* 16px stops iOS zooming in on focus */
+html.ph .hero .search__ghost { padding: 0 0 0 4px; font-size: 12px; line-height: 14px; color: #a29f9b; }
+html.ph .hero .search__caret { height: 14px; }
+html.ph .hero .search__caret img { width: 14px; left: -7px; top: 6.5px; }
+html.ph .hero .modepill { grid-column: 1; grid-row: 2; height: 30px; box-sizing: border-box; gap: 2px; padding: 2px; border: 1px solid #5f5f5f; background: rgba(0,0,0,.2); }
+html.ph .hero .modepill__opt { width: 24px; height: 24px; }
+html.ph .hero .modepill__opt img { width: 12px; }
+html.ph .hero .modepill::before { top: 2px; left: 2px; width: 24px; height: 24px; }
+html.ph .hero .modepill.is-search::before { transform: translateX(26px); }
+html.ph .hero .btn-search { grid-column: 3; grid-row: 2; width: 30px; height: 30px; padding: 0; min-width: 0; border-radius: 0; background: #d0cdca; }
+html.ph .hero .btn-search__icon, html.ph .hero .btn-search.is-ai .btn-search__icon { display: block; width: 13px; height: 12px; background: url(assets/m/search-go.svg) center / contain no-repeat; filter: none; }
+html.ph .hero #submitLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 2. About ---------- */
+html.ph .about { padding: 159px 0 0; }
+html.ph .about__glow { display: none; }
+html.ph .about__media { width: auto; margin: 0 20px; aspect-ratio: 400 / 486; }
+html.ph .about__stat { left: 6.69%; top: 74.3%; bottom: auto; font-weight: 400; letter-spacing: 0; }
+html.ph .about__stat .n { font-size: 40px; }
+html.ph .about__stat .p { font-size: 25.8px; vertical-align: top; }
+html.ph .about__stat-label { left: 6.69%; top: 84.67%; letter-spacing: 1.17px; }
+html.ph .about__prog { left: 6.69%; right: 6.69%; top: 92.2%; bottom: auto; }
+html.ph .about__copy { margin: 0; padding: 42px 20px 60px; gap: 16px; align-items: center; text-align: center; }
+html.ph .about__heading { gap: 8px; align-items: center; }
+html.ph .about__copy .h-display { max-width: 276px; }
+html.ph .about__body { gap: 20px; align-items: center; }
+html.ph .about__body .body { max-width: 330px; }
+
+/* ---------- 3. Possibilities + highlight cards ---------- */
+html.ph .possibilities { padding: 76px 0 70px; }
+html.ph .poss__curve { display: block; position: absolute; width: 190px; height: 61px; opacity: .8; }
+html.ph .poss__curve--top { left: auto; right: 50px; top: 15px; }
+html.ph .poss__curve--bottom { left: 10px; top: 288px; width: 202px; height: 64px; }
+html.ph .poss__line { max-width: 341px; margin: 0 auto; padding: 0; text-align: center; font-size: 32px; line-height: 33px; font-weight: 300; background: none; color: #3e2510; -webkit-text-fill-color: #3e2510; }
+html.ph .poss__line--2 { margin-top: 0; }
+html.ph .poss__body { margin: 16px 20px 0; gap: 20px; align-items: center; text-align: center; }
+html.ph .poss__body .body { max-width: 340px; }
+html.ph .cards { margin-top: 80px; padding: 0 20px; gap: 12px; }
+html.ph .card { flex: 0 0 239.68px; }
+html.ph .card__media { height: 278px; aspect-ratio: auto; }
+html.ph .card__label { margin-top: 16px; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; white-space: nowrap; }
+html.ph .card__mark { left: 14.86px; bottom: 14.86px; height: 26px; }
+html.ph .cards__progress { margin: 44px 20px 0; }
+html.ph .cards__progress .progress__thumb { width: 53px; }
+html.ph .poss__arrows { display: none; }
+
+/* ---------- 4. Project slider ---------- */
+html.ph .slides, html.ph .slides .slide { height: 774px; min-height: 0; }
+html.ph .slides .slides__info { bottom: 88px; gap: 16px; }
+html.ph .slides__info .slides__loc { font-size: 10px; }
+html.ph .slides__info .slides__name { margin-top: -8px; font-size: 24px; line-height: normal; font-weight: 400; }
+html.ph .slides__info .slides__fromline { gap: 8px; align-items: baseline; font-size: 10px; line-height: 14px; }
+html.ph .slides__info .slides__fromline .slides__price { font-size: 16px; line-height: normal; font-weight: 500; }
+html.ph .slides__info .slides__cta { font-size: 10px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; }
+html.ph .slides > .slides__arrow { width: 37px; height: 37px; }
+html.ph .slides > .slides__arrow img { width: 37px; height: 37px; }
+html.ph .slides__arrow--prev { left: 22px; }
+html.ph .slides__arrow--next { right: 22px; }
+
+/* ---------- 4b. Burj Azizi: photo with the wordmark and the 360 button, copy under it ---------- */
+html.ph .burj { display: flow-root; padding: 0; background: #fcfbfd; }
+html.ph .burj__bg { width: 100%; height: 572px; aspect-ratio: auto; margin: -41px 0 -54px; object-position: 20.4% 0; }   /* the design crops in closer than cover: tower top at 85px */
+html.ph .burj__mist { height: 477px; background: radial-gradient(ellipse 75% 62% at 50% 46%, rgba(255,255,255,0) 42.6%, rgba(255,255,255,.67) 100%), linear-gradient(180deg, rgba(252,251,253,0) 80%, #fcfbfd 100%); }
+/* the copy sits above the photo on the section colour: the photo is taller than its 477px frame (the design crops in
+   closer), and the scroll animation that opens it out (sdOpen) animates clip-path, so it can't be trimmed there */
+html.ph .burj .burj__copy { position: relative; z-index: 1; background: #fcfbfd; margin: 0; padding: 30px 20px 60px; gap: 16px; align-items: center; text-align: center; }
+html.ph .burj__wordmark { position: absolute; left: 50%; top: -448px;   /* 29px from the top of the photo (477px above the copy) */
+  width: 138px; height: 37px; translate: -50% 0; content: url(assets/m/burj-mark.svg); }
+html.ph .burj__copy > .burj__heading { margin: 0; gap: 8px; align-items: center; }
+html.ph .burj__heading .h-display { max-width: 228px; }
+html.ph .burj__body { gap: 20px; align-items: center; }
+html.ph .burj__body .body { max-width: 294px; }
+html.ph .burj__rotate { left: 50%; top: 405px; width: 152px; height: 40px; padding: 0; gap: 8px; translate: -50% 0; font-size: 10px; }
+html.ph .burj__rotate img { content: url(assets/m/burj-rotate.svg); width: 16.5px; height: 11.34px; }
+
+/* ---------- 5. Communities: copy on top, then the photo beside the list ---------- */
+html.ph .location { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding: 0 20px; }
+html.ph .location__bg { filter: brightness(.55); }
+html.ph .location__copy { grid-column: 1 / -1; grid-row: 1; order: 0; padding: 60px 0 28px; gap: 16px; align-items: center; text-align: center; }
+html.ph .location__heading { gap: 8px; align-items: center; }
+html.ph .location .eyebrow--sand { color: #dfc0a3; }
+html.ph .location__mtitle { max-width: 249px; font-size: 24px; line-height: 1.4; font-weight: 300; color: #fff; }
+html.ph .location__body { gap: 20px; align-items: center; }
+html.ph .location .location__mbody { color: #dadada; }
+html.ph .location__body .btn-pill { margin-top: 4px; }
+html.ph div.location__tower { grid-column: 1; grid-row: 2; order: 0; align-self: start; width: auto; height: 225px; aspect-ratio: auto; margin: 32px 0 60px; }
+html.ph .location__panel { grid-column: 2; grid-row: 2; order: 0; margin: 0; padding: 32px 0 60px; background: none; }
+html.ph .location__list { gap: 16px; }
+html.ph .location__list li { font-size: 14px; line-height: normal; }
+html.ph .location__list li a { gap: 0; }
+html.ph .location__list li a, html.ph .location__list li:hover a { transform: none; }
+html.ph .location__name { background-image: linear-gradient(145deg, rgba(255,255,255,.68) 4.99%, #786a64 80.06%); }
+html.ph .location__arrow, html.ph .location__list li.location__landmark { display: none; }
+
+/* ---------- 6. Categories ---------- */
+html.ph .categories { padding: 60px 0; }
+html.ph .categories__intro { padding: 0 20px; text-align: center; }
+html.ph .categories__heading { gap: 12px; align-items: center; }
+html.ph .categories__heading .h-display { max-width: 215px; line-height: normal; }
+html.ph .categories__body { margin-top: 16px; gap: 24px; align-items: center; }
+html.ph .categories__body .body { max-width: 248px; }
+html.ph .categories__list { margin-top: 42px; padding: 0 20px; gap: 12px; }
+html.ph .cat { flex: 0 0 214px; gap: 16px; }
+html.ph .cat__media { height: 270px; aspect-ratio: auto; }
+html.ph .cat__text { gap: 8px; padding-right: 12px; }
+html.ph .cat__title { font-size: 14px; line-height: 20px; background: none; color: #3e2510; -webkit-text-fill-color: #3e2510; }
+html.ph .cat__text .body { font-size: 12px; line-height: 18px; }
+html.ph .cat--cta { flex: 0 0 260px; margin-left: 2px; }
+html.ph .cat__cta { height: 354px; aspect-ratio: auto; padding: 0 52px; gap: 16px; }
+html.ph .cat__cta-title { font-size: 24px; line-height: 1.2; }
+html.ph .cat__cta-text { width: auto; max-width: 188px; }
+html.ph .cat__cta .btn-pill { margin-top: 4px; }
+html.ph .cat__progress { margin: 27px 20px 0; }
+html.ph .cat__progress .progress__thumb { width: 75px; }
+
+/* ---------- 7. Invest: the globe on top, copy over its lower edge ---------- */
+html.ph .invest { display: flow-root; min-height: 0; background: #060608; }
+html.ph .invest::after { content: none; }
+html.ph .invest__bg { height: 514px; object-position: 30% 50%; }
+html.ph .invest__copy { margin-top: 374px; padding: 30px 28px 60px; gap: 16px; align-items: center; text-align: center; background: linear-gradient(180deg, rgba(6,6,8,0) 0%, #060608 34%); }
+html.ph .invest .eyebrow--brown { color: #b8b1aa; }
+html.ph .invest__heading { gap: 16px; align-items: center; }
+html.ph .invest__heading .h-display { max-width: 230px; background: none; color: #fff; -webkit-text-fill-color: #fff; }
+html.ph .invest__body { gap: 20px; align-items: center; }
+html.ph .invest__body .body { max-width: 298px; font-size: 12px; line-height: 20px; color: #9f9f9f; }
+html.ph .invest__list { gap: 8px; align-items: center; }
+html.ph .invest__list li { width: auto; font-size: 14px; line-height: 20px; background-image: linear-gradient(90deg, #fff, #a8a8a8); }
+html.ph .invest .link-cta--brown { margin-top: 8px; color: #99826c; }
+
+/* ---------- 8. Life at Azizi: heading, one picture at a time, then the text and button ---------- */
+html.ph .gallery { display: flex; flex-direction: column; gap: 20px; padding: 48px 0; }
+html.ph .gallery > .gtile:not(.gtile--copy) { display: none; }
+html.ph .gtile--copy, html.ph .gallery__copy { display: contents; }
+html.ph .gallery__heading { order: 1; padding: 0 20px; gap: 16px; align-items: center; text-align: center; }
+html.ph .gallery__heading .h-display { max-width: 220px; }
+html.ph .galm { order: 2; }
+html.ph .gallery__body { order: 3; padding: 0 20px; gap: 20px; align-items: center; text-align: center; }
+html.ph .gallery__body .body { max-width: 372px; line-height: 20px; }
+html.ph .galm__track { display: flex; gap: 12px; padding: 0 calc(50% - 140px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+html.ph .galm__track::-webkit-scrollbar { display: none; }
+html.ph .galm__item { flex: 0 0 280px; height: 397px; margin: 0; overflow: hidden; scroll-snap-align: center; opacity: .4; transition: opacity .45s ease; }
+html.ph .galm__item.is-on { opacity: 1; }
+html.ph .galm__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.ph .galm__cap { margin-top: 12px; padding: 0 20px; text-align: center; font-size: 12px; line-height: 20px; color: #525252; }
+
+/* ---------- sliders that show one item at a time (awards, testimonials) ---------- */
+html.ph .mslides { display: grid; }
+html.ph .mslide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+html.ph .mslide.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+html.ph .mnavi { display: flex; align-items: center; justify-content: center; }
+html.ph .mnavi__btn { display: grid; place-items: center; width: 20px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html.ph .mnavi__btn img { width: 20px; height: 20px; }
+html.ph .mnavi__btn:not(.mnavi__btn--next) img { transform: rotate(180deg); }   /* the chevron points right */
+html.ph .mnavi__btn:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+/* ---------- 9. Recognition (Figma 1127:21164) ---------- */
+html.ph .recm { position: relative; display: flex; flex-direction: column; gap: 48px; padding: 48px 20px; background: #fff; }
+html.ph .recm::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: #e9e5e1; }
+html.ph .recm__head { display: flex; flex-direction: column; align-items: center; padding: 0 24px; text-align: center; }
+html.ph .recm__head .m-title { margin-top: 12px; }
+html.ph .recm__lead { margin-top: 16px; max-width: 294px; }
+html.ph .recm__slide { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html.ph .recm__img { width: 100%; aspect-ratio: 378 / 258; overflow: hidden; }
+html.ph .recm__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+html.ph .recm__year { margin-top: 20px; font-size: 12px; line-height: 14px; color: #000; }
+html.ph .recm__name { margin-top: 8px; max-width: 270px; font-size: 16px; line-height: 1.25; font-weight: 500; color: #000; }
+html.ph .recm__note { margin-top: 16px; font-size: 12px; line-height: 1.4; color: #000; }
+html.ph .recm__nav { gap: 22px; height: 24px; }
+html.ph .recm__ticks { display: flex; align-items: center; gap: 27px; height: 26px; }
+html.ph .recm__ticks i { display: block; width: 1px; height: 12px; background: #c9c9c9; transition: height .35s ease, background-color .35s ease; }
+html.ph .recm__ticks i.is-on { height: 26px; background: #000; }
+
+/* ---------- testimonial (Figma 1127:21189) ---------- */
+html.ph .voice { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 68px 20px 66px; }
+html.ph .voice__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.ph .voice::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.31) 100%); }
+html.ph .voice__line, html.ph .voice__card, html.ph .voice__nav { position: relative; z-index: 1; }
+html.ph .voice__line { width: 1px; height: 34px; background: #fff; }
+html.ph .voice__card { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 32px; background: #fff; text-align: center; }
+html.ph .voice__quote { width: 68px; height: 68px; }
+html.ph .voice__eyebrow { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #6f6155; }
+html.ph .voice__track { align-self: stretch; }
+html.ph .voice__slide { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+html.ph .voice__text { display: grid; place-items: center; max-width: 298px; min-height: 167px; margin: 0; font-size: 14px; line-height: 1.4; color: #000; }
+html.ph .voice__by { display: flex; flex-direction: column; align-items: center; }
+html.ph .voice__by img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+html.ph .voice__by b { margin-top: 12px; font-size: 14px; line-height: 18px; font-weight: 500; color: #000; }
+html.ph .voice__by span { margin-top: 4px; font-size: 12px; line-height: 14px; color: #707070; }
+html.ph .voice__nav { width: 304px; max-width: 100%; gap: 8px; }
+html.ph .voice__bar { position: relative; flex: 1; height: 1px; background: rgba(255,255,255,.3); overflow: hidden; }
+html.ph .voice__bar i { position: absolute; left: 0; top: 0; height: 100%; background: #fff; transition: transform .45s var(--ease-out); }
+
+/* ---------- 10. Journal: the lead story becomes the first slide (home-mobile.js moves it) ---------- */
+html.ph .journal { display: flex; flex-direction: column; gap: 38px; padding: 52px 20px 47px; }
+html.ph .journal__head { align-items: center; gap: 22px; text-align: center; }
+html.ph .journal__heading { gap: 12px; align-items: center; }
+html.ph .journal .link-cta--brown { color: #99826c; }
+html.ph .journal__side { margin: 0 -20px; gap: 27px; }
+html.ph .journal__list { padding: 0 20px; scroll-padding: 0 20px; gap: 12px; }
+html.ph .journal__list .post, html.ph .journal__list .post--lead { position: static; flex: 0 0 313px; width: auto; margin: 0; padding-right: 27px; box-sizing: border-box; }
+html.ph .journal__list .post .post__img, html.ph .journal__list .post--lead .post__img { width: 313px; height: 166.36px; aspect-ratio: auto; margin-right: -27px; }
+html.ph .journal .post__meta { margin-top: 20px; gap: 6px; font-size: 12px; line-height: 9.5px; letter-spacing: 1.31px; color: #6f6155; }
+html.ph .journal .post__title { margin-top: 12px; padding: 0; min-height: 57px; font-size: 14px; line-height: 1.3; color: #525252; }
+html.ph .journal__nav { margin: 0 20px; }
+html.ph .journal__nav .sl-arrows { display: none; }
+html.ph .journal__nav .sl-progress { flex: 1; width: auto; }
+html.ph .journal__nav .progress__thumb { width: 75px; }
+
+/* ---------- 11. Book a visit ---------- */
+html.ph .scene.book { padding: 20px 0 40px; background: linear-gradient(180deg, #fff 0%, #fff 76.5%, #e6e6e6 79%, #ededed 90%, #dedede 100%); }
+html.ph .book__copy { align-items: center; gap: 12px; margin: 0 20px 11px; text-align: center; }
+html.ph .book__eyebrow { color: #5d432e; }
+html.ph .book__title { font-size: 24px; line-height: normal; white-space: nowrap; }
+html.ph .book__wa { display: none; }
+html.ph .book__card { margin: 0; padding: 20px 20px 24px; gap: 20px; background: rgba(255,255,255,.77); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.ph .book__tabs { gap: 22px; padding: 0; background: none; }
+html.ph .book__tab { flex: 1; height: 38px; padding: 0; border-bottom: 1px solid transparent; background: none; font-size: 10px; line-height: 14px; letter-spacing: 1.92px; font-weight: 500; text-transform: uppercase; color: #6f6155; }
+html.ph .book__tab[aria-selected="true"] { background: none; color: #6f6155; border-bottom-color: #000; }
+html.ph .book__tab[data-kind="Phone call"] { order: 1; }
+html.ph .book__tab[data-kind="Video call"] { order: 2; }
+html.ph .book__fields { padding: 0; gap: 16px; }
+html.ph .book__pair { display: contents; }
+html.ph .book__pair .book__f { flex: none; }
+html.ph .book__f { height: 48px; box-sizing: border-box; padding: 0 16px; background-color: #f8f8f8; border-bottom: 1px solid #e2e2e2; }
+html.ph .book__f input, html.ph .book__f select { height: 100%; padding: 0; font-size: 14px; color: #1e1915; }
+html.ph .book__f input::placeholder { color: #7f7f7f; }
+html.ph .book__f select.is-empty { color: #7f7f7f; }
+html.ph .book__f--sel { background: #f8f8f8 url(assets/m/book-chev.svg) no-repeat right 16px center / 20px 20px; }
+html.ph .book__pair > .book__f:first-child { background: #f8f8f8 url(assets/m/book-chev.svg) no-repeat right 16px center / 20px 20px; }
+html.ph .book__pair > .book__f:first-child input::-webkit-calendar-picker-indicator { opacity: 0; }
+html.ph .book__cc { padding-right: 0; border-right: 0; background: none; }
+html.ph .book__cc select { width: 64px; padding: 0; color: #1e1915; }
+html.ph .book__f--tel { gap: 0; }
+html.ph .book__tel { display: flex; align-items: center; height: 16px; padding-left: 12px; border-left: 1px solid #d9d9d9; }
+html.ph .book__f:focus-within { border-color: #99826c; }
+html.ph .book__ok { margin-top: 8px; align-items: center; gap: 12px; font-size: 12px; line-height: 1.4; }
+html.ph .book__err { margin: -8px 0 0; }
+html.ph .book__go { height: 56px; background: #2c2a29; color: #fff; font-size: 12px; letter-spacing: 1.92px; }
+html.ph .book__done { padding: 0; }
+html.ph .book__contact { margin: 31px 20px 0; align-items: center; gap: 8px; }
+html.ph .book__lab { margin-bottom: 12px; font-size: 12px; line-height: 14px; letter-spacing: 1.92px; color: #5d432e; opacity: 1; }
+html.ph .book__mail { gap: 6px; font-size: 12px; line-height: 16px; text-transform: none; text-decoration: underline; color: #000; }
+html.ph .book__mail img { content: url(assets/m/book-arrow.svg); width: 16px; height: 16px; }
+html.ph .book__team { margin-top: 12px; }
+html.ph .book__team img { width: 38.6px; height: 38.6px; margin-right: -8px; border: 0; }
+html.ph .book__team .book__team-mark { order: -1; content: url(assets/m/book-mark.svg); background: none; }
+
+/* ---------- 12. Above the clouds ---------- */
+html.ph .clouds { height: 782px; min-height: 0; }
+html.ph .clouds__copy { left: 50%; right: auto; top: 520px; width: 294px; max-width: calc(100% - 40px); translate: -50% 0; gap: 16px; }
+html.ph .clouds__title { font-size: 36px; line-height: 1.1; font-weight: 300; }
+html.ph .clouds__text { margin: 0; font-size: 12px; line-height: 20px; color: #fff; }
+html.ph .clouds__copy .btn-pill { margin-top: 11px; padding: 0 32px; }
+
+/* ---------- 13. Footer: buttons, the three link groups fold, newsletter, small print ---------- */
+html.ph .foot { padding: 56px 20px 60px; gap: 40px; background: #fff; border-top: 1px solid #ebe5df; }
+html.ph .foot__logo { order: 1; width: 128.8px; height: 28.2px; }
+html.ph .foot__btns { order: 2; margin-top: -12px; gap: 12px; }
+html.ph .foot__btn { height: 52px; border: 1px solid #8a8a8a; background: none; font-size: 11px; letter-spacing: 1.6px; font-weight: 500; color: #2b2420; }
+html.ph .foot__btn--solid { background: #2c2a29; border-color: #2c2a29; color: #fff; }
+html.ph .foot__cols { order: 3; gap: 0; border-top: 1px solid #ebe5df; }
+html.ph .foot__col { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 16px; padding: 22px 0; border-bottom: 1px solid #ebe5df; }
+html.ph .foot__col .foot__h {
+  display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0;
+  font-size: 11px; line-height: 16px; letter-spacing: 1.8px; font-weight: 500; color: #2b2420; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html.ph .foot__col .foot__h::after { content: ""; flex: none; width: 16px; height: 16px; background: url(assets/m/foot-expand.svg) center / contain no-repeat; }
+html.ph .foot__col.is-open .foot__h { margin-bottom: 6px; }
+html.ph .foot__col.is-open .foot__h::after { background-image: url(assets/m/foot-collapse.svg); }
+html.ph .foot__col:not(.is-open) a { display: none; }
+html.ph .foot__col .foot__h:focus-visible { outline: 1px solid #2b2420; outline-offset: 4px; }
+html.ph .foot__col a { font-size: 11px; line-height: 13px; letter-spacing: 1.6px; color: #5b5b5b; }
+html.ph .foot__news { order: 4; gap: 16px; }
+html.ph .foot__msg:empty { display: none; }
+html.ph .foot__news .foot__h { font-size: 11px; line-height: 14px; letter-spacing: 1.8px; font-weight: 500; color: #2b2420; }
+html.ph .foot__row { height: 52px; padding: 0 0 0 16px; gap: 0; background: #f4f2f0; border: 0; }
+html.ph .foot__row input { font-size: 13px; line-height: 16px; letter-spacing: 0; color: #2b2420; }
+html.ph .foot__row input::placeholder { color: #7a7a7a; }
+html.ph .foot__sub { width: 52px; height: 52px; box-sizing: border-box; border: 1px solid #ebe5df; background: #fff; }
+html.ph .foot__sub svg { width: 16px; height: 16px; }
+html.ph .foot__social { order: 5; margin-top: -24px; gap: 12px; }
+html.ph .foot__social a { border-color: #d9d0c7; }
+html.ph .foot__top { display: none; }
+html.ph .foot__legal { order: 6; align-items: center; gap: 20px; padding-top: 28px; border-top: 1px solid #ebe5df; text-align: center; }
+html.ph .foot__legal nav { justify-content: center; gap: 12px 20px; }
+html.ph .foot__legal a { font-size: 12px; color: #5b5b5b; }
+html.ph .foot__legal p { order: 2; font-size: 11px; line-height: 14px; letter-spacing: 1.6px; font-weight: 500; color: #2b2420; }
+
+/* ==========================================================================
+   Tablets (v1.39.0): iPad, iPad Air, iPad Pro in portrait, large phones in
+   landscape. The same layout as the phone, sized up: larger type, wider side
+   margins, and photos, cards and sliders sized for the screen instead of a
+   stretched phone. Text columns are held to a readable width and centred.
+   ========================================================================== */
+@media (min-width: 600px) {
+  /* shared type */
+  html.ph .page .eyebrow { font-size: 12px; line-height: 16px; letter-spacing: 2.2px; }
+  html.ph .page .h-display, html.ph .page .m-title { font-size: 40px; line-height: 1.15; }
+  html.ph .page .body, html.ph .m-body { font-size: 15px; line-height: 1.55; }
+  html.ph .page .link-cta { font-size: 12px; line-height: 16px; }
+  html.ph .page .btn-pill { height: 48px; padding: 0 34px; font-size: 12px; }
+
+  /* header */
+  html.mobile .mnav--home { height: 64px; padding: 0 24px; }
+  html.mobile .mnav--home .mnav__lang { font-size: 12px; }
+
+  /* tab bar: the items stay a thumb's reach apart instead of spreading across the screen */
+  html.ph .mtab { padding-left: max(16px, calc(50% - 300px)); padding-right: max(16px, calc(50% - 300px)); }
+
+  /* 1. Hero */
+  html.ph .hero__title { width: 560px; max-width: calc(100% - 96px); bottom: calc(260px + var(--safe-b)); font-size: 64px; line-height: 1.08; }
+  html.ph .hero .search { left: max(48px, calc(50% - 300px)); right: max(48px, calc(50% - 300px)); bottom: calc(110px + var(--safe-b)); height: 108px; padding: 14px 16px; grid-template-rows: 36px 36px; }
+  html.ph .hero .search__swap, html.ph .hero .search__field, html.ph .hero .search__field.search__field { height: 36px; }
+  html.ph .hero .search__ghost { font-size: 15px; line-height: 18px; }
+  html.ph .hero .modepill { height: 36px; }
+  html.ph .hero .modepill__opt, html.ph .hero .modepill::before { width: 30px; height: 30px; }
+  html.ph .hero .modepill.is-search::before { transform: translateX(32px); }
+  html.ph .hero .btn-search { width: 36px; height: 36px; }
+
+  /* 2. About */
+  html.ph .about { padding-top: 140px; }
+  html.ph .about__media { width: min(600px, calc(100% - 96px)); margin: 0 auto; }
+  html.ph .about__stat .n { font-size: 56px; }
+  html.ph .about__stat .p { font-size: 36px; }
+  html.ph .about__stat-label { font-size: 13px; }
+  html.ph .about__copy { padding: 56px 48px 88px; gap: 20px; }
+  html.ph .about__copy .h-display { max-width: 520px; }
+  html.ph .about__body .body { max-width: 520px; }
+
+  /* 3. Possibilities + cards */
+  html.ph .possibilities { padding: 110px 0 96px; }
+  html.ph .poss__curve--top { right: 12%; top: 30px; width: 260px; height: 84px; }
+  html.ph .poss__curve--bottom { left: 6%; top: 360px; width: 276px; height: 88px; }
+  html.ph .poss__line { max-width: 600px; font-size: 52px; line-height: 1.08; }
+  html.ph .poss__body { margin: 24px 48px 0; }
+  html.ph .poss__body .body { max-width: 520px; }
+  html.ph .cards { margin-top: 96px; padding: 0 48px; gap: 20px; }
+  html.ph .card { flex: 0 0 320px; }
+  html.ph .card__media { height: 372px; }
+  html.ph .card__label { font-size: 12px; }
+  html.ph .cards__progress { margin: 52px 48px 0; }
+
+  /* 4. Project slider */
+  html.ph .slides, html.ph .slides .slide { height: min(960px, calc(100svh - 64px)); min-height: 760px; }
+  html.ph .slides .slides__info { bottom: 120px; gap: 20px; }
+  html.ph .slides__info .slides__loc { font-size: 12px; }
+  html.ph .slides__info .slides__name { font-size: 40px; }
+  html.ph .slides__info .slides__fromline { font-size: 12px; }
+  html.ph .slides__info .slides__fromline .slides__price { font-size: 22px; }
+  html.ph .slides__info .slides__cta { font-size: 12px; }
+  html.ph .slides > .slides__arrow, html.ph .slides > .slides__arrow img { width: 48px; height: 48px; }
+  html.ph .slides__arrow--prev { left: 40px; }
+  html.ph .slides__arrow--next { right: 40px; }
+
+  /* 4b. Burj Azizi: a taller photo frame (760px picture, 665px frame) */
+  html.ph .burj__bg { height: 760px; object-position: 50% 0; }
+  html.ph .burj__mist { height: 665px; }
+  html.ph .burj__wordmark { top: -628px; width: 190px; height: 51px; }
+  html.ph .burj__rotate { top: 585px; width: 180px; height: 46px; font-size: 12px; }
+  html.ph .burj .burj__copy { padding: 40px 48px 88px; gap: 20px; }
+  html.ph .burj__heading .h-display { max-width: 460px; }
+  html.ph .burj__body .body { max-width: 520px; }
+
+  /* 5. Communities */
+  html.ph .location { column-gap: 40px; padding: 0 max(48px, calc(50% - 360px)); }
+  html.ph .location__copy { padding: 88px 0 44px; gap: 20px; }
+  html.ph .location__mtitle { max-width: 520px; font-size: 40px; line-height: 1.25; }
+  html.ph .location__mbody { max-width: 520px; }
+  html.ph div.location__tower { height: 460px; margin: 40px 0 88px; }
+  html.ph .location__panel { padding: 40px 0 88px; }
+  html.ph .location__list { gap: 22px; }
+  html.ph .location__list li { font-size: 20px; }
+
+  /* 6. Categories */
+  html.ph .categories { padding: 88px 0; }
+  html.ph .categories__intro { padding: 0 48px; }
+  html.ph .categories__heading .h-display { max-width: 460px; }
+  html.ph .categories__body .body { max-width: 480px; }
+  html.ph .categories__list { margin-top: 56px; padding: 0 48px; gap: 20px; }
+  html.ph .cat { flex: 0 0 300px; gap: 20px; }
+  html.ph .cat__media { height: 380px; }
+  html.ph .cat__title { font-size: 18px; line-height: 24px; }
+  html.ph .cat__text .body { font-size: 14px; line-height: 21px; }
+  html.ph .cat--cta { flex: 0 0 340px; }
+  html.ph .cat__cta { height: 476px; padding: 0 56px; gap: 20px; }
+  html.ph .cat__cta-title { font-size: 32px; }
+  html.ph .cat__cta-text { max-width: 240px; }
+  html.ph .cat__progress { margin: 36px 48px 0; }
+
+  /* 7. Invest */
+  html.ph .invest__bg { height: 760px; object-position: 35% 50%; }
+  html.ph .invest__copy { margin-top: 560px; padding: 40px 48px 96px; gap: 20px; }
+  html.ph .invest__heading .h-display { max-width: 520px; }
+  html.ph .invest__body .body { max-width: 520px; font-size: 15px; line-height: 24px; }
+  html.ph .invest__list li { font-size: 18px; line-height: 26px; }
+
+  /* 8. Life at Azizi */
+  html.ph .gallery { gap: 28px; padding: 80px 0; }
+  html.ph .gallery__heading, html.ph .gallery__body { padding: 0 48px; }
+  html.ph .gallery__heading .h-display { max-width: 460px; }
+  html.ph .gallery__body .body { max-width: 520px; line-height: 24px; }
+  html.ph .galm__track { gap: 20px; padding: 0 calc(50% - 210px); }
+  html.ph .galm__item { flex: 0 0 420px; height: 596px; }
+  html.ph .galm__cap { font-size: 14px; }
+
+  /* 9. Recognition */
+  html.ph .recm { gap: 56px; padding: 80px max(48px, calc(50% - 320px)); }
+  html.ph .recm::before { left: 48px; right: 48px; }
+  html.ph .recm__lead { max-width: 480px; }
+  html.ph .recm__year { font-size: 14px; }
+  html.ph .recm__name { max-width: 460px; font-size: 22px; }
+  html.ph .recm__note { font-size: 14px; }
+
+  /* testimonial */
+  html.ph .voice { gap: 36px; padding: 96px 48px; }
+  html.ph .voice__line { height: 48px; }
+  html.ph .voice__card { align-self: center; width: 100%; max-width: 600px; box-sizing: border-box; padding: 48px; }
+  html.ph .voice__text { max-width: 460px; min-height: 180px; font-size: 18px; }
+  html.ph .voice__by b { font-size: 16px; }
+  html.ph .voice__by span { font-size: 13px; }
+  html.ph .voice__nav { width: 420px; }
+
+  /* 10. Journal */
+  html.ph .journal { gap: 48px; padding: 80px 48px 72px; }
+  html.ph .journal__side { margin: 0 -48px; }
+  html.ph .journal__list { padding: 0 48px; scroll-padding: 0 48px; gap: 20px; }
+  html.ph .journal__list .post, html.ph .journal__list .post--lead { flex: 0 0 420px; }
+  html.ph .journal__list .post .post__img, html.ph .journal__list .post--lead .post__img { width: 420px; height: 223px; }
+  html.ph .journal .post__meta { font-size: 13px; line-height: 12px; }
+  html.ph .journal .post__title { min-height: 70px; font-size: 18px; }
+  html.ph .journal__nav { margin: 0 48px; }
+
+  /* 11. Book a visit */
+  html.ph .scene.book { padding: 56px 48px 72px; }
+  html.ph .book__copy { margin: 0 auto 20px; }
+  html.ph .book__title { font-size: 40px; }
+  html.ph .book__card { width: 100%; max-width: 600px; box-sizing: border-box; margin: 0 auto; padding: 28px 32px 32px; }
+  html.ph .book__tab { height: 44px; font-size: 12px; }
+  html.ph .book__f { height: 54px; }
+  html.ph .book__f input, html.ph .book__f select { font-size: 16px; }
+  html.ph .book__ok { font-size: 14px; }
+  html.ph .book__go { height: 60px; font-size: 13px; }
+  html.ph .book__contact { margin: 40px auto 0; }
+
+  /* 12. Above the clouds */
+  html.ph .clouds { height: 980px; }
+  html.ph .clouds__copy { top: 600px; width: 520px; max-width: calc(100% - 96px); gap: 20px; }
+  html.ph .clouds__title { font-size: 60px; }
+  html.ph .clouds__text { font-size: 15px; line-height: 24px; }
+
+  /* 13. Footer: the content in a centred column */
+  html.ph .foot { padding: 72px max(48px, calc(50% - 320px)) 72px; }
+  html.ph .foot__col .foot__h, html.ph .foot__news .foot__h { font-size: 12px; }
+  html.ph .foot__col a { font-size: 12px; line-height: 15px; }
+}

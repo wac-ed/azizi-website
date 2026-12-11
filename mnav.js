@@ -36,6 +36,22 @@
     right.append(s);
   }
   bar.append(left, home, right);
+  /* Home page (Figma 1127:20845): menu + search on the left, language + currency on the right */
+  if (document.body.classList.contains('page-home')) {
+    bar.classList.add('mnav--home');
+    const s = right.querySelector('.mnav__find');
+    if (s) left.append(s);
+    const lang = left.querySelector('.mnav__lang');
+    if (lang) right.append(lang);
+    const cur = nav.querySelectorAll('.nav__pref')[1];
+    if (cur && lang) {
+      const c = lang.cloneNode(true);
+      c.querySelector('span').textContent = cur.textContent.trim();
+      c.setAttribute('aria-label', `Currency: ${cur.textContent.trim()}`);
+      c.addEventListener('click', () => cur.click());
+      right.append(c);
+    }
+  }
 
   const sheet = el('div', 'mnav__sheet');
   sheet.id = 'mnavSheet';

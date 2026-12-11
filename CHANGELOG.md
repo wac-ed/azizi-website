@@ -2,6 +2,52 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
+- On desktop, while the slider holds on screen it is now exactly the height of the window (100vh). Before it
+  was a fixed 1080px of the design, so short windows cut off its top and tall ones left a strip of the next section.
+  The arrows stay centred on the picture. Phones and tablets unchanged.
+
+## v1.39.0 — 2026-12-11 (Home page on tablets; Burj section on phones)
+- Tablets in portrait (iPad, iPad Air, iPad mini and iPad Pro 11" / 13") now get the phone layout sized
+  for a tablet. Before, iPads up to 834px wide showed the phone layout stretched (tiny type, huge photos),
+  and the iPad Pro showed the desktop page shrunk to about half size.
+- From 600px wide: 40px headings, 15px body text, 12px eyebrows and links, wider side margins, and photos,
+  cards, sliders, the booking form, the testimonial card and the footer sized and centred for the screen.
+- Tablets in landscape keep the desktop layout. Touch laptops and desktop browsers with a mouse are not affected.
+- Burj Azizi on phones: the photo no longer overlaps the text while the scroll animation plays.
+- Desktop unchanged.
+
+## v1.38.1 — 2026-12-11 (Venice slider on phones: no autoplay)
+- On phones the slider no longer moves on its own every 6s; it changes only by swipe or the arrows.
+  The arrows keep the 1s glide. Desktop unchanged.
+
+## v1.38.0 — 2026-12-11 (Venice slider on phones: smoother change, the details move too)
+- The project details (area, name, price, Explore) now follow the swipe: they drift with the photo, fade and
+  soften as it moves, change to the next project half-way across and settle back in one after another.
+  Before, they changed with no motion, about 0.15s after the swipe had stopped.
+- Each photo moves a little slower than its slide (65%), so the change reads as layered, not a flat strip.
+- The arrows glide over 1s with a soft ease in and out (the same curve as the desktop
+  slider) instead of the browser's quick smooth scroll; a finger on the slider takes over at once.
+- Phones only, and off for reduced motion. The desktop slider is unchanged.
+
+## v1.37.0 — 2026-12-11 (Home page on phones, from the Figma mobile design)
+- The home page on phones now follows Figma 1127:20845 (440 frame) section by section: centred copy blocks
+  (10px eyebrow, 24px heading, 12px body, 10px link), the Figma spacing and section heights, and the same
+  crops for the about photo, the cards, the Venice slider and the Burj photo.
+- Header on Home: menu and search on the left, the logo in the middle, language and currency on the right.
+- A bottom tab bar (Home, Wishlist, Call us, WhatsApp) replaces the floating assistant bar on Home.
+- Hero: the title over a two-row search box (question on top, the AI / search toggle and a go button under it).
+- Communities: the copy and an Explore Community button on top, then the photo beside the community list.
+- Life at Azizi: one photo at a time with its neighbours faded at the sides and the caption under it.
+- Recognition and the testimonial are now two phone sections with one item at a time (arrows, swipe,
+  ticks and a progress line). On desktop the existing Trust and Recognition section is unchanged.
+- Journal: the lead story is the first slide of the row. Book a visit: the light form from the design
+  (Site visit, Phone call, Video call; date and time on their own rows). Footer: Explore, Services and
+  Company fold open and closed (Explore starts open).
+- Only phones change: all of it lives in `home-mobile.css` / `home-mobile.js` (scoped to `html.ph`) and in
+  phone-only blocks of `index.html`. Checked on desktop at 1440 and 1920: every element's position, size and
+  style is the same as before.
+
 ## v1.36.0 — 2026-12-11 (Venice slider: no pull when arriving)
 - Scrolling into the slider (from above onto the first project, or back up from below onto the last) used
   the slow 1.2s ease-in-out meant for changing projects, so the page felt pulled into place, and the wheel

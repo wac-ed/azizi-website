@@ -467,13 +467,15 @@
     const layout = () => {
       on = !root.classList.contains('ph') && !root.classList.contains('tmode');
       root.classList.toggle('slides-pinned', on);
-      if (!on) { root.style.removeProperty('--slD'); cur = -1; stopPic(); [...track.children].forEach(s => { s.style.zIndex = ''; }); return; }
+      if (!on) { root.style.removeProperty('--slD'); root.style.removeProperty('--slH'); cur = -1; stopPic(); [...track.children].forEach(s => { s.style.zIndex = ''; }); if (onPhone()) phoneFrame(); else clearPhone(); return; }
+      clearPhone(); stopGlide();
       track.scrollLeft = 0;
       n = track.children.length;
       D = (n - 1) * PER;
       const vh = window.innerHeight / zoom();
       root.style.setProperty('--slD', `${D}px`);
-      root.style.setProperty('--slTop', `${Math.min(0, vh - 1080)}px`);
+      root.style.setProperty('--slH', `${Math.round(vh)}px`);   // v1.39.1: while held the banner is exactly one window tall (100vh)
+      root.style.setProperty('--slTop', '0px');
       update();
     };
     /* Each slide is a project. While held, the slides sit on top of each other, the one in view on top.
@@ -573,10 +575,63 @@
       const to = next ? window.scrollY + next.getBoundingClientRect().top : pageYFor(D) + 1;
       glide(to, 1100);
     });
-    // phones and small screens (not held): the panel follows the swiped or autoplayed slide too
+    /* Phones (v1.38.0): the details follow the finger. As a slide is swiped they drift with it, fade and
+       soften, switch to the next project half-way across and settle back in, one after another (no wait for
+       the swipe to end). Each photo also moves a little slower than its slide, for depth. Desktop (held) and
+       small desktop windows keep their own behaviour. */
+    const onPhone = () => !on && root.classList.contains('ph');
+    const parts = () => (info ? [...info.children] : []);
+    const pics = () => [...track.children].map(s => s.querySelector('img')).filter(Boolean);
+    const smooth = t => t * t * (3 - 2 * t);
+    let pf = 0;
+    const phoneFrame = () => {
+      pf = 0;
+      if (!onPhone()) return;
+      const w = track.clientWidth || 1, p = track.scrollLeft / w;
+      const i = Math.max(0, Math.min(track.children.length - 1, Math.round(p)));
+      if (i !== cur && track.children[i]) { swapInfo(track.children[i]); cur = i; }
+      if (reduce) return;
+      const d = p - i;                                   // -0.5 … 0.5: how far the swipe is from this slide
+      const a = Math.min(1, Math.abs(d) * 2);
+      parts().forEach((c, k) => {
+        const e = smooth(Math.min(1, a * (1 + k * 0.18)));   // later lines leave a little sooner and arrive a little later
+        c.style.opacity = e ? String(1 - e) : '';
+        c.style.translate = e ? `${(-d * (44 + k * 12)).toFixed(1)}px 0` : '';
+        c.style.filter = e > 0.02 ? `blur(${(e * 4).toFixed(2)}px)` : '';
+      });
+      [...track.children].forEach(s => {
+        const img = s.querySelector('img'), off = (s.offsetLeft - track.scrollLeft) / w;
+        if (img) img.style.translate = Math.abs(off) < 1 ? `${(-off * 35).toFixed(2)}% 0` : '';
+      });
+    };
+    const clearPhone = () => {
+      parts().forEach(c => { c.style.opacity = ''; c.style.translate = ''; c.style.filter = ''; });
+      pics().forEach(img => { img.style.translate = ''; });
+    };
+    // arrows and autoplay on phones: a soft 1s glide (the browser's smooth scroll is quick and abrupt)
+    let gl = 0;
+    const stopGlide = () => { if (gl) { cancelAnimationFrame(gl); gl = 0; track.style.scrollSnapType = ''; } };
+    track.azGo = idx => {
+      stopGlide();
+      const w = track.clientWidth || 1, from = track.scrollLeft, to = idx * w;
+      if (reduce || Math.abs(to - from) < 1) { track.scrollLeft = to; return; }
+      const ms = 1000 + 300 * (Math.abs(to - from) / w - 1);   // a longer way back to the first slide takes a little longer
+      const t0 = performance.now();
+      track.style.scrollSnapType = 'none';                     // or the browser would snap each frame
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / ms);
+        track.scrollLeft = from + (to - from) * soft(t);
+        if (t < 1) gl = requestAnimationFrame(tick); else { gl = 0; track.style.scrollSnapType = ''; }
+      };
+      gl = requestAnimationFrame(tick);
+    };
+    track.addEventListener('touchstart', stopGlide, { passive: true });   // a finger takes over at once
+
+    // small desktop windows (not held): the panel follows the swiped or autoplayed slide
     let tT = 0;
     track.addEventListener('scroll', () => {
       if (on) return;
+      if (onPhone()) { if (!pf) pf = requestAnimationFrame(phoneFrame); return; }
       clearTimeout(tT);
       tT = setTimeout(() => {
         const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
@@ -624,7 +679,8 @@
         show(next); glide(pageYFor(next * PER), GLIDE, soft);
       } else {
         const w = track.clientWidth || 1, i = Math.round(track.scrollLeft / w);
-        track.scrollTo({ left: ((i + d + kids) % kids) * w, behavior: reduce ? 'auto' : 'smooth' });
+        const to = (i + d + kids) % kids;
+        if (onPhone()) track.azGo(to); else track.scrollTo({ left: to * w, behavior: reduce ? 'auto' : 'smooth' });
       }
     }));
 
@@ -748,7 +804,7 @@
     slides.addEventListener('pointerenter', () => paused = true);
     slides.addEventListener('pointerleave', () => paused = false);
     setInterval(() => {
-      if (paused || slidesPinned()) return;
+      if (paused || slidesPinned() || root.classList.contains('ph')) return;   // v1.38.1: phones change slides only by swipe or arrows
       const count = slides.children.length;
       const w = slides.clientWidth || 1920;
       const idx = (Math.round(slides.scrollLeft / w) + 1) % count;
