@@ -365,3 +365,21 @@ html.ph .pd__money .plan__total td:empty { display: none; }
 }
 @keyframes pdHeroIn { from { opacity: 0; filter: blur(8px); } }
 @keyframes pdHeroActs { from { opacity: 0; translate: 0 8px; } }
+
+/* Card photos (gallery, progress, location, similar homes) drift up and down in their frames while the page scrolls.
+   No scale: each photo is made taller than its frame by the drift distance (--par) above and below, so sliding
+   within it never shows an edge. Tied to the scroll position (CSS scroll-driven animations). The cards sit in
+   sideways rows, which would freeze a view() timeline, so each photo follows its section's timeline instead.
+   Browsers without scroll timelines show the photos still; off for reduced motion and in tmode (scaled page). */
+.pd__gshot, .pd__pcard figure, .pd__locCard figure, .pd__mcard figure { --par: 28px; }
+html.ph :is(.pd__gshot, .pd__pcard figure, .pd__locCard figure, .pd__mcard figure) { --par: 16px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.tmode) :is(.pd__gallery, .pd__prog, .pd__near, .pd__more) { view-timeline: --pdSec block; }
+    html:not(.tmode) :is(.pd__gshot, .pd__pcard figure, .pd__locCard figure, .pd__mcard figure) > img {
+      display: block; height: calc(100% + var(--par) * 2); margin-top: calc(var(--par) * -1);
+      animation: pdPar linear both; animation-timeline: --pdSec; animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes pdPar { from { translate: 0 calc(var(--par) * -1); } to { translate: 0 var(--par); } }

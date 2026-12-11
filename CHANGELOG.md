@@ -52,6 +52,9 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
 - Project page photo frames (gallery, progress, location, similar homes) are transparent; the grey loading colour is on
   the photo itself. The photos still open out from an inset as on the home page, now onto the page colour instead of
   inside a grey frame.
+- Project page card photos (gallery, progress, location, similar homes) drift up and down in their frames while the
+  page scrolls (28px each way on desktop, 16px on phones). No scale: each photo is that much taller than its frame,
+  so it never shows an edge. Tied to the scroll position with CSS (no script); photos stay still for reduced motion.
 - Apart from the gallery and progress drags, the listing footer and the project page scroll experience, desktop and landscape tablets unchanged.
 
 ## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
