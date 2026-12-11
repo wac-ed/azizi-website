@@ -188,3 +188,21 @@ html.flt-open { overflow: hidden; }
 .msf__go { flex: 1; min-height: 48px; border: 0; border-radius: 8px; background: #523a29; font: 600 14px/19px var(--font); color: #fff; cursor: pointer; }
 .msf__opt:focus-visible, .msf__view:focus-visible, .msf__close:focus-visible, .msf__reset:focus-visible, .msf__go:focus-visible, .msf__select select:focus-visible { outline: 2px solid #523a29; outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .msf, .msf-dim { transition: none; } }
+
+/* ===== More filters drawer per Figma 1197:13861 (v1.41.0) ===== */
+.flt__title { font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+/* square: property type tiles, bedrooms, status, the two dropdowns, emirate (community and the folded flags stay round) */
+.flt__tile, .flt__select select, .flt__seg, .flt__segbtn,
+.flt__sec[aria-label="Bedrooms"] .flt__pill, .flt__sec[aria-label="Emirate"] .flt__pill { border-radius: 0; }
+.flt__sec[aria-label="Bedrooms"] .flt__pills { gap: 12px; }
+.flt__sec[aria-label="Bedrooms"] .flt__pill { min-width: 51px; padding: 0 10px; }
+.flt__sec[aria-label="Emirate"] .flt__pills { gap: 12px; }
+.flt__seg { gap: 4px; }
+/* price: the Minimum / Maximum labels sit right under the heading */
+.flt__sec[aria-label="Price"] .flt__h { margin-bottom: 0; }
+/* footer: small caps "Clear all" with a rule under it, and a small caps button */
+.flt__clear { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; color: #6f6155; text-decoration: none; padding: 0 12px; }
+.flt__clear span, .flt__clear { background: linear-gradient(currentColor, currentColor) 12px calc(50% + 13px) / calc(100% - 24px) 1px no-repeat; }
+.flt__go { font-size: 12px; letter-spacing: -.16px; text-transform: uppercase; }
+.flt__sec[aria-label="Price"] { padding-bottom: 44px; }
+.flt__sec[aria-label="Price"] .flt__lab { padding-bottom: 8px; }

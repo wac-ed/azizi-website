@@ -2,6 +2,14 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.41.0 — 2026-12-11 (Search page: More filters per Figma 1197:13861)
+- Title in capitals ("MORE FILTERS"), Medium weight.
+- Square corners on property type tiles, bedrooms, the Status switch, the Handover / Payment plan dropdowns
+  and Emirate; community and the "Views and nearby" / "Buying options" chips stay round, as in Figma.
+- Price: Minimum / Maximum labels right under the heading, spacing to the next group as in Figma.
+- Footer: "CLEAR ALL" in small capitals with a line under it, "SHOW N PROJECTS" in small capitals.
+- Same drawer on phones (opened from Filters › More filters). Filtering, counts and Clear all unchanged.
+
 ## v1.40.4 — 2026-12-11 (One darker glass for every search popup)
 - AI suggestions, the filter dropdowns and Advanced filters now share one look: the search bar's frosted glass
   with a deeper dark wash so the text reads over the video, a thin #5f5f5f border and square corners
