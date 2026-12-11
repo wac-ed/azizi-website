@@ -1035,6 +1035,8 @@ html.mnav-open .mnav__lang, html.mnav-open .mnav__find { opacity: 0; pointer-eve
 
 /* hero: new title; the AI / Search switch — AI: round chip, a thin divider, no frame; Search: framed, square */
 .hero__title { min-width: 649px; }
+/* hero title per Figma 1127:20472 (v1.38.1): white to 57% white to white, 132.29deg */
+.hero__title.grad-hero { background-image: linear-gradient(132.29deg, #fff 4.99%, rgba(255,255,255,.57) 42.52%, #fff 80.06%); padding-bottom: 14px; margin-bottom: -14px; }   /* room for the g descender, text stays put */
 .hero .modepill:not(.is-search) { background: transparent; border-color: transparent; gap: 6px; }
 .hero .modepill:not(.is-search)::before { border-radius: 40px; }
 .hero .modepill:not(.is-search) .modepill__opt[data-kind="search"]::before { content: ""; position: absolute; left: -4px; top: 50%; width: 1px; height: 30px; margin-top: -15px; background: rgba(255,255,255,.28); }
