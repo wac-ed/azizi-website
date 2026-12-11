@@ -1206,3 +1206,8 @@ html.cat-pinned .categories__list { padding-left: 652px; }
 @keyframes rotHead { 0%, 30% { opacity: 0; transform: translateX(-3px); } 40% { opacity: 1; transform: translateX(1px); } 48%, 100% { opacity: 1; transform: translateX(0); } }
 .burj__rotate:hover .rot360 { transform: rotate(-360deg); }
 @media (prefers-reduced-motion: reduce) { .rot360__orbit, .rot360__head { animation: none; } }
+
+/* ===== Communities per Figma 1345:5343 (v1.39.0): the right half is one full-height photo; the list and card are gone ===== */
+.location__panel { overflow: hidden; }
+.location__photo { position: absolute; left: -31.5px; top: -270.9px; width: 1041.5px; height: 1563.6px; max-width: none; object-fit: cover; }
+.location__copy { z-index: 2; }

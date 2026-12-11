@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.39.0 — 2026-12-11 (Communities section per Figma 1345:5343)
+- The right half is now one full-height photo (the sunlit living room), cropped as in Figma.
+- The list of 12 communities and the small photo card that changed with it are removed.
+- Left side unchanged: blurred background, "Life finds its rhythm in the right places.", Azizi text,
+  Explore Community. The photo drifts gently on scroll like the other background photos.
+- Phones: the photo sits under the text, full width.
+
 ## v1.38.4 — 2026-12-11 (360 buttons: micro animation)
 - Home, Burj "Rotate 360°": the ring draws itself round every 3.2s and the arrowhead nudges into place
   as it lands; hover still spins the icon.

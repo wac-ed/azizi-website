@@ -14,7 +14,7 @@
     ['.invest__bg', 30, true],
     ['.about__media', 40],
     ['.slides__info', 30],
-    ['div.location__tower', 40],
+    ['.location__photo', 30, true],        // v1.39.0: the communities photo (was the small tower card)
     ['.burj__bg', 30, true],
     ['.clouds__bg', 30, true],
     ['.post--lead', 24],                    // v1.32.0: the lead article and the booking card float a little against the text

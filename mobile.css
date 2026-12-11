@@ -537,3 +537,6 @@ html.ph .book__rule { display: none; }
 html.ph .book__card { padding: 24px 20px; background: rgba(255,255,255,.85); }
 html.ph .book__f { padding: 0 16px; }
 html.ph .clouds__title { width: auto; }
+/* v1.39.0 communities: photo under the copy on phones */
+html.ph .location__panel { order: 2; margin: 44px calc(var(--pad) * -1) 0; padding: 0; height: auto; aspect-ratio: 4 / 5; }
+html.ph .location__photo { inset: 0; left: 0; top: 0; width: 100%; height: 100%; }

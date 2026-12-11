@@ -7,21 +7,21 @@
     (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var r = document.documentElement; r.classList.add('intro-wait');
       setTimeout(function(){ r.classList.remove('intro-wait'); var b = document.getElementById('intro'); if (b) b.remove(); }, 8000); })();</script>
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <script src="scale.js?v=1.38.4"></script>
-  <script src="shared.js?v=1.38.4" defer></script>
-  <script src="wishlist.js?v=1.38.4" defer></script>
-  <script src="assistant.js?v=1.38.4" defer></script>
-  <script src="mnav.js?v=1.38.4" defer></script>
+  <script src="scale.js?v=1.39.0"></script>
+  <script src="shared.js?v=1.39.0" defer></script>
+  <script src="wishlist.js?v=1.39.0" defer></script>
+  <script src="assistant.js?v=1.39.0" defer></script>
+  <script src="mnav.js?v=1.39.0" defer></script>
   <title>Azizi — Homes with a Sense of Future</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href='assets/favicon-32.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href='assets/favicon-32-dark.png' type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href='assets/apple-touch-icon.png'>
-  <link rel="stylesheet" href="styles.css?v=1.38.4">
-  <link rel="stylesheet" href="wishlist.css?v=1.38.4">
-  <link rel="stylesheet" href="assistant.css?v=1.38.4">
-  <link rel="stylesheet" href="mobile.css?v=1.38.4">
-  <link rel="stylesheet" href="motion.css?v=1.38.4"> <!-- motion add-on: remove this line and motion.js below to take it out -->
+  <link rel="stylesheet" href="styles.css?v=1.39.0">
+  <link rel="stylesheet" href="wishlist.css?v=1.39.0">
+  <link rel="stylesheet" href="assistant.css?v=1.39.0">
+  <link rel="stylesheet" href="mobile.css?v=1.39.0">
+  <link rel="stylesheet" href="motion.css?v=1.39.0"> <!-- motion add-on: remove this line and motion.js below to take it out -->
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
@@ -236,20 +236,7 @@
     <section class="location" data-theme="dark">
       <img decoding="async" class="location__bg" src="assets/location-blur.webp" alt="">
       <div class="location__panel">
-        <ul class="location__list" aria-label="Azizi communities">
-          <li class="is-active"><a href="search.html?area=Um%20Fanain" data-i="0"><span class="location__name">Um Fanain</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Dubai%20South%20%E2%80%93%20Azizi%20Venice" data-i="1"><span class="location__name">Dubai South</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Meydan%20%E2%80%93%20Riviera" data-i="2"><span class="location__name">Meydan-Riviera</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Azizi%20Milan" data-i="3"><span class="location__name">Dubai Land (Milan)</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Palm%20Jumeirah" data-i="4"><span class="location__name">Palm Jumeirah</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Dubai%20Islands" data-i="5"><span class="location__name">Dubai Island</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Al%20Furjan" data-i="6"><span class="location__name">Al Furjan</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Jebel%20Ali" data-i="7"><span class="location__name">Jebel Ali</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Al%20Jaddaf%20%26%20DHCC" data-i="8"><span class="location__name">Al Jaddaf &amp; DHCC</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Jumeirah%20Village%20Circle" data-i="9"><span class="location__name">Jumeirah Village Circle</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Studio%20City" data-i="10"><span class="location__name">Studio City</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-          <li><a href="search.html?area=Dubai%20Sports%20City" data-i="11"><span class="location__name">Dubai Sports City</span><svg class="location__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a></li>
-        </ul>
+        <img decoding="async" class="location__photo" src="assets/location-default.webp" alt="Resident in a sunlit Azizi living room" loading="lazy">
       </div>
       <div class="location__copy">
       <div class="location__heading">
@@ -260,20 +247,6 @@
         <p class="body body--muted">Since 2007, we have grown from our first homes in Al Furjan into the UAE's leading private developer. Guided by family values of trust, transparency and quality, we build communities people are proud to call home.</p>
         <a class="link-cta link-cta--sand" href="#">Explore Community<span class="rule rule--line"></span></a>
       </div>
-      </div>
-      <div class="location__tower" aria-hidden="false">
-        <img decoding="async" src="assets/location-default.webp" alt="Um Fanain" class="is-on" loading="lazy">
-        <img decoding="async" src="assets/venice-banner.webp" alt="Dubai South – Azizi Venice" loading="lazy">
-        <img decoding="async" src="assets/slide-2.webp" alt="Meydan – Riviera" loading="lazy">
-        <img decoding="async" src="assets/slide-3.webp" alt="Azizi Milan" loading="lazy">
-        <img decoding="async" src="assets/slide-4.webp" alt="Palm Jumeirah" loading="lazy">
-        <img decoding="async" src="assets/journal-2.webp" alt="Dubai Islands" loading="lazy">
-        <img decoding="async" src="assets/location-tower.webp" alt="Al Furjan" loading="lazy">
-        <img decoding="async" src="assets/journal-4.webp" alt="Jebel Ali" loading="lazy">
-        <img decoding="async" src="assets/about.webp" alt="Al Jaddaf &amp; DHCC" loading="lazy">
-        <img decoding="async" src="assets/category-3.webp" alt="Jumeirah Village Circle" loading="lazy">
-        <img decoding="async" src="assets/card-2.webp" alt="Studio City" loading="lazy">
-        <img decoding="async" src="assets/card-4.webp" alt="Dubai Sports City" loading="lazy">
       </div>
     </section>
 
@@ -511,10 +484,10 @@
     </footer>
   </main>
 
-  <script src="intro.js?v=1.38.4"></script>
-  <script src="reveal.js?v=1.38.4"></script>
-  <script src="main.js?v=1.38.4"></script>
-  <script src="motion.js?v=1.38.4"></script> <!-- motion add-on -->
-  <script src="smooth.js?v=1.38.4"></script> <!-- smooth scroll add-on: remove this line to take it out -->
+  <script src="intro.js?v=1.39.0"></script>
+  <script src="reveal.js?v=1.39.0"></script>
+  <script src="main.js?v=1.39.0"></script>
+  <script src="motion.js?v=1.39.0"></script> <!-- motion add-on -->
+  <script src="smooth.js?v=1.39.0"></script> <!-- smooth scroll add-on: remove this line to take it out -->
 </body>
 </html>
