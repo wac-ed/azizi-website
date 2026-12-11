@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.38.3 — 2026-12-11 (Project page lands with the name, price and buttons on screen)
+- The project hero now takes the height the window has left, so every project page opens with the
+  breadcrumb, name, location, price, units left and both buttons in view. On a 1080-tall window it stays at
+  the Figma 750; shorter windows get a shorter hero (never below 420). Phones unchanged.
+
 ## v1.38.2 — 2026-12-11 (Hero title readable over the video)
 - A soft dark shadow around the hero title keeps it readable over the bright sunset frames of the video;
   the Figma gradient, size and position are unchanged.

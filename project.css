@@ -23,6 +23,9 @@
 
 /* 1 · hero */
 .pd__hero { position: relative; height: 750px; overflow: hidden; background: #dfe6ea; }
+/* v1.38.3: land with the name, price and buttons on screen: the hero takes what the window has left after the
+   nav (60) and the intro block (221) plus a 53 gap, between 420 and the Figma 750 (750 on a 1080-tall window) */
+.pd__hero { height: clamp(420px, calc(100svh / var(--zoom, 1) - 334px), 750px); }
 .pd__heroImg { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .pd__heroActs { position: absolute; right: 183px; bottom: 35px; display: flex; gap: 12px; }
 .pd__circ { width: 54px; height: 54px; padding: 0; border-radius: 40px; background: #fff; border: 0; display: grid; place-items: center; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
