@@ -2,6 +2,9 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.2 — 2026-12-11 (Hero title fully opaque)
+- The hero title is now solid white, with no fade to 57% in the middle. Size, lines and position unchanged.
+
 ## v1.40.1 — 2026-12-11 (Invest: globe ends as the section fills the window, then rolls up)
 - The globe now runs while Invest comes up the screen and reaches its last frame (the Dubai close-up) the
   moment the section fills the window.
