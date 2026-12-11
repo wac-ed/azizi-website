@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.39.2 — 2026-12-11 (Hero title: no shadow)
+- Removed the drop shadow added in v1.38.2 from the hero title; the Figma gradient and the room for the
+  "g" in "Living." stay.
+
 ## v1.39.1 — 2026-12-11 (Hero search bar per Figma 1127:20473)
 - AI mode toggle as in Figma: a flat #d0cdca knob (38×40) in place of the shimmering gradient, no ring
   border, a soft 30px divider 11px after the knob and the search icon 6px after it. The toggle is 101px
