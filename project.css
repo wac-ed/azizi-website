@@ -353,3 +353,12 @@ html.ph .pd__money .plan__table .plan__when { grid-column: 1; grid-row: 2; font-
 html.ph .pd__money .plan__table .plan__pct { grid-column: 2; grid-row: 2; font-size: 12px; }
 html.ph .pd__money .plan__total { border-bottom-color: #c1a79d !important; }
 html.ph .pd__money .plan__total td:empty { display: none; }
+
+/* v1.38.4: 360 hint micro animation: a small dot circles the ring under "360°" (front pass solid, back pass faint) */
+.pd__360wrap { position: relative; display: block; width: 39.4px; height: 18.1px; }
+.pd__360dot { position: absolute; left: 50%; top: 15.2px; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #000;
+  animation: d360x 2.4s ease-in-out infinite alternate, d360y 2.4s ease-in-out -1.2s infinite alternate, d360z 4.8s linear infinite; }
+@keyframes d360x { from { translate: -19px 0; } to { translate: 19px 0; } }
+@keyframes d360y { from { margin-top: -4.5px; } to { margin-top: 0.5px; } }
+@keyframes d360z { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pd__360dot { animation: none; opacity: 0; } }

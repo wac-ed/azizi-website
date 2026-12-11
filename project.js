@@ -152,7 +152,8 @@
   dragScroll(track);
   const pano = el('div', 'pd__pano'); pano.setAttribute('role', 'img'); pano.setAttribute('aria-label', `360° view of ${p.name}. Drag to look around.`); pano.tabIndex = 0;
   const panoImg = img('assets/pj-pano.webp', '', 'pd__panoImg'); panoImg.draggable = false;
-  const hint = el('span', 'pd__panoHint'); hint.append(img('assets/pj-ic-360.svg', '', 'pd__360'), el('span', null, 'Drag to look around'));
+  const hint = el('span', 'pd__panoHint'); const ic = el('span', 'pd__360wrap'); ic.append(img('assets/pj-ic-360.svg', '', 'pd__360'), el('i', 'pd__360dot'));   // v1.38.4: a dot circles the 360 ring
+  hint.append(ic, el('span', null, 'Drag to look around'));
   pano.append(panoImg, hint);
   panoDrag(pano, panoImg);
   gal.append(gh, track, pano);

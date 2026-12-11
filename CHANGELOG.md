@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.38.4 — 2026-12-11 (360 buttons: micro animation)
+- Home, Burj "Rotate 360°": the ring draws itself round every 3.2s and the arrowhead nudges into place
+  as it lands; hover still spins the icon.
+- Project page 360 view, "Drag to look around": a small dot circles the ring under "360°", faint on the
+  back pass and solid on the front.
+- Both stop for people who ask for reduced motion.
+
 ## v1.38.3 — 2026-12-11 (Project page lands with the name, price and buttons on screen)
 - The project hero now takes the height the window has left, so every project page opens with the
   breadcrumb, name, location, price, units left and both buttons in view. On a 1080-tall window it stays at
