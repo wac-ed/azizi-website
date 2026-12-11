@@ -86,9 +86,9 @@
 .pd__gtrack { margin: 64px -181px 0 0; padding-right: 181px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; cursor: grab; scroll-snap-type: none; overscroll-behavior-x: contain; user-select: none; }   /* free drag on desktop: a snap pulled short drags back to the last photo (phones keep theirs) */
 .pd__gtrack::-webkit-scrollbar { display: none; }
 .pd__gtrack.is-drag { cursor: grabbing; scroll-snap-type: none; }
-.pd__gshot { flex: 0 0 572px; height: 698px; margin: 0; overflow: hidden; background: #ddd; scroll-snap-align: start; }
+.pd__gshot { flex: 0 0 572px; height: 698px; margin: 0; overflow: hidden; scroll-snap-align: start; }   /* the loading grey sits on the photo, not the frame: the reveal opens the photo from an inset, and a grey frame showed around it */
 .pd__gshot--w { flex-basis: 978px; }
-.pd__gshot img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.pd__gshot img { width: 100%; height: 100%; object-fit: cover; background: #ddd; pointer-events: none; user-select: none; }
 .pd__pano { position: relative; height: 778px; margin-top: 120px; overflow: hidden; background: #ddd; cursor: grab; touch-action: pan-y; user-select: none; }
 .pd__pano.is-drag { cursor: grabbing; }
 .pd__panoImg { position: absolute; left: 50%; top: -101px; height: 889px; width: auto; min-width: 1580px; max-width: none; transform: translateX(-50%); pointer-events: none; }
@@ -165,8 +165,8 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 .pd__ptrack::-webkit-scrollbar { display: none; }
 .pd__ptrack.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .pd__pcard { flex: 0 0 506.66px; display: flex; flex-direction: column; scroll-snap-align: start; }
-.pd__pcard figure { height: 316px; margin: 0 0 24px; overflow: hidden; background: #eee; }
-.pd__pcard img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.pd__pcard figure { height: 316px; margin: 0 0 24px; overflow: hidden; }
+.pd__pcard img { width: 100%; height: 100%; object-fit: cover; background: #eee; pointer-events: none; user-select: none; }
 .pd__pcard h3 { font-size: 24px; line-height: 20px; font-weight: 400; color: #000; }
 .pd__pcard p { margin-top: 8px; font-size: 12px; line-height: 20px; color: #000; }
 .pd__pnav { margin-top: 48px; display: flex; align-items: center; gap: 56px; }
@@ -201,8 +201,8 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 .pd__near { padding: 174px 181px 0; background: #fff; }
 .pd__near .pd__center { gap: 24px; }
 .pd__locGrid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 486px); gap: 40px 50px; }
-.pd__locCard figure { height: 244px; margin: 0 0 32px; overflow: hidden; background: #e4e4e4; }
-.pd__locCard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pd__locCard figure { height: 244px; margin: 0 0 32px; overflow: hidden; }
+.pd__locCard img { width: 100%; height: 100%; object-fit: cover; background: #e4e4e4; transition: transform 1.2s var(--ease-out); }
 .pd__locCard:hover img { transform: scale(1.04); }
 .pd__locCard h3 { font-size: 20px; line-height: 20px; font-weight: 400; color: #3e2510; }
 .pd__locCard p { margin-top: 10px; font-size: 14px; line-height: 20px; color: #525252; }
@@ -212,8 +212,8 @@ html.ph .pd__money::before { width: 1400px; height: 1800px; left: 50%; }
 .pd__more .pd__h2 { margin-top: 20px; }
 .pd__moreGrid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 490px); gap: 46px; }
 .pd__mcard { display: flex; flex-direction: column; color: #000; }
-.pd__mcard figure { height: 450px; margin: 0 0 29px; overflow: hidden; background: #eee; }
-.pd__mcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.pd__mcard figure { height: 450px; margin: 0 0 29px; overflow: hidden; }
+.pd__mcard img { width: 100%; height: 100%; object-fit: cover; background: #eee; transition: transform 1.2s var(--ease-out); }
 .pd__mcard:hover img { transform: scale(1.04); }
 .pd__mArea { font-size: 12px; line-height: 14px; letter-spacing: 1.92px; text-transform: uppercase; }
 .pd__mName { margin-top: 8px; font-size: 24px; font-weight: 400; }
@@ -354,14 +354,14 @@ html.ph .pd__money .plan__total { border-bottom-color: #c1a79d !important; }
 html.ph .pd__money .plan__total td:empty { display: none; }
 
 /* ---------- scroll experience (v1.40.0), as on the home page ----------
-   Landing: the banner stays still and uncropped (no rise, no zoom); its photo develops into view, fading up from
-   white with a slight brightness and colour settle, then Share and the heart ease in. While scrolling the photo
+   Landing: the banner stays still and uncropped (no rise, no zoom); its photo comes into focus at once, a quick fade
+   out of a slight blur with no delay, and Share and the heart ease in just after. While scrolling the photo
    drifts (motion.js). */
 @media (prefers-reduced-motion: no-preference) {
   html.pg-landing #pjPage > section.pd__hero { animation: none; background: #fff; }   /* not the page-landing rise (styles.css) */
-  html.pg-landing .pd__heroImg { animation: pdHeroIn 1.6s cubic-bezier(.33, 0, .2, 1) .1s backwards; }
-  html.pg-landing .pd__heroActs { animation: pdHeroActs .9s var(--ease-out) .9s backwards; }
+  html.pg-landing .pd__heroImg { animation: pdHeroIn .7s ease-out backwards; }
+  html.pg-landing .pd__heroActs { animation: pdHeroActs .5s ease-out .25s backwards; }
   html.pg-landing #pjPage > nav.pd__stabs { animation: pgFade .7s ease .15s backwards; }   /* the phone section tabs fade in place: rising, they slid over the top of the banner */
 }
-@keyframes pdHeroIn { from { opacity: 0; filter: brightness(1.12) saturate(.8); } }
+@keyframes pdHeroIn { from { opacity: 0; filter: blur(8px); } }
 @keyframes pdHeroActs { from { opacity: 0; translate: 0 8px; } }

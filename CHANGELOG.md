@@ -29,9 +29,9 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
 - **Project page scroll experience, as on the home page** (desktop and phones): headings and copy rise out of a soft
   blur one after another, facts, list rows and unit rows follow in turn, cards in the gallery, progress, location and
   similar-homes rows open out as they arrive (also as they are dragged or swiped into view), big headings fade as
-  they slide up under the header (under the section tabs on phones), the banner photo develops into view as the
-  page lands (it fades up from white with a slight brightness and colour settle; the banner itself no longer rises
-  and the photo no longer zooms, so nothing is cropped), then Share and the heart ease in; on desktop it drifts while scrolling.
+  they slide up under the header (under the section tabs on phones), the banner photo comes into focus as the
+  page lands, a quick 0.7s fade out of a slight blur with no delay (the banner itself no longer rises and the photo
+  no longer zooms, so nothing is cropped), then Share and the heart ease in; on desktop it drifts while scrolling.
   On phones the section tabs fade in place (they used to rise over the top of the banner) and the banner photo stays
   exactly as framed (no depth zoom or drift, which cropped it further and shifted it as the page loaded), and on desktop the lifestyle photos and the amenities text float a little against the
   page (motion.js, now also on this page). Off for people who ask for reduced motion.
@@ -49,6 +49,9 @@ Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/v
   a row that scrolls sideways also clips top and bottom, so the row became 28px taller than itself: an extra scroll
   inside the row (it could catch the wheel) or a clipped card. Cards in these rows now fade in and their photos open
   out without the rise; everything else on the pages still rises in.
+- Project page photo frames (gallery, progress, location, similar homes) are transparent; the grey loading colour is on
+  the photo itself. The photos still open out from an inset as on the home page, now onto the page colour instead of
+  inside a grey frame.
 - Apart from the gallery and progress drags, the listing footer and the project page scroll experience, desktop and landscape tablets unchanged.
 
 ## v1.39.1 — 2026-12-11 (Venice slider: full window height while held)
