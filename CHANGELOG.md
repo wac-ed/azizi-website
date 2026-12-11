@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.38.2 — 2026-12-11 (Hero title readable over the video)
+- A soft dark shadow around the hero title keeps it readable over the bright sunset frames of the video;
+  the Figma gradient, size and position are unchanged.
+- More room below the title so the "g" in "Living." is never cut off, whatever font the browser uses.
+
 ## v1.38.1 — 2026-12-11 (Hero title per Figma 1127:20472)
 - Hero title gradient now matches Figma: white, fading to 57% white in the middle, back to white (132.29deg),
   instead of the warm cream tint. Size, lines and position unchanged (76/74 Light, 649 wide, top 575).
