@@ -1222,3 +1222,23 @@ html.cat-pinned .categories__list { padding-left: 652px; }
 
 /* v1.40.0: globe follows the scroll (globe-seq.js draws the frames on the canvas; the photo shows until they arrive) */
 .invest__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* v1.40.3: filter popups (the dropdowns and Advanced filters) take the search bar's look: see-through frosted
+   glass, the same thin #5f5f5f border, square corners inside and out */
+.sf-menu, .sf-adv { border-radius: 0; border: 1px solid #5f5f5f;
+  background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%);
+  -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px); box-shadow: none; }
+.sf-opt, .sf-chip, .sf-adv__close, .sf-adv__go { border-radius: 0; }
+.sf-chip { border-color: rgba(255,255,255,.28); }
+.sf-adv__foot { background: rgba(0,0,0,.12); border-top-color: rgba(255,255,255,.16); }
+.search.adv-open .sf__more { border-radius: 0; }
+html.ph .sf-menu, html.ph .sf-adv { border-radius: 0; }
+/* the bar's frosted glass moves to a layer behind its content, so the popups inside it can frost the page too
+   (a blur on the bar itself would stop any blur inside it from seeing the page) */
+.search { -webkit-backdrop-filter: none; backdrop-filter: none; background: none; }
+.search::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%);
+  -webkit-backdrop-filter: blur(106px); backdrop-filter: blur(106px); }
+/* a light dark wash under the glass so white text stays readable over the bright sky */
+.sf-menu, .sf-adv { background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.08) 37.5%, rgba(201,201,201,.08) 100%), rgba(20,16,12,.3); }
+.sf-adv__lab { color: rgba(255,255,255,.72); }   /* group labels stay readable on the glass */

@@ -2,6 +2,13 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.3 — 2026-12-11 (Filter popups match the search bar)
+- The filter dropdowns and Advanced filters are now see-through frosted glass like the search bar, with the
+  same thin border and square corners (popup, options, chips, close and Show homes buttons), on desktop and
+  phone. A light dark wash under the glass and brighter group labels keep the text readable over the sky.
+- The bar's own glass moved to a layer behind its content so the popups can frost the page as well; the bar
+  looks the same.
+
 ## v1.40.2 — 2026-12-11 (Hero title fully opaque)
 - The hero title is now solid white, with no fade to 57% in the middle. Size, lines and position unchanged.
 
