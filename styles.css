@@ -1219,3 +1219,6 @@ html.cat-pinned .categories__list { padding-left: 652px; }
 .hero .modepill:not(.is-search)::before { background: #d0cdca; top: 3px; left: 3px; height: 40px; }
 .hero .modepill:not(.is-search) .modepill__opt[data-kind="search"]::before { left: -6.5px; width: 1px; height: 30px; margin-top: -15px;
   background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.4) 50.6%, rgba(255,255,255,0) 100%); }
+
+/* v1.40.0: globe follows the scroll (globe-seq.js draws the frames on the canvas; the photo shows until they arrive) */
+.invest__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

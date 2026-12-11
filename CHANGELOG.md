@@ -2,6 +2,16 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.40.0 — 2026-12-11 (Invest: the globe follows the scroll)
+- The globe no longer plays on its own. Its last six seconds (Africa through the Gulf to the lit-up Dubai
+  close-up) now move with the scroll: they start as Invest comes up from the bottom of the screen and reach
+  the Dubai frame just as the gallery finishes covering the section. Scrolling up runs it backwards; stopping
+  holds the frame.
+- Built as 145 still frames drawn on a canvas (assets/globe/, 1920 wide for desktop, 960 for phones,
+  about 8.6 MB / 3.5 MB), loaded only when the section is near; the still photo shows until they arrive.
+  The 29 MB globe film is removed.
+- Reduced motion: the Dubai close-up as a still. Add-on: remove the globe-seq.js line to take it out.
+
 ## v1.39.2 — 2026-12-11 (Hero title: no shadow)
 - Removed the drop shadow added in v1.38.2 from the hero title; the Figma gradient and the room for the
   "g" in "Living." stay.
