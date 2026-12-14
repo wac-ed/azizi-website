@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1920,'height':1080}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and errs.append(m.text))
+    pg.goto('http://localhost:8765/search.html'); pg.wait_for_timeout(2500)
+    pg.hover('.home >> nth=1'); pg.wait_for_timeout(600)
+    pg.screenshot(path='/tmp/fig3/s_all.png', full_page=True)
+    # compare + heart + sort menu + more menu
+    pg.click('.home >> nth=0 >> .home__pick'); pg.wait_for_timeout(300)
+    pg.click('.home >> nth=1', position={'x':200,'y':100}, trial=True)
+    pg.click('#srSortBtn'); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/fig3/s_sort.png', clip={'x':1100,'y':300,'width':800,'height':300})
+    pg.click('#srSort button[data-sort="desc"]'); pg.wait_for_timeout(500)
+    prices=pg.eval_on_selector_all('.home .home__price b','e=>e.map(x=>x.textContent)'); print('desc', prices)
+    pg.click('.sr__dd--more > .sr__col'); pg.wait_for_timeout(300); pg.click('.sr__menu .sr__col:has-text("Limited-time offers")'); pg.wait_for_timeout(800)
+    print('offers', pg.inner_text('#srTitle'), pg.eval_on_selector_all('.home','e=>e.length'), pg.url)
+    pg.click('#srView button[data-view="map"]'); pg.wait_for_timeout(800); pg.screenshot(path='/tmp/fig3/s_map.png')
+    pg.goto('http://localhost:8765/search.html?c=all&beds=2'); pg.wait_for_timeout(2000)
+    print('beds2', pg.inner_text('#srSub'), pg.eval_on_selector_all('.home .home__price','e=>e.map(x=>x.textContent).slice(0,3)'))
+    pg.click('.home >> nth=0 >> .pc__btn--solid'); pg.wait_for_load_state(); pg.wait_for_timeout(2500); print('explore ->', pg.url)
+    y=pg.evaluate("document.getElementById('sec-related').getBoundingClientRect().top+scrollY"); pg.evaluate(f"scrollTo(0,{y})"); pg.wait_for_timeout(1200)
+    pg.screenshot(path='/tmp/fig3/p_rel.png')
+    print(errs); b.close()
