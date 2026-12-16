@@ -1,13 +1,13 @@
 /* Property search (filter results): collections, active filters, sort, grid / map, favourites, compare.
    Reads its filters from the address, e.g. search.html?area=Dubai%20South&beds=2&price=1.5M
-   Prototype: sample data from shared.js. */
+   Data: the projects in shared.js. */
 (() => {
   const AZ = window.AZ; if (!AZ) return;
   const { PROJECTS, byId, BOOK_URL, el, aed, bedsText, unitsFor, priceFor } = AZ;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- filters (More Filters, Figma 841:9879) ---------- */
-  const COMM = window.AZ.COMMUNITIES;
+  const COMM = window.AZ.COMMUNITIES.filter(a => PROJECTS.some(p => p.area === a));   // only communities with a project
   const PLANS = [...new Set(PROJECTS.map(p => p.plan).filter(Boolean))];
   const OPTS = {   // single-choice filters: label, options [text, value]
     area: { label: 'Community', opts: COMM.map(a => [a, a]) },
@@ -19,9 +19,9 @@
     emirate: { label: 'Emirate', opts: [['Dubai', 'Dubai'], ['Sharjah', 'Sharjah']] },
   };
   const FLAGS = {   // yes / no filters: label, address key, test
-    waterfront: ['Waterfront', 'wf', p => p.waterfront], golf: ['Golf facing', 'golf', p => p.golf], park: ['Park facing', 'park', p => p.park],
-    metro: ['Metro nearby', 'metro', p => p.metro <= 10], schools: ['Schools nearby', 'schools', p => p.family],
-    limited: ['Limited units left', 'limited', p => p.left < 20], freehold: ['Freehold', 'freehold', p => p.freehold],
+    waterfront: ['Waterfront', 'wf', p => !!p.waterfront], golf: ['Golf facing', 'golf', p => p.golf], park: ['Park facing', 'park', p => p.park],
+    metro: ['Metro nearby', 'metro', p => p.metro != null && p.metro <= 10], schools: ['Schools nearby', 'schools', p => !!p.family],
+    limited: ['Limited units left', 'limited', p => p.left != null && p.left < 20], freehold: ['Freehold', 'freehold', p => p.freehold],
   };
   const COLS = [
     ['all', 'All homes', () => true],
@@ -44,12 +44,12 @@
   let sort = 'featured', view = 'grid';
   const picked = [];
 
-  const yearOf = p => p.handover === 'Ready' ? 0 : +(p.handover.match(/\d{4}/) || [9999])[0];
+  const yearOf = p => p.handover === 'Ready' ? 0 : p.handover ? +(p.handover.match(/\d{4}/) || [9999])[0] : 9999;
   const fits = p => {
     if (fv.area && p.area !== fv.area) return false;
     if (fv.type && p.type.toLowerCase() !== fv.type) return false;
     if (fv.status === 'ready' && p.handover !== 'Ready') return false;
-    if (fv.status === 'offplan' && p.handover === 'Ready') return false;
+    if (fv.status === 'offplan' && (p.handover === 'Ready' || !p.handover)) return false;
     if (fv.handover === 'ready' && p.handover !== 'Ready') return false;
     if (fv.handover && fv.handover !== 'ready' && yearOf(p) > +fv.handover) return false;
     if (fv.plan && p.plan !== fv.plan) return false;
@@ -81,14 +81,14 @@
   /* ---------- header: title, summary, collections (Figma 841:9459, 841:9463) ---------- */
   const titleEl = document.getElementById('srTitle'), subEl = document.getElementById('srSub'), colsEl = document.getElementById('srCols');
   const HEAD = {   // title and line under it for each collection
-    all: ['All Azizi projects', 'Every Azizi community in Dubai, with homes from studios to penthouses.'],
+    all: ['Latest Azizi projects', 'Discover Azizi’s Dubai properties with innovative design and prime locations.'],
     launch: ['Latest Azizi projects', 'Discover Azizi’s Dubai properties with innovative design and prime locations.'],
     best: ['Best-selling Azizi projects', 'The Azizi addresses buyers are choosing most right now.'],
     ready: ['Ready to move in', 'Finished Azizi homes you can move into or rent out today.'],
     investor: ['Investor opportunities', 'Azizi projects picked for rental yield, payment plans and growth.'],
     offer: ['Limited-time offers', 'Azizi projects with a current offer or a special payment plan.'],
   };
-  const TABS = [['all', 'Communities'], ['best', 'Best Sellers'], ['launch', 'New Launches'], ['ready', 'Ready to Move In'], ['investor', 'Investor Opportunities']];
+  const TABS = [['all', 'All'], ['best', 'Best Sellers'], ['launch', 'New Launches'], ['ready', 'Ready to Move In'], ['investor', 'Investor Opportunities']];
   const MORE = [['offer', 'Limited-time offers']];
   const CHEV = '<svg class="sr__chev" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg>';
   function renderHead(list) {
@@ -220,16 +220,16 @@
     hr.append(el('th')); ps.forEach(p => { const th = el('th'), im = el('img'); im.src = p.img; im.alt = ''; th.append(im, p.name); hr.append(th); });
     head.append(hr); t.append(head);
     const body = el('tbody');
-    [['From', p => aed(p.from), p => p.from], ['Status', p => p.status], ['Bedrooms', p => bedsText(p.beds)],
-      ['Size (sq ft)', p => `${p.size[0].toLocaleString('en-US')}–${p.size[1].toLocaleString('en-US')}`], ['Handover', p => p.handover],
-      ['Payment plan', p => p.plan], ['Units left', p => String(p.left)], ['Offer', p => p.offer || '—'], ['Area', p => p.area], ['Metro', p => `${p.metro} min`, p => p.metro]]
+    [['From', p => aed(p.from), p => p.from], ['Status', p => ({ 'New launch': 'Just launched' })[p.status] || p.status || '—'], ['Bedrooms', p => bedsText(p.beds)],
+      ['Size (sq ft)', p => p.size ? `${p.size[0].toLocaleString('en-US')}–${p.size[1].toLocaleString('en-US')}` : 'On request'], ['Handover', p => p.handover || 'On request'],
+      ['Payment plan', p => p.plan || 'On request'], ['Units left', p => p.left != null ? String(p.left) : 'On request'], ['Offer', p => p.offer || '—'], ['Area', p => p.area], ['Metro', p => p.metro != null ? `${p.metro} min` : 'On request', p => p.metro ?? 1e3]]
       .forEach(([lab, fmt, val]) => {
         const tr = el('tr'); tr.append(el('th', null, lab));
         const best = val ? Math.min(...ps.map(val)) : null;
         ps.forEach(p => tr.append(el('td', val && val(p) === best ? 'is-best' : null, fmt(p)))); body.append(tr);
       });
     t.append(body);
-    document.getElementById('cmpBody').replaceChildren(t, el('p', 'homes__sample', 'Sample data for this prototype.'));
+    document.getElementById('cmpBody').replaceChildren(t);
     dialog.showModal();
   });
   document.getElementById('cmpClose').addEventListener('click', () => dialog.close());

@@ -139,3 +139,8 @@ html.ph .mv__links { padding-top: 16px; }
 html.ph .mv__pin { width: 24px; height: 24px; border-radius: 11px; }
 html.ph .sr__map { margin: 22px -18px 0; }
 html.ph .sr__map .mv__note { padding: 0 18px; }
+
+/* v1.43.0: price and property type side by side (Figma 634:10064) */
+.pc .pc__facts { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; }
+.pc .pc__facts .home__price { margin-top: 12px; }
+.pc .home__ptype b { text-transform: none; letter-spacing: .4px; }

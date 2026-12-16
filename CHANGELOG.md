@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.43.0 — Real project data (Figma 634:9021)
+
+- The four projects from the review frames replace all sample data: Azizi Venice (Dubai South), Azizi Vista (Studio City), Azizi Rose (Jebel Ali), Azizi Leily (Al Jaddaf & DHCC), all from AED 1.96M, with Figma photos.
+- Azizi Venice uses its detail-page facts: Studio – 3 BR apartments, 420 – 1,640 sq ft, 60/40, Q4 2027, 46 units left, unit prices and units left per type, 12 min to the metro.
+- Anything the design doesn't give reads "On request"; AI answers, filters, compare and the wishlist only use known facts. Vista, Rose and Leily project pages show the photo, title and facts, then an on-request block.
+- Search list: "Latest Azizi projects" heading and subtitle, "All" tab, property type beside the price on each card.
+- Home: slider shows the four projects; community filter lists only their communities; booking form lists the four projects.
+- Removed every "sample data / prototype" note.
+
 ## v1.42.1 — 2026-12-11 (Hero search bar: no rise-in)
 - The hero search bar no longer fades and rises in after the logo intro; it sits in its final place from the
   first frame. The logo, menu and title intro are unchanged.

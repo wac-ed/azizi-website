@@ -1,30 +1,23 @@
 /* Shared data and building blocks for the results page (ai.html) and the project page (project.html).
-   Prototype data: only Azizi Venice's name, area and starting price come from the design. */
+   Project data: the four projects of the Figma review set (634:9021). */
 window.AZ = (() => {
+  /* v1.43.0: the four projects of the Figma review set (634:9021): name, community, price, property type, photo and
+     "Just launched" as the design gives them. Only Azizi Venice has full details there (its project page); what the
+     design doesn't give for the others is null and reads "On request" — nothing is made up. */
   const PROJECTS = [
-    { id: 'venice', name: 'Azizi Venice', area: 'Dubai South – Azizi Venice', from: 1960000, beds: [0, 3], type: 'Apartment', handover: 'Q4 2027', metro: 12, waterfront: true, family: true, pool: true, img: 'assets/slide-2.webp', real: true },
-    { id: 'harbour', name: 'Harbour Residences', area: 'Meydan – Riviera', from: 1320000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 9, waterfront: true, family: true, pool: true, img: 'assets/slide-3.webp' },
-    { id: 'marina', name: 'Marina Crest', area: 'Palm Jumeirah', from: 1450000, beds: [1, 2], type: 'Apartment', handover: 'Q2 2027', metro: 5, waterfront: true, family: false, pool: true, img: 'assets/slide-4.webp' },
-    { id: 'furjan', name: 'Metro Heights', area: 'Al Furjan', from: 980000, beds: [0, 2], type: 'Apartment', handover: 'Ready', metro: 4, waterfront: false, family: true, pool: true, img: 'assets/category-1.webp' },
-    { id: 'skyline', name: 'Skyline Tower', area: 'Jumeirah Village Circle', from: 1480000, beds: [1, 2], type: 'Apartment', handover: 'Q1 2027', metro: 7, waterfront: false, family: false, pool: true, img: 'assets/category-2.webp' },
-    { id: 'twin', name: 'Twin Peaks Residences', area: 'Dubai Islands', from: 2100000, beds: [2, 4], type: 'Apartment', handover: 'Q3 2028', metro: 14, waterfront: true, family: true, pool: true, img: 'assets/category-3.webp' },
-    { id: 'cloud', name: 'Cloudline Residences', area: 'Al Jaddaf & DHCC', from: 1900000, beds: [1, 3], type: 'Apartment', handover: 'Ready', metro: 6, waterfront: false, family: false, pool: true, img: 'assets/about.webp' },
-    { id: 'spire', name: 'Creek Spire', area: 'Azizi Milan', from: 2650000, beds: [2, 4], type: 'Apartment', handover: 'Q2 2028', metro: 11, waterfront: true, family: true, pool: false, img: 'assets/location-tower.webp' },
+    { id: 'venice', name: 'Azizi Venice', area: 'Dubai South – Azizi Venice', from: 1960000, beds: [0, 3], type: 'Apartment', typeLabel: 'Studio – 3 BR apartments',
+      handover: 'Q4 2027', metro: 12, waterfront: true, family: true, pool: true, img: 'assets/pj-venice.webp', real: true,
+      status: 'New launch', launch: true, left: 46, size: [420, 1640], plan: '60/40',
+      units: [[0, 1960000, 420, 14], [1, 2200000, 760, 15], [2, 2460000, 1160, 10], [3, 2750000, 1640, 6]] },
+    { id: 'vista', name: 'Azizi Vista', area: 'Studio City', from: 1960000, beds: null, type: 'Villa', typeLabel: 'Villas and townhouses',
+      img: 'assets/pj-vista.webp', real: true },
+    { id: 'rose', name: 'Azizi Rose', area: 'Jebel Ali', from: 1960000, beds: [0, 1], type: 'Apartment', typeLabel: 'Studio & 1 Bedroom',
+      img: 'assets/pj-rose.webp', real: true, status: 'New launch', launch: true, units: [[0, 1960000], [1, null]] },
+    { id: 'leily', name: 'Azizi Leily', area: 'Al Jaddaf & DHCC', from: 1960000, beds: null, type: 'Villa', typeLabel: 'Villas and townhouses',
+      img: 'assets/pj-leily.webp', real: true, status: 'New launch', launch: true },
   ];
-  /* listing extras for the search page: status, units left, sizes (sq ft), payment plan, offers (sample data) */
-  const LISTING = {
-    venice:  { status: 'Best seller', left: 46, size: [410, 1650], plan: '60/40', offer: 'Pay 1% a month until handover', best: true },
-    harbour: { status: 'Ready to move', left: 9, size: [720, 1880], plan: '100% on transfer', investor: true },
-    marina:  { status: 'New launch', left: 112, size: [690, 1240], plan: '70/30', launch: true },
-    furjan:  { status: 'Ready to move', left: 14, size: [400, 1180], plan: '100% on transfer', offer: 'DLD fee waived this month', investor: true },
-    skyline: { status: 'Now selling', left: 37, size: [700, 1210], plan: '60/40', best: true },
-    twin:    { status: 'New launch', left: 128, size: [1150, 2600], plan: '50/50 post-handover', launch: true, investor: true },
-    cloud:   { status: 'Best seller', left: 6, size: [760, 1900], plan: '100% on transfer', best: true },
-    spire:   { status: 'New launch', left: 96, size: [1120, 2450], plan: '60/40', launch: true, offer: '4% DLD paid by Azizi' },
-  };
-  /* views and buying extras for the listing page's More Filters (sample data); every project is a Dubai freehold */
-  const EXTRAS = { venice: { park: true }, furjan: { park: true }, skyline: { golf: true, park: true }, twin: { park: true }, spire: { golf: true } };
-  PROJECTS.forEach(p => Object.assign(p, { emirate: 'Dubai', freehold: true, golf: false, park: false }, LISTING[p.id] || {}, EXTRAS[p.id] || {}));
+  PROJECTS.forEach(p => Object.assign(p, Object.assign({ handover: null, metro: null, waterfront: null, family: null, pool: null,
+    left: null, size: null, plan: null, status: null, emirate: 'Dubai', freehold: true, golf: false, park: false }, p)));
   /* the reference list of communities (the home page's Location section, plus the Burj Azizi landmark on Sheikh Zayed Road),
      used by every filter, search and map */
   const COMMUNITIES = ['Al Furjan', 'Um Fanain', 'Jebel Ali', 'Palm Jumeirah', 'Meydan – Riviera', 'Jumeirah Village Circle', 'Azizi Milan',
@@ -34,22 +27,28 @@ window.AZ = (() => {
   const DLD = 0.04;
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const aed = n => n >= 1e6 ? `AED ${(+(n / 1e6).toFixed(2))}M` : `AED ${Math.round(n / 1e3)}K`;
-  const full = n => `AED ${Math.round(n).toLocaleString('en-US')}`;
-  const bedsText = ([a, b]) => `${a === 0 ? 'Studio' : a}${b > a ? `–${b}` : ''} BR`;
+  const ON = 'On request';
+  const aed = n => n == null ? ON : n >= 1e6 ? `AED ${(+(n / 1e6).toFixed(2))}M` : `AED ${Math.round(n / 1e3)}K`;
+  const full = n => n == null ? ON : `AED ${Math.round(n).toLocaleString('en-US')}`;
+  const bedsText = b => !b ? ON : `${b[0] === 0 ? 'Studio' : b[0]}${b[1] > b[0] ? `–${b[1]}` : ''} BR`;
+  const bedsFit = (p, n) => n != null && !!p.beds && n >= p.beds[0] && n <= p.beds[1];
+  const hoText = p => p.handover === 'Ready' ? 'Ready to move' : p.handover ? `Handover ${p.handover}` : `Handover ${ON.toLowerCase()}`;
+  const metroText = p => p.metro != null ? `${p.metro} min to metro` : `Metro time ${ON.toLowerCase()}`;
+  const typeText = p => p.typeLabel || `${p.type}s`;
 
-  /* sample unit prices: each extra bedroom adds about 12% to the starting price */
+  /* unit types: as the design lists them (Azizi Venice); with no unit list, one line "from" the project's price */
   function unitsFor(p) {
-    const out = []; let price = p.from;
-    for (let b = p.beds[0]; b <= p.beds[1]; b++) { out.push({ beds: b, label: b === 0 ? 'Studio' : `${b} BR`, price: Math.round(price / 1e4) * 1e4 }); price *= 1.12; }
-    return out;
+    /* a unit with no price in the design counts from the project's starting price and reads "price on request" */
+    if (p.units) return p.units.map(([b, price, size, left]) => ({ beds: b, label: b === 0 ? 'Studio' : `${b} BR`, price: price == null ? p.from : price,
+      onReq: price == null, size: size || null, left: left == null ? null : left }));
+    return [{ beds: null, label: p.typeLabel || `${p.type}s`, price: p.from, size: null, left: null }];
   }
   function priceFor(p, beds) {
     const u = beds == null ? null : unitsFor(p).find(x => x.beds === beds);
     return u ? u.price : p.from;
   }
-  /* sample payment plans; real plans vary by project and unit */
-  const plansFor = p => p.handover === 'Ready'
+  /* payment plans: Azizi Venice's from the design; none shown where the design gives none */
+  const plansFor = p => !p.handover ? [] : p.handover === 'Ready'
     ? [{ name: 'Pay on transfer', note: 'Ready home — pay the balance when ownership transfers, in cash or with a mortgage.',
          steps: [['Deposit when you sign', 10, 'At signing'], ['Balance on transfer', 90, 'Within about 30 days']] }]
     : [{ name: '60 / 40', note: 'Pay 60% while it’s being built and 40% when you get the keys.',
@@ -66,7 +65,7 @@ window.AZ = (() => {
     const c = el('div', 'hp__chips');
     units.forEach((x, i) => {
       const b = el('button', 'hp__chip'); b.type = 'button';
-      b.append(x.label, el('small', null, `from ${aed(x.price)}`));
+      b.append(x.label, el('small', null, x.onReq ? 'price on request' : `from ${aed(x.price)}`));
       b.setAttribute('aria-pressed', String(i === st.unit));
       b.addEventListener('click', () => { st.unit = i; redraw(); });
       c.append(b);
@@ -83,15 +82,17 @@ window.AZ = (() => {
       out.push(w);
     }
     const facts = el('table', 'hp__facts'); const tb = el('tbody');
-    [['Area', p.area], ['Type', `${p.type}s`], ['Bedrooms', bedsText(p.beds)], ['Starting price', aed(p.from)],
-     ['Handover', p.handover === 'Ready' ? 'Ready to move' : p.handover], ['Metro', `${p.metro} min to the nearest station`],
-     ['Waterfront', p.waterfront ? 'Yes' : 'No'], ['Schools nearby', p.family ? 'Within 10 minutes' : '—'], ['Residents’ pool', p.pool ? 'Yes' : '—']]
+    const yn = (v, yes) => v == null ? ON : v ? yes : 'No';
+    [['Area', shortArea(p.area)], ['Type', typeText(p)], ['Bedrooms', bedsText(p.beds)], ['Starting price', aed(p.from)],
+     ['Handover', p.handover === 'Ready' ? 'Ready to move' : p.handover || ON], ['Metro', p.metro != null ? `${p.metro} min to the nearest station` : ON],
+     ['Waterfront', yn(p.waterfront, 'Yes')], ['Schools nearby', yn(p.family, 'Within 10 minutes')], ['Residents’ pool', yn(p.pool, 'Yes')]]
       .forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', null, k), el('td', null, v)); tb.append(tr); });
     facts.append(tb); out.push(facts);
     return out;
   }
 
   function plan(p, st, redraw) {
+    if (!plansFor(p).length) return [el('p', 'hp__note', `Payment plans for ${p.name} are shared on request — register interest and an advisor will send them.`)];
     const out = [unitChips(p, st, redraw)];
     const u = unitOf(p, st);
     const options = plansFor(p);
@@ -124,11 +125,12 @@ window.AZ = (() => {
     });
     const tot = el('tr', 'plan__total'); tot.append(el('td'), el('td', null, 'Total including DLD fee'), el('td'), el('td', 'plan__amt', full(u.price + fee))); tb.append(tot);
     tbl.append(tb); out.push(tbl);
-    out.push(el('p', 'hp__fine', 'Sample plans and unit prices — actual plans vary by project and unit. Agency, trustee and admin fees are not included.'));
+    out.push(el('p', 'hp__fine', 'Agency, trustee and admin fees are not included.'));
     return out;
   }
 
   function invest(p, st, redraw, focusSel) {
+    if (!p.handover) return [el('p', 'hp__note', `Investment details for ${p.name} are shared on request — register interest and an advisor will send them.`)];
     const out = [unitChips(p, st, redraw)];
     const u = unitOf(p, st);
     st.yieldPct = st.yieldPct || 7;
@@ -149,7 +151,7 @@ window.AZ = (() => {
     g.append(
       way(!ready, 'Potential for Capital Growth', ready ? 'Already built, so you buy at today’s finished-home price.' : `Bought before it’s finished, the home can rise in value by handover in ${p.handover} — while you pay in stages.`),
       way(ready, 'Rent from day one', ready ? 'Already handed over, so it can be let straight away.' : `Not yet — rent starts after handover in ${p.handover}.`),
-      way(p.waterfront || p.metro <= 6, 'Holiday-home rental', p.waterfront || p.metro <= 6 ? `${p.waterfront ? 'Waterfront' : 'Central'}, ${p.metro} min to metro — good short-stay appeal.` : 'Further from the water and metro — better suited to yearly lets.'),
+      way(p.waterfront || p.metro <= 6, 'Holiday-home rental', p.waterfront || p.metro <= 6 ? `${p.waterfront ? 'Waterfront' : 'Central'}, ${metroText(p)} — good short-stay appeal.` : 'Further from the water and metro — better suited to yearly lets.'),
       way(golden, 'Golden Visa', golden ? 'This unit is AED 2M or more, so it can qualify.' : 'Below AED 2M; combining properties can count.'),
     );
     ways.append(g); out.push(ways);
@@ -176,7 +178,7 @@ window.AZ = (() => {
     const mk = (type, name, ac) => { const i = el('input'); i.type = type; i.name = name; i.required = true; if (ac) i.autocomplete = ac; return i; };
     const name = mk('text', 'name', 'name'), phone = mk('tel', 'phone', 'tel'), email = mk('email', 'email', 'email');
     const unit = el('select'); unit.name = 'unit';
-    unitsFor(p).forEach((u, i) => { const o = el('option', null, `${u.label} · from ${aed(u.price)}`); o.value = u.label; if (i === (unitIdx || 0)) o.selected = true; unit.append(o); });
+    unitsFor(p).forEach((u, i) => { const o = el('option', null, u.onReq ? `${u.label} · price on request` : `${u.label} · from ${aed(u.price)}`); o.value = u.label; if (i === (unitIdx || 0)) o.selected = true; unit.append(o); });
     const how = el('div', 'ri__how');
     ['WhatsApp', 'Call', 'Email'].forEach((m, i) => {
       const l = el('label', 'ri__radio'); const r = el('input'); r.type = 'radio'; r.name = 'contact'; r.value = m; if (!i) r.checked = true;
@@ -198,7 +200,7 @@ window.AZ = (() => {
       const first = name.value.trim().split(/\s+/)[0];
       const done = el('div', 'ri__done');
       done.append(el('p', 'ri__title grad-text grad-brown', `Thank you, ${first}.`),
-        el('p', 'ri__sub', `An Azizi advisor would contact you by ${({ WhatsApp: 'WhatsApp', Call: 'phone', Email: 'email' })[how.querySelector('input:checked').value]} about a ${unit.value} at ${p.name}.`),
+        el('p', 'ri__sub', `An Azizi advisor would contact you by ${({ WhatsApp: 'WhatsApp', Call: 'phone', Email: 'email' })[how.querySelector('input:checked').value]} about ${/^(Studio|\d)/.test(unit.value) ? 'a ' : ''}${unit.value} at ${p.name}.`),
         el('p', 'hp__fine', 'Prototype — this form isn’t connected, so nothing was sent.'));
       const ok = el('button', 'hp__btn', 'Done'); ok.type = 'button'; ok.addEventListener('click', () => dlg.close());
       done.append(ok);
@@ -235,7 +237,9 @@ window.AZ = (() => {
     if (o.open) { nm.classList.add('is-clickable'); nm.addEventListener('click', o.open); }
     const price = el('p', 'home__price');
     price.append(`${o.lead || `${p.type}s from`} `, el('b', null, aed(o.price != null ? o.price : p.from)));
-    body.append(el('p', 'home__area', shortArea(p.area)), nm, price);
+    const row = el('div', 'pc__facts'); row.append(price);   // v1.43.0 (Figma 634:10064): price, and property type beside it
+    if (p.typeLabel) { const ty = el('p', 'home__price home__ptype'); ty.append('Property type ', el('b', null, p.typeLabel)); row.append(ty); }
+    body.append(el('p', 'home__area', shortArea(p.area)), nm, row);
     const acts = el('div', 'pc__acts');
     const reg = el('button', 'pc__btn', 'Register interest'); reg.type = 'button';
     reg.addEventListener('click', () => (o.register || (() => registerInterest(p, o.unit || 0)))());
@@ -301,5 +305,5 @@ window.AZ = (() => {
     return box;
   }
 
-  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest, homeCard, shortArea, mapView };
+  return { PROJECTS, COMMUNITIES, byId, BOOK_URL, DLD, ON, el, aed, full, bedsText, bedsFit, hoText, metroText, typeText, unitsFor, priceFor, plansFor, sections: { overview, plan, invest }, registerInterest, homeCard, shortArea, mapView };
 })();

@@ -46,7 +46,7 @@
   });
   window.addEventListener('storage', e => { if (e.key === KEY) { list = read(); subs.forEach(f => f()); } });
 
-  /* a shared link: index.html?wl=furjan.2,marina.1 */
+  /* a shared link: index.html?wl=venice.2,rose.0 */
   let openFromLink = false;
   try {
     const q = new URLSearchParams(location.search).get('wl');
@@ -240,7 +240,7 @@
       const txt = el('div', 'wl__txt');
       const price = el('p', 'wl__price'); price.append(`${u.label} from `, el('b', null, aed(u.price)));
       txt.append(el('p', 'wl__area', p.area), el('p', 'wl__name', p.name), price,
-        el('p', 'wl__facts', `${p.handover === 'Ready' ? 'Ready to move' : `Handover ${p.handover}`} · ${p.metro} min to metro`));
+        el('p', 'wl__facts', [p.handover ? AZ.hoText(p) : (p.typeLabel || `${p.type}s`), p.metro != null ? AZ.metroText(p) : null].filter(Boolean).join(' · ')));
       const links = el('div', 'wl__links');
       const v = el('button', 'wl__link', 'View details'); v.type = 'button'; v.addEventListener('click', () => goProject(p.id, item.unit));
       const r = el('button', 'wl__link wl__link--rm', 'Remove'); r.type = 'button';
@@ -312,12 +312,12 @@
     const rows = [
       ['Your pick', ({ u }) => `${u.label} · ${aed(u.price)}`, 'min', ({ u }) => u.price],
       ['Bedrooms', ({ p }) => AZ.bedsText(p.beds)],
-      ['Handover', ({ p }) => p.handover],
-      ['Metro', ({ p }) => `${p.metro} min`, 'min', ({ p }) => p.metro],
+      ['Handover', ({ p }) => p.handover || 'On request'],
+      ['Metro', ({ p }) => p.metro != null ? `${p.metro} min` : 'On request', 'min', ({ p }) => p.metro ?? 1e3],
       ['Area', ({ p }) => p.area],
-      ['Waterfront', ({ p }) => p.waterfront ? 'Yes' : '—'],
-      ['Schools nearby', ({ p }) => p.family ? 'Within 10 min' : '—'],
-      ['Pool', ({ p }) => p.pool ? 'Yes' : '—'],
+      ['Waterfront', ({ p }) => p.waterfront == null ? 'On request' : p.waterfront ? 'Yes' : '—'],
+      ['Schools nearby', ({ p }) => p.family == null ? 'On request' : p.family ? 'Within 10 min' : '—'],
+      ['Pool', ({ p }) => p.pool == null ? 'On request' : p.pool ? 'Yes' : '—'],
     ];
     const tb = el('tbody');
     rows.forEach(([label, fmt, best, val]) => {
@@ -327,7 +327,7 @@
       tb.append(tr);
     });
     t.append(tb);
-    const bodyEl = el('div', 'cmp__body'); bodyEl.append(t, el('p', 'homes__sample', 'Sample data for this prototype.'));
+    const bodyEl = el('div', 'cmp__body'); bodyEl.append(t);
     cmpDlg.replaceChildren(head, bodyEl);
     cmpDlg.showModal();
   }

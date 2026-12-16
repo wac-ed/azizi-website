@@ -1,10 +1,10 @@
 /* Ask Azizi — one assistant, one conversation.
    - kind(q): is this a search (find / refine homes), a question to answer, or a request for a person?
-   - reply(q, ctx): the answer as DOM (text + cards), from the same sample data the search uses.
+   - reply(q, ctx): the answer as DOM (text + cards), from the same project data the search uses.
    - One conversation memory shared by every page (localStorage, carried in window.name when blocked).
    - On pages other than the results page: an "Ask Azizi" button that opens the same conversation in a
      panel (side panel on desktop, full-screen sheet on phones), and on phones a WhatsApp · Call · Ask bar.
-   Prototype: answers are written from sample data; nothing is sent anywhere. */
+   Prototype: answers are written from the project data; nothing is sent anywhere. */
 (() => {
   const AZ = window.AZ;
   if (!AZ) return;
@@ -74,8 +74,6 @@
     if (beds != null) { const i = us.findIndex(u => u.beds === beds); if (i >= 0) return i; }
     return Math.min(fallback || 0, us.length - 1);
   };
-  // sample availability, stable per home and type
-  const unitsLeft = (p, i) => { let h = 0; for (const c of p.id + i) h = (h * 31 + c.charCodeAt(0)) % 997; return 4 + (h % 19); };
   const wishIds = () => (window.AZWish ? window.AZWish.list().map(x => x.id) : []);
 
   /* a small home matcher for searches typed into the panel (the results page has the full one) */
@@ -88,9 +86,9 @@
     f.area = areas.find(a => s.includes(lc(a))) || null;
     f.ready = /ready|move in now/.test(s); f.water = /waterfront|beach|by the water/.test(s);
     f.metro = /metro/.test(s); f.family = /famil|school|kids/.test(s);
-    return PROJECTS.filter(p => (f.beds == null || (f.beds >= p.beds[0] && f.beds <= p.beds[1])) &&
+    return PROJECTS.filter(p => (f.beds == null || AZ.bedsFit(p, f.beds)) &&
       (!f.max || AZ.priceFor(p, f.beds) <= f.max) && (!f.area || p.area === f.area) && (!f.ready || p.handover === 'Ready') &&
-      (!f.water || p.waterfront) && (!f.metro || p.metro <= 10) && (!f.family || p.family))
+      (!f.water || p.waterfront) && (!f.metro || (p.metro != null && p.metro <= 10)) && (!f.family || p.family))
       .sort((a, b) => AZ.priceFor(a, f.beds) - AZ.priceFor(b, f.beds));
   }
 
@@ -115,7 +113,7 @@
       const t = el('div');
       const u = beds != null ? unitsFor(p).find(x => x.beds === beds) : null;
       t.append(el('p', 'aza-home__area', p.area), el('p', 'aza-home__name', p.name),
-        el('p', 'aza-home__price', `${u ? u.label : 'From'} ${u ? 'from ' : ''}${aed(u ? u.price : p.from)} · ${p.handover === 'Ready' ? 'Ready' : p.handover}`));
+        el('p', 'aza-home__price', `${u ? u.label : 'From'} ${u ? 'from ' : ''}${aed(u ? u.price : p.from)} · ${p.handover === 'Ready' ? 'Ready' : p.handover || AZ.typeText(p)}`));
       const v = btn('aza-link', 'View', () => openProject(p.id, u ? unitsFor(p).indexOf(u) : 0));
       r.append(im, t, v); c.append(r);
     });
@@ -213,7 +211,7 @@
     } else if (k === 'search') {
       const list = matchHomes(q);
       if (list.length) { say(`I found ${list.length} ${list.length === 1 ? 'home' : 'homes'} that fit. The closest ${Math.min(3, list.length) === 1 ? 'is' : 'are'}:`); out.append(homesCard(list, q, beds)); ask(`Found ${list.length} homes: ${list.slice(0, 3).map(x => x.name).join(', ')}.`); }
-      else { say('Nothing matches all of that in our sample listings. Try a higher budget, another area, or fewer must-haves.'); ask('No homes matched.'); }
+      else { say('Nothing matches all of that in our current projects. Try a higher budget, another area, or fewer must-haves.'); ask('No homes matched.'); }
     } else if (/^(hi|hello|hey|good (morning|evening|afternoon))\b/.test(s)) {
       say('Hello. I can find homes, explain prices and payment plans, check availability, answer visa and investment questions, or connect you with an advisor. What would you like to know?');
       ask('Greeted.');
@@ -224,8 +222,8 @@
       if (ids.length < 2) { say('Save at least two homes with the heart, and I’ll help you choose between them.'); ask('Asked to save homes first.'); }
       else {
         const ps = ids.map(id => byId[id]).filter(Boolean);
-        const cheapest = ps.slice().sort((a, b) => a.from - b.from)[0], closest = ps.slice().sort((a, b) => a.metro - b.metro)[0], ready = ps.find(x => x.handover === 'Ready');
-        say(`You’ve saved ${ps.length} homes. `, B(cheapest.name), ` is the most affordable (from ${aed(cheapest.from)}); `, B(closest.name), ` is closest to the metro (${closest.metro} min)`, ready ? `; ` : '.', ready ? B(ready.name) : '', ready ? ' is ready to move into now.' : '');
+        const cheapest = ps.slice().sort((a, b) => a.from - b.from)[0], closest = ps.filter(x => x.metro != null).sort((a, b) => a.metro - b.metro)[0], ready = ps.find(x => x.handover === 'Ready');
+        say(`You’ve saved ${ps.length} homes. `, B(cheapest.name), ` is the most affordable (from ${aed(cheapest.from)})`, ...(closest ? ['; ', B(closest.name), ` is closest to the metro (${closest.metro} min)`] : []), ready ? `; ` : '.', ready ? B(ready.name) : '', ready ? ' is ready to move into now.' : '');
         say('If you’ll live there, the metro and handover usually matter most; for renting out, the lower price often earns the better return.');
         out.append(homesCard(ps, '', null));
         if (window.AZWish) out.append(btn('aza-more', 'Open my wishlist to compare →', () => window.AZWish.open()));
@@ -249,28 +247,32 @@
       ask(p ? `Explained Golden Visa eligibility for ${p.name}.` : 'Explained Golden Visa eligibility.');
     } else if (/payment plan|instal|pay\b|60 ?\/ ?40|how do i pay|down ?payment|booking amount/.test(s)) {
       const plan = plansFor(p)[0], u = unitsFor(p)[i];
+      if (!plan) {
+        say(`Payment plans for ${p.name} are shared on request — register interest and an advisor will send them.`);
+        ask(`Payment plans for ${p.name}: on request.`);
+      } else {
       say(p.handover === 'Ready' ? `${p.name} is ready, so you pay a deposit when you sign and the balance on transfer.` : `${p.name} uses a `, p.handover === 'Ready' ? '' : B(plan.name), p.handover === 'Ready' ? '' : ` plan: ${plan.note.charAt(0).toLowerCase() + plan.note.slice(1)}`);
       say(`For a ${u.label} from ${aed(u.price)}, you’d pay about `, B(full(u.price * (plan.steps[0][1] + 4) / 100)), ' to secure it, including the 4% registration fee.');
       out.append(planCard(p, i));
       ask(`Explained the ${plan.name} plan for ${u.label} at ${p.name}.`);
+      }
     } else if (/units? (left|available|remaining)|availab|how many units|sold out|still available/.test(s)) {
       const us = unitsFor(p);
       say(`Here’s what’s available at ${p.name} right now:`);
-      out.append(factsCard(us.map((u, n) => [u.label, `${unitsLeft(p, n)} left · from ${aed(u.price)}`])));
-      say(el('small', 'aza-fine', 'Sample availability for this prototype — the live site reads it from Salesforce.'));
+      out.append(factsCard(us.map(u => [u.label, [u.left != null ? `${u.left} left` : 'Availability on request', u.onReq ? 'price on request' : `from ${aed(u.price)}`].join(' · ')])));
       ask(`Shared availability at ${p.name}.`);
     } else if (/handover|hand over|completion|complete|when.*ready|ready.*when|move in/.test(s)) {
-      say(...(p.handover === 'Ready' ? [`${p.name} is `, B('ready now'), ' — you could move in or rent it out once ownership transfers.'] : [`${p.name} is scheduled for handover in `, B(p.handover), '. You pay in stages until then, and rent can start after handover.']));
-      ask(`Handover for ${p.name}: ${p.handover}.`);
+      say(...(p.handover === 'Ready' ? [`${p.name} is `, B('ready now'), ' — you could move in or rent it out once ownership transfers.'] : p.handover ? [`${p.name} is scheduled for handover in `, B(p.handover), '. You pay in stages until then, and rent can start after handover.'] : [`The handover date for ${p.name} is shared on request — an advisor can confirm it.`]));
+      ask(`Handover for ${p.name}: ${p.handover || 'on request'}.`);
     } else if (/rent|rental|yield|roi|return|invest|income|payback/.test(s)) {
       const u = unitsFor(p)[i], annual = u.price * 0.07;
       say(`At a 7% rental return (around the recent Dubai apartment average), a ${u.label} at ${p.name} from ${aed(u.price)} could earn about `, B(full(annual)), ` a year — about ${full(annual / 12)} a month — and earn back its price in roughly `, B(`${(100 / 7).toFixed(1)} years`), '.');
-      if (p.handover !== 'Ready') say(`Rent starts after handover in ${p.handover}; until then the value can rise while you pay in stages.`);
+      if (p.handover && p.handover !== 'Ready') say(`Rent starts after handover in ${p.handover}; until then the value can rise while you pay in stages.`);
       say(el('small', 'aza-fine', 'Estimate only, before service charges and empty months — not financial advice.'));
       ask(`Estimated rental income for ${u.label} at ${p.name}.`);
     } else if (/price|cost|how much|starting|cheapest/.test(s)) {
       say(`${p.name} starts from `, B(aed(p.from)), '. By type:');
-      out.append(factsCard(unitsFor(p).map(u => [u.label, `from ${aed(u.price)}`])));
+      out.append(factsCard(unitsFor(p).map(u => [u.label, u.onReq ? 'price on request' : `from ${aed(u.price)}`])));
       ask(`Shared prices at ${p.name}.`);
     } else if (/service charge|maintenance fee|community fee/.test(s)) {
       say('Service charges are set yearly by the Dubai Land Department’s RERA index for each building. For new apartments they’re commonly in the region of ', B('AED 12–25 per sq ft a year'), p ? `; an advisor can give you the exact figure for ${p.name}.` : '.');
@@ -284,7 +286,7 @@
       say('An advisor can introduce you to partner banks and work out what you could borrow.');
       ask('Explained mortgages.');
     } else if (p) {
-      say(`${p.name} is in ${p.area}: ${bedsText(p.beds)} ${p.type.toLowerCase()}s from `, B(aed(p.from)), `, ${p.handover === 'Ready' ? 'ready to move in' : `handover ${p.handover}`}, ${p.metro} minutes from the metro${p.waterfront ? ', by the water' : ''}${p.pool ? ', with a residents’ pool' : ''}.`);
+      say(`${p.name} is in ${p.area}: homes from `, B(aed(p.from)), ` (${p.typeLabel || `${bedsText(p.beds)} ${p.type.toLowerCase()}s`})` + [p.handover === 'Ready' ? ', ready to move in' : p.handover ? `, handover ${p.handover}` : '', p.metro != null ? `, ${p.metro} minutes from the metro` : '', p.waterfront ? ', by the water' : '', p.pool ? ', with a residents’ pool' : ''].join('') + '.');
       say('I can explain its payment plan, check availability, estimate rental income, or connect you with an advisor.');
       ask(`Summarised ${p.name}.`);
     } else {

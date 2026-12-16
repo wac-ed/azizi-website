@@ -18,6 +18,7 @@
   const ready = p.handover === 'Ready';
   const area = shortArea(p.area);
   const isSouth = /Dubai South/.test(p.area);
+  const detailed = !!p.handover;   // v1.43.0: only projects whose details the design gives (Azizi Venice) get the full page
 
   const goBack = () => {
     if (data && data.backUrl) { window.location.href = data.backUrl; return; }
@@ -42,7 +43,7 @@
   const uline = (text, on) => { const b = btn('pd__uline', text, on); return b; };
   const fmtSize = n => `${n.toLocaleString('en')} sq ft`;
 
-  const COMMUNITY = {   // the reference communities (home page Location section); sample copy
+  const COMMUNITY = {   // the reference communities (home page Location section)
     'Um Fanain': 'A new waterfront community on the edge of Dubai, planned around open green space, family homes and easy road links to the city.',
     'Dubai South – Azizi Venice': 'A planned city around Al Maktoum International Airport and the Expo City district, with new schools, parks and a growing business hub.',
     'Meydan – Riviera': 'A lagoon-side district in Mohammed Bin Rashid City, next to Meydan, with crystal lagoons, a retail boulevard and quick access to Downtown.',
@@ -57,19 +58,15 @@
     'Sheikh Zayed Road': 'Dubai\'s main artery, lined with towers from the Museum of the Future to Business Bay; home to Burj Azizi, planned as the world\'s second-tallest building.',
     'Dubai Sports City': 'A community built around stadiums, academies and a championship golf course, with parks, schools and good value homes.',
   };
-  const SIZE = [420, 760, 1180, 1640, 2380];           // sample sizes, sq ft, by bedrooms
-  /* units left by type (sample): the project's total spread across its unit types */
-  const leftTotal = p.left || 40;
-  const SHARE = [0.3, 0.33, 0.22, 0.15, 0.1];
-  const left = units.map((u, i) => Math.max(1, Math.round(leftTotal * SHARE[i] / SHARE.slice(0, units.length).reduce((a, b) => a + b, 0))));
-  const leftText = `${leftTotal} units left`;
-  const intro = `${p.name} brings ${p.type.toLowerCase()} living to ${area}, with ${bedsText(p.beds).replace(' BR', '-bedroom')} homes${p.waterfront ? ' by the water' : ''}, ${p.metro} minutes from the metro${p.pool ? ' and a residents’ pool' : ''}. ${ready ? 'It is ready to move into today.' : `Handover is scheduled for ${p.handover}.`}`;
+  /* sizes and units left per type come from the unit list (Azizi Venice, as in the design) */
+  const leftText = p.left ? `${p.left} units left` : '';
+  const intro = detailed ? `${p.name} brings ${p.type.toLowerCase()} living to ${area}, with ${bedsText(p.beds).replace(' BR', '-bedroom')} homes${p.waterfront ? ' by the water' : ''}${p.metro != null ? `, ${p.metro} minutes from the metro` : ''}${p.pool ? ' and a residents’ pool' : ''}. ${ready ? 'It is ready to move into today.' : `Handover is scheduled for ${p.handover}.`}` : '';
 
   const page = document.getElementById('pjPage');
 
   /* 1 · hero photo, with share and wishlist */
   const hero = el('section', 'pd__hero');
-  hero.append(img(p.real ? 'assets/pj-hero.webp' : p.img, p.name, 'pd__heroImg'));
+  hero.append(img(p.id === 'venice' ? 'assets/pj-hero.webp' : p.img, p.name, 'pd__heroImg'));
   hero.querySelector('img').loading = 'eager';
   const heroActs = el('div', 'pj__actions pd__heroActs');            // read by the wishlist (heart) and Ask Azizi (context)
   heroActs.dataset.id = p.id; heroActs.dataset.unit = String(st.unit);
@@ -93,9 +90,9 @@
   /* 3 · title + price + actions */
   const title = el('div', 'pd__title');
   const tl = el('div', 'pd__titleText');
-  tl.append(el('h1', 'pd__name', p.name), el('p', 'pd__loc', `${area}, Dubai · ${p.metro} min to the metro`));
+  tl.append(el('h1', 'pd__name', p.name), el('p', 'pd__loc', p.metro != null ? `${area}, Dubai · ${p.metro} min to the metro` : `${area}, Dubai`));
   const tr = el('div', 'pd__titleSide');
-  const price = el('div', 'pd__price'); price.append(el('p', 'pd__from', `From, ${aed(p.from)}`), el('p', 'pd__left', leftText));
+  const price = el('div', 'pd__price'); price.append(el('p', 'pd__from', `From, ${aed(p.from)}`)); if (leftText) price.append(el('p', 'pd__left', leftText));
   const acts = el('div', 'pd__btns');
   acts.append(link('pd__btn', 'Book a consultation', BOOK_URL), btn('pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
   tr.append(price, acts);
@@ -103,10 +100,10 @@
 
   /* 4 · key facts */
   const facts = el('dl', 'pd__facts');
-  [['pj-ic-units.svg', 'Unit types', `${bedsText(p.beds).replace('–', ' – ')} ${p.type.toLowerCase()}s`],
-   ['pj-ic-sizes.svg', 'Sizes', `${SIZE[p.beds[0]].toLocaleString('en')} – ${fmtSize(SIZE[p.beds[1]])}`],
-   ['pj-ic-plan.svg', 'Payment plan', p.plan || (ready ? '100% on transfer' : '60/40'), () => { setTab('plan'); renderMoney(); jump('sec-money'); }],
-   ['pj-ic-handover.svg', 'Handover', ready ? 'Ready now' : p.handover]]
+  [['pj-ic-units.svg', 'Unit types', p.typeLabel || `${bedsText(p.beds).replace('–', ' – ')} ${p.type.toLowerCase()}s`],
+   ['pj-ic-sizes.svg', 'Sizes', p.size ? `${p.size[0].toLocaleString('en')} – ${fmtSize(p.size[1])}` : 'On request'],
+   ['pj-ic-plan.svg', 'Payment plan', p.plan || 'On request', p.plan ? () => { setTab('plan'); renderMoney(); jump('sec-money'); } : null],
+   ['pj-ic-handover.svg', 'Handover', ready ? 'Ready now' : p.handover || 'On request']]
     .forEach(([ic, k, v, on], i) => {
       if (i) facts.append(el('span', 'pd__factRule'));
       const d = el('div', 'pd__fact'); d.append(img(`assets/${ic}`, '', 'pd__factIc'));
@@ -183,7 +180,7 @@
     const r = el('tr');
     const c = el('td', 'pd__tdLink');
     c.append(uline('See payment plan', () => { st.unit = i; setTab('plan'); renderMoney(); jump('sec-money'); }));
-    r.append(el('td', null, `${u.label}${u.beds ? ' apartment' : ''}`), el('td', null, fmtSize(SIZE[u.beds])), el('td', null, aed(u.price)), el('td', null, `${left[i]} Left`), c);
+    r.append(el('td', null, `${u.label}${u.beds ? ' apartment' : ''}`), el('td', null, u.size ? fmtSize(u.size) : '—'), el('td', null, u.onReq ? 'On request' : aed(u.price)), el('td', null, u.left != null ? `${u.left} Left` : '—'), c);
     utb.append(r);
   });
   ut.append(utb);
@@ -293,7 +290,7 @@
   /* 15 · summary bar, fixed to the bottom once the title has scrolled away */
   const bar = el('div', 'pj__bar'); bar.setAttribute('aria-label', `${p.name} summary`);
   const bi = el('div', 'pj__barInfo');
-  bi.append(el('p', 'pj__barName', p.name), el('p', 'pj__barMeta', `From ${aed(p.from)}  ·  ${leftText}`));
+  bi.append(el('p', 'pj__barName', p.name), el('p', 'pj__barMeta', leftText ? `From ${aed(p.from)}  ·  ${leftText}` : `From ${aed(p.from)}`));
   const ba = el('div', 'pj__barActs');
   ba.append(link('pd__visit', 'Book a visit', BOOK_URL), link('hp__btn pd__btn pj__barBook', 'Video call', BOOK_URL),
     btn('hp__btn hp__btn--solid pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, st.unit)));
@@ -336,8 +333,15 @@
     window.addEventListener('resize', clamp); im.addEventListener('load', clamp);
   }
 
-  const parts = [hero, crumbs, title, facts, wide, life, gal, am, uSec, money, prog, com];
-  if (locSec) parts.push(locSec);
+  /* a project with only the basics in the design: its photo, title and facts, then a line that the rest is on request */
+  const ask = el('section', 'pj__sec pd__req');
+  const aqIn = el('div', 'pd__center');
+  aqIn.append(eyebrow(p.typeLabel || 'Details'), el('h2', 'pd__h2', `More about ${p.name}, on request`),
+    el('p', 'pd__body', 'Unit types, sizes, payment plans and handover dates are shared by an Azizi advisor. Register interest and we’ll send them.'));
+  const aqB = el('div', 'pd__btns'); aqB.append(btn('pd__btn pd__btn--solid', 'Register interest', () => registerInterest(p, 0)), link('pd__btn', 'Book a consultation', BOOK_URL));
+  aqIn.append(aqB); ask.append(aqIn);
+  const parts = detailed ? [hero, crumbs, title, facts, wide, life, gal, am, uSec, money, prog, com] : [hero, crumbs, title, facts, ask, com];
+  if (locSec && detailed) parts.push(locSec);
   parts.push(rel);
   page.append(...parts);
   /* scroll reveals (reveal.js): text blocks sharpen into view one after another; blocks with pictures fade

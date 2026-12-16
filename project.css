@@ -362,3 +362,9 @@ html.ph .pd__money .plan__total td:empty { display: none; }
 @keyframes d360y { from { margin-top: -4.5px; } to { margin-top: 0.5px; } }
 @keyframes d360z { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pd__360dot { animation: none; opacity: 0; } }
+
+/* v1.43.0: projects with only the basics in the design: a short "on request" block after the facts */
+.pd__req { padding: 120px 0 40px; }
+.pd__req .pd__center { max-width: 760px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.pd__req .pd__btns { justify-content: center; margin-top: 12px; }
+html.ph .pd__req { padding: 64px var(--pad, 20px) 24px; }

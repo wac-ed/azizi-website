@@ -40,8 +40,12 @@
     'Find me a 2 bedroom near the metro under AED 1.5M',
     'A waterfront villa handed over in 2028',
   ];
-  const POPULAR = ['Azizi Venice', 'Dubai South', 'Ready to move', 'Apartments'];
-  const PROJECTS = [{ name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 1.96M', target: '.slides' }];
+  const POPULAR = ['Azizi Venice', 'Dubai South', 'Villas and townhouses', 'Apartments'];
+  const PROJECTS = [   // v1.43.0: the four projects in the design
+    { name: 'Azizi Venice', area: 'dubai south', meta: 'Dubai South · from AED 1.96M', target: '.slides' },
+    { name: 'Azizi Vista', area: 'studio city', meta: 'Studio City · from AED 1.96M', target: '.slides' },
+    { name: 'Azizi Rose', area: 'jebel ali', meta: 'Jebel Ali · from AED 1.96M', target: '.slides' },
+    { name: 'Azizi Leily', area: 'al jaddaf', meta: 'Al Jaddaf & DHCC · from AED 1.96M', target: '.slides' }];
   const EXAMPLES = AI_PROMPTS;   // the four example questions from the Figma hero
 
   /* placeholder typewriter, mixing keywords and questions */
@@ -206,9 +210,8 @@
   });
 
   /* ---------- Search mode: Community · Property Type · Bedrooms · Price (+ more) ---------- */
-  /* same reference list as shared.js COMMUNITIES (shared.js loads after this script on the home page) */
-  const COMMUNITY_LIST = ['Al Furjan', 'Um Fanain', 'Jebel Ali', 'Palm Jumeirah', 'Meydan – Riviera', 'Jumeirah Village Circle', 'Azizi Milan',
-    'Studio City', 'Dubai South – Azizi Venice', 'Al Jaddaf & DHCC', 'Dubai Sports City', 'Dubai Islands', 'Sheikh Zayed Road'];
+  /* v1.43.0: only the communities that have a project (shared.js PROJECTS) */
+  const COMMUNITY_LIST = ['Dubai South – Azizi Venice', 'Studio City', 'Jebel Ali', 'Al Jaddaf & DHCC'];
   const FILTERS = {
     area: { label: 'Community', opts: [['Any', null], ...COMMUNITY_LIST.map(a => [a, a])] },
     type: { label: 'Property Type', opts: [['Any', null], ['Apartment', 'apartment'], ['Villa / Townhouse', 'villa']] },
@@ -273,9 +276,9 @@
       if (fv.area && p.area !== fv.area) return;
       if (fv.type && p.type.toLowerCase() !== fv.type) return;
       if (fv.waterfront && !p.waterfront) return;
-      if (fv.metro && p.metro > 10) return;
+      if (fv.metro && (p.metro == null || p.metro > 10)) return;
       if (fv.handover === 'ready' && p.handover !== 'Ready') return;
-      if (fv.handover && fv.handover !== 'ready' && p.handover !== 'Ready' && +(p.handover.match(/\d{4}/) || [9999])[0] > +fv.handover) return;
+      if (fv.handover && fv.handover !== 'ready' && p.handover !== 'Ready' && +((p.handover || '').match(/\d{4}/) || [9999])[0] > +fv.handover) return;
       const u = window.AZ.unitsFor(p).filter(x => (fv.beds == null || (fv.beds === 4 ? x.beds >= 4 : x.beds === fv.beds)) && x.price < lim);
       if (u.length) { units += u.length; projects++; }
     });

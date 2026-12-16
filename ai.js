@@ -3,7 +3,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // page scaling lives in scale.js
 
-  const { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, unitsFor, priceFor, plansFor } = window.AZ;
+  const { PROJECTS, byId, BOOK_URL, DLD, el, aed, full, bedsText, bedsFit, hoText, metroText, typeText, unitsFor, priceFor, plansFor } = window.AZ;
   const AREAS = window.AZ.COMMUNITIES || [...new Set(PROJECTS.map(p => p.area))];
   /* the everyday words people use for each community ("in Meydan", "near Venice", "JVC") */
   const AREA_WORDS = [
@@ -77,11 +77,11 @@
 
   const TEST = {
     project: (p, f) => p.id === f.project,
-    beds: (p, f) => f.beds >= p.beds[0] && f.beds <= p.beds[1],
+    beds: (p, f) => bedsFit(p, f.beds),
     maxPrice: (p, f) => priceFor(p, f.beds) <= f.maxPrice,
-    metro: p => p.metro <= METRO_MAX,
+    metro: p => p.metro != null && p.metro <= METRO_MAX,
     ready: p => p.handover === 'Ready',
-    year: (p, f) => p.handover.endsWith(String(f.year)),
+    year: (p, f) => !!p.handover && p.handover.endsWith(String(f.year)),
     waterfront: p => p.waterfront,
     type: (p, f) => p.type === f.type,
     family: p => p.family,
@@ -103,7 +103,7 @@
     if (f.family) r.push('Schools within 10 min');
     if (f.pool) r.push('Residents’ pool');
     if (f.golden) r.push('Golden Visa eligible');
-    if (!r.length) r.push(p.handover === 'Ready' ? 'Ready to move' : `Handover ${p.handover}`, `${p.metro} min to metro`);
+    if (!r.length) r.push(p.handover ? hoText(p) : typeText(p), ...(p.metro != null ? [metroText(p)] : []));
     return r.slice(0, 3);
   };
 
@@ -120,9 +120,9 @@
         ...(b ? ['If you want something ready now, ', { p: (list.find(p => p.handover === 'Ready') || b).id }, ' is already handed over.'] : [])];
     }
     if (f.project && n === 1) {
-      return [{ p: a.id }, ` is in ${a.area}, with homes from ${aed(a.from)} (${bedsText(a.beds)}). Handover is scheduled for ${a.handover}, and it’s about ${a.metro} minutes from the nearest metro.`];
+      return [{ p: a.id }, ` is in ${window.AZ.shortArea(a.area)}, with homes from ${aed(a.from)} (${typeText(a)}).${a.handover ? ` Handover is scheduled for ${a.handover}` : ''}${a.metro != null ? `${a.handover ? ', and it’s' : ' It’s'} about ${a.metro} minutes from the nearest metro.` : a.handover ? '.' : ' Handover dates and unit details are shared on request.'}`];
     }
-    return [`I found ${n} home${n > 1 ? 's' : ''}${critText}. `, { p: a.id }, ` in ${a.area} is the closest fit — ${f.beds != null ? `${f.beds === 0 ? 'studios' : `${f.beds}-bedroom homes`} from ${aed(priceFor(a, f.beds))}` : `from ${aed(a.from)}`}, ${a.metro} minutes to the metro${a.handover === 'Ready' ? ', and ready to move into' : `, handover ${a.handover}`}. `,
+    return [`I found ${n} home${n > 1 ? 's' : ''}${critText}. `, { p: a.id }, ` in ${a.area} is the closest fit — ${f.beds != null ? `${f.beds === 0 ? 'studios' : `${f.beds}-bedroom homes`} from ${aed(priceFor(a, f.beds))}` : `from ${aed(a.from)}`}${a.metro != null ? `, ${a.metro} minutes to the metro` : ''}${a.handover === 'Ready' ? ', and ready to move into' : a.handover ? `, handover ${a.handover}` : ''}. `,
       ...(b ? ['For a little more space or a different area, ', { p: b.id }, ` in ${b.area} starts at ${aed(priceFor(b, f.beds))}.`] : [])];
   };
   const why = f => {
@@ -192,10 +192,10 @@
 
   const card = (p, f, i, best) => {   // the shared property card (AZ.homeCard, Figma 841:9256)
     const unit = f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0;
-    const bedsFit = f.beds != null && f.beds >= p.beds[0] && f.beds <= p.beds[1];
+    const bedsOk = bedsFit(p, f.beds);
     const a = window.AZ.homeCard(p, {
       unit, delay: i * 90, tag: best ? 'Best match' : undefined,
-      lead: bedsFit ? `${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from` : null, price: bedsFit ? priceFor(p, f.beds) : p.from,
+      lead: bedsOk ? `${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from` : null, price: bedsOk ? priceFor(p, f.beds) : p.from,
       pick: { on: picked.includes(p.id), toggle: togglePick },
       open: () => openDetail(currentTurnOf(a), p.id, 'overview'), explore: () => goProject(p.id, unit),
     });
@@ -205,11 +205,11 @@
   const SORTS = {
     best: (a, b, f) => (b.score - a.score) || (a.p.from - b.p.from),
     price: (a, b) => a.p.from - b.p.from,
-    handover: (a, b) => (a.p.handover === 'Ready' ? 0 : +a.p.handover.slice(-4) * 10 + +a.p.handover[1]) - (b.p.handover === 'Ready' ? 0 : +b.p.handover.slice(-4) * 10 + +b.p.handover[1]),
-    metro: (a, b) => a.p.metro - b.p.metro,
+    handover: (a, b) => { const k = p => p.handover === 'Ready' ? 0 : p.handover ? +p.handover.slice(-4) * 10 + +p.handover[1] : 1e6; return k(a.p) - k(b.p); },
+    metro: (a, b) => (a.p.metro ?? 1e3) - (b.p.metro ?? 1e3),
   };
   const ranked = (list, f, sort) => list
-    .map(p => ({ p, score: (f.metro ? (METRO_MAX - p.metro) / METRO_MAX : 0) + (f.maxPrice ? (f.maxPrice - priceFor(p, f.beds)) / f.maxPrice : 0) + (p.handover === 'Ready' ? .2 : 0) }))
+    .map(p => ({ p, score: (f.metro && p.metro != null ? (METRO_MAX - p.metro) / METRO_MAX : 0) + (f.maxPrice ? (f.maxPrice - priceFor(p, f.beds)) / f.maxPrice : 0) + (p.handover === 'Ready' ? .2 : 0) }))
     .sort((a, b) => SORTS[sort](a, b, f)).map(x => x.p);
 
   const renderHomes = (turn, list) => {
@@ -218,7 +218,7 @@
     const bar = el('div', 'homes__bar');
     bar.append(el('p', 'homes__count grad-text grad-cat', `${list.length} home${list.length > 1 ? 's' : ''} match`));
     const tools = el('div', 'homes__tools');
-    tools.append(el('span', 'homes__sample', 'Prototype — listings and details are sample data'));
+
     const sort = el('label', 'sort', 'Sort');
     const sel = el('select');
     [['best', 'Best match'], ['price', 'Price: low to high'], ['handover', 'Handover: soonest'], ['metro', 'Closest to metro']]
@@ -248,7 +248,7 @@
   const renderMap = turn => {   // AZ.mapView (Figma 841:10025), shared with the listing page
     const box = turn.node.querySelector('.map'), f = turn.filters;
     const unit = p => f.beds != null ? Math.max(0, unitsFor(p).findIndex(u => u.beds === f.beds)) : 0;
-    const fit = p => f.beds != null && f.beds >= p.beds[0] && f.beds <= p.beds[1];
+    const fit = p => bedsFit(p, f.beds);
     box.replaceChildren(window.AZ.mapView(ranked(turn.list, f, turn.sort), {
       price: p => fit(p) ? priceFor(p, f.beds) : p.from, lead: p => fit(p) ? `${f.beds === 0 ? 'Studio' : `${f.beds} BR`} from` : `${p.type}s from`,
       open: p => openDetail(turn, p.id, 'overview'), explore: p => goProject(p.id, unit(p)), register: p => window.AZ.registerInterest(p, unit(p)),
@@ -283,7 +283,7 @@
     homes.forEach(p => {
       const b = el('button', 'picker__opt'); b.type = 'button';
       const im = el('img'); im.src = p.img; im.alt = '';
-      const t = el('span'); t.append(el('b', null, p.name), el('small', null, `From ${aed(p.from)} · ${p.handover === 'Ready' ? 'Ready' : p.handover}`));
+      const t = el('span'); t.append(el('b', null, p.name), el('small', null, `From ${aed(p.from)} · ${p.handover === 'Ready' ? 'Ready' : p.handover || typeText(p)}`));
       b.append(im, t);
       b.setAttribute('aria-pressed', String(p.id === current));
       b.addEventListener('click', () => onPick(p.id));
@@ -292,7 +292,7 @@
     return wrap;
   };
 
-  /* ---------- payment plans (sample plans; real plans vary by project and unit) ---------- */
+  /* ---------- payment plans (from the project data) ---------- */
 
   const renderPlans = turn => {
     const box = turn.node.querySelector('.extra');
@@ -301,6 +301,12 @@
     if (!st.id || !homes.find(h => h.id === st.id)) st.id = homes[0].id;
     const p = byId[st.id];
     const options = plansFor(p);
+    if (!options.length) {   // no plan in the design for this home
+      box.replaceChildren(backBar(turn, 'Payment plans', 'Pick a home and a plan to see what you’d pay, and when.'));
+      box.append(homePicker(turn, id => { st.id = id; st.idx = 0; renderPlans(turn); }, st.id),
+        el('p', 'plan__note', `Payment plans for ${p.name} are shared on request — register interest and an advisor will send them.`));
+      return;
+    }
     st.idx = Math.min(st.idx || 0, options.length - 1);
     st.price = st.priceFor === p.id ? st.price : p.from; st.priceFor = p.id;
     const plan = options[st.idx];
@@ -355,7 +361,7 @@
     const first = st.price * plan.steps[0][1] / 100 + fee;
     right.append(el('p', 'plan__headline', `To secure ${p.name}, you’d pay about ${full(first)} upfront, including the 4% DLD fee.`), tbl);
     body.append(left, right);
-    box.append(body, el('p', 'extra__fine', 'Sample plans for this prototype — actual plans vary by project and unit. The 4% Dubai Land Department transfer fee is usually paid by the buyer. Agency, trustee and admin fees are not included.'));
+    box.append(body, el('p', 'extra__fine', 'Actual plans vary by unit. The 4% Dubai Land Department transfer fee is usually paid by the buyer. Agency, trustee and admin fees are not included.'));
   };
 
   /* ---------- investor guide ---------- */
@@ -401,7 +407,7 @@
       big('Total Purchase Cost', full(p.from * (1 + DLD)), `${full(p.from)} + 4% registration fee`),
       big('Expected Rental Return', `≈ ${st.yieldPct}% a year`, 'Recent Dubai apartment average, before costs'),
     );
-    if (p.handover !== 'Ready') out.append(el('p', 'est__warn', `${p.name} hands over in ${p.handover} — rent starts after that.`));
+    if (p.handover && p.handover !== 'Ready') out.append(el('p', 'est__warn', `${p.name} hands over in ${p.handover} — rent starts after that.`));
     est.append(left, out);
     box.append(est);
 
@@ -786,9 +792,8 @@
     top.append(nav, close);
     const title = el('div', 'hp__title');
     title.append(el('p', null, p.area), el('h3', null, p.name),
-      el('small', null, `From ${aed(p.from)} · ${bedsText(p.beds)} · ${p.handover === 'Ready' ? 'Ready to move' : `Handover ${p.handover}`} · ${p.metro} min to metro`));
+      el('small', null, [`From ${aed(p.from)}`, p.beds ? bedsText(p.beds) : typeText(p), p.handover ? hoText(p) : null, p.metro != null ? metroText(p) : null].filter(Boolean).join(' · ')));
     head.append(top, title);
-    if (!p.real) head.append(el('span', 'hp__badge', 'Sample listing'));
     dp.append(head);
 
     // tabs
@@ -854,12 +859,12 @@
     const rows = [
       ['From', p => aed(p.from), 'min', p => p.from],
       ['Bedrooms', p => bedsText(p.beds)],
-      ['Handover', p => p.handover],
-      ['Metro', p => `${p.metro} min`, 'min', p => p.metro],
+      ['Handover', p => p.handover || 'On request'],
+      ['Metro', p => p.metro != null ? `${p.metro} min` : 'On request', 'min', p => p.metro ?? 1e3],
       ['Area', p => p.area],
-      ['Waterfront', p => p.waterfront ? 'Yes' : '—'],
-      ['Schools nearby', p => p.family ? 'Within 10 min' : '—'],
-      ['Pool', p => p.pool ? 'Yes' : '—'],
+      ['Waterfront', p => p.waterfront == null ? 'On request' : p.waterfront ? 'Yes' : '—'],
+      ['Schools nearby', p => p.family == null ? 'On request' : p.family ? 'Within 10 min' : '—'],
+      ['Pool', p => p.pool == null ? 'On request' : p.pool ? 'Yes' : '—'],
     ];
     rows.forEach(([label, fmt, best, val]) => {
       const tr = el('tr'); tr.append(el('th', null, label));
@@ -868,7 +873,7 @@
       body.append(tr);
     });
     t.append(body);
-    document.getElementById('cmpBody').replaceChildren(t, el('p', 'homes__sample', 'Sample data for this prototype.'));
+    document.getElementById('cmpBody').replaceChildren(t);
     dialog.showModal();
   });
   document.getElementById('cmpClose').addEventListener('click', () => dialog.close());
