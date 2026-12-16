@@ -26,9 +26,10 @@
     if (find) move(find, l);
     if (lang) move(lang, r);
     const prefs = document.querySelectorAll('.nav__pref');
-    if (prefs[1]) {                           // currency, next to the language (Figma shows AED)
-      const cur = el('button', 'mnav__lang mnav__cur', `<span>AED</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.9764 10.0006L6.85156 5.87577L8.03006 4.69727L13.3334 10.0006L8.03006 15.3038L6.85156 14.1253L10.9764 10.0006Z"/></svg>`);
-      cur.type = 'button'; cur.setAttribute('aria-label', 'Currency: AED');
+    if (prefs[1]) {                           // currency, next to the language: the same as the desktop header
+      const curTxt = prefs[1].textContent.trim();
+      const cur = el('button', 'mnav__lang mnav__cur', `<span>${curTxt}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.9764 10.0006L6.85156 5.87577L8.03006 4.69727L13.3334 10.0006L8.03006 15.3038L6.85156 14.1253L10.9764 10.0006Z"/></svg>`);
+      cur.type = 'button'; cur.setAttribute('aria-label', `Currency: ${curTxt}`);
       cur.addEventListener('click', () => prefs[1].click());
       r.append(cur); undo.push(() => cur.remove());
     }

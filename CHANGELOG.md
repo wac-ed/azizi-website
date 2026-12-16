@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.44.1 — Phone currency matches desktop
+
+- The currency next to EN in the phone header now shows the same currency as the desktop header (it was fixed to AED).
+
 ## v1.44.0 — Phone layout per Figma "For Review – Mobile" (1127:20844)
 
 Add-on (`mobile2.css` + `mobile2.js`, phones only); desktop text kept, desktop unchanged.
