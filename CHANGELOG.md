@@ -2,6 +2,15 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.44.0 — Phone layout per Figma "For Review – Mobile" (1127:20844)
+
+Add-on (`mobile2.css` + `mobile2.js`, phones only); desktop text kept, desktop unchanged.
+- Header: menu + search left, logo centre, EN + AED right. New bottom bar (Home · Wishlist · Call us · WhatsApp) on home and listing.
+- Footer: logo, Get in touch / Ask AI, fold-open Explore / Services / Company, newsletter, social, centred legal links.
+- Home: centred sections with the phone type sizes; hero search box (question on top, mode switch and arrow under it); stat photo then About; Possibilities, Categories and Journal as swipe rows with a progress line; Burj wordmark over the photo; Communities with a boxed button and the photo under; Invest copy at the foot of the globe; gallery as a centred swipe row with its caption; Recognition with the award under the photo; Book a visit form full width with the contact strip under it.
+- Listing: title with the grid / map switch beside it, tabs row with Filters at the end, larger cards per the design.
+- Project page: section tabs held under the header (Overview · Gallery · Amenities · Units · Payment · Progress · Location); full-width hero, units-left pill, stacked buttons; key facts as a list; gallery counter; two-column amenities; unit cards; location and similar homes as swipe rows; enquiry bar with visit, video and Register.
+
 ## v1.43.3 — Azizi Venice slide image
 
 - The Azizi Venice slide (home project slider, and the "Crystal lagoon" gallery tile) uses the supplied 3840 × 2160 render, unchanged and lossless.
