@@ -2,6 +2,11 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.43.1 — Sharper images
+
+- Every photo is re-encoded at webp quality 90 (was 82), up to 3840px wide (was 2560), so full-width images hold 2x detail on a 1920 screen.
+- Ten photos rebuilt from their full-size Figma originals, aligned and colour-matched to the design: Burj Azizi (misty), Invest background, Journal feature, Azizi Vista / Rose / Leily, the fourth project slide, the golf location card, the recognition photo and the first project gallery photo.
+
 ## v1.43.0 — Real project data (Figma 634:9021)
 
 - The four projects from the review frames replace all sample data: Azizi Venice (Dubai South), Azizi Vista (Studio City), Azizi Rose (Jebel Ali), Azizi Leily (Al Jaddaf & DHCC), all from AED 1.96M, with Figma photos.
