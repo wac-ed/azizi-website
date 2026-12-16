@@ -2,6 +2,12 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.43.2 — Lossless images
+
+- No lossy compression on any photo: every image is now lossless webp, pixel-identical to its source.
+- Each image is sized to 2x its widest on-screen width at 1920 (max 3840px, never upscaled), from the full-size Figma original where Figma has one.
+- Images are heavier: about 142 MB in all (was about 16 MB); the home page loads about 47 MB of images on first view.
+
 ## v1.43.1 — Sharper images
 
 - Every photo is re-encoded at webp quality 90 (was 82), up to 3840px wide (was 2560), so full-width images hold 2x detail on a 1920 screen.
