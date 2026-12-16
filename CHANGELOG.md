@@ -2,6 +2,10 @@
 
 Every push to `main` gets a version (`vMAJOR.MINOR.PATCH`), kept as a `release/vX.Y.Z` branch pointing at that version's commit.
 
+## v1.43.3 — Azizi Venice slide image
+
+- The Azizi Venice slide (home project slider, and the "Crystal lagoon" gallery tile) uses the supplied 3840 × 2160 render, unchanged and lossless.
+
 ## v1.43.2 — Lossless images
 
 - No lossy compression on any photo: every image is now lossless webp, pixel-identical to its source.
